@@ -10,6 +10,8 @@ This review follows the 526 YouCount IDs held by the previous BC comparison. Eac
 
 ## Records still pending
 
+The [follow-up review](bc-municipal-followup-17.md) identifies the paired IDs for 13 serving officials and explains the four unresolved service records. All 17 remain protected in the comparison.
+
 | Municipality | YouCount ID | Recorded name | What needs resolving |
 | --- | ---: | --- | --- |
 | Cache Creek (Village) | 71781 | P.A. John Ranta | The local directory still lists John Ranta as the previous term's mayor. Election results identify a successor, but the current municipal roster could not be verified. |
