@@ -1,0 +1,1449 @@
+{
+  "reviewedOn": "2026-12-02",
+  "councils": {
+    "100-mile-house-district-council": {
+      "sources": ["https://100milehouse.com/city-hall/mayor-council"],
+      "rosterDigest": "0f8509861b2a5e154a4558914963cd09e5681037d3c88b8f4f7732912dc74932",
+      "seats": [
+        {"id":71557,"name":"Maureen Pinkney","office":"Mayor","decision":"departed"},
+        {"id":71559,"name":"Ralph Fossum","office":"Councillor","decision":"departed"},
+        {"id":71560,"name":"Jenni Guimond","office":"Councillor","decision":"departed"},
+        {"id":71561,"name":"David Mingo","office":"Councillor","decision":"retain","matchedName":"Dave Mingo"}
+      ]
+    },
+    "alert-bay-village-council": {
+      "sources": ["https://alertbay.civicweb.net/document/10941","https://localelections.ca/election_results/2_2026_results.html"],
+      "rosterDigest": "b6b6a3d8ee7eff4299a6259fd7f5d3c29e038359feae54c44013551f0749e7cd",
+      "seats": [
+        {"id":71165,"name":"Dennis Buchanan","office":"Mayor","decision":"departed"},
+        {"id":71166,"name":"Casey Chapman","office":"Councillor","decision":"departed"},
+        {"id":71167,"name":"Kane Gordon","office":"Councillor","decision":"departed"},
+        {"id":71169,"name":"Veronica Mcgregor","office":"Councillor","decision":"retain","matchedName":"Sandy McGregor"}
+      ]
+    },
+    "anmore-village-council": {
+      "sources": ["https://anmore.com/2026/11/04/anmore-welcomes-new-mayor-and-council-for-2026-2030-term/"],
+      "rosterDigest": "9b16fdaacde2b41be4a6a16b686819462b6879a419bdd033b270219049eecdbb",
+      "seats": [
+        {"id":71731,"name":"John Mcewen","office":"Mayor","decision":"departed"},
+        {"id":71732,"name":"Polly Krier","office":"Councillor","decision":"departed"},
+        {"id":71733,"name":"Douglas Richardson","office":"Councillor","decision":"retain","matchedName":"Doug Richardson"},
+        {"id":71734,"name":"Kim Trowbridge","office":"Councillor","decision":"departed"},
+        {"id":71735,"name":"Paul Weverink","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "armstrong-city-council": {
+      "sources": ["https://cityofarmstrong.bc.ca/council/"],
+      "rosterDigest": "74f30c993bd20752cd415d9dec1dce487bef121fbe4a672ce1bc02eabcbdbc74",
+      "seats": [
+        {"id":71871,"name":"Joe Cramer","office":"Mayor","decision":"departed"},
+        {"id":71872,"name":"Steven Drapala","office":"Councillor","decision":"departed"},
+        {"id":71874,"name":"Ryan Nitchie","office":"Councillor","decision":"departed"},
+        {"id":71875,"name":"Neil Todd","office":"Councillor","decision":"departed"},
+        {"id":71877,"name":"Mark Wehner","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "ashcroft-village-council": {
+      "sources": ["https://ashcroftbc.ca/wp-content/uploads/2025/09/July-2025.pdf#page=2","https://ashcroftbc.ca/governance/contact/","https://ashcroftbc.ca/governance/council/2026-village-of-ashcroft-by-elections/"],
+      "rosterDigest": "4b7970325bb9145234a67f5a85542382846d89063ee550ba4fb76b7877a1d2df",
+      "seats": [
+        {"id":71310,"name":"Doreen Lambert","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "barriere-district-council": {
+      "sources": ["https://www.barriere.ca/p/recreation"],
+      "rosterDigest": "ecff297ea612b2dc059c935a377dcda0e1795eeefa9537a065e9b2f9be90c4c7",
+      "seats": [
+        {"id":71017,"name":"Ward Stamer","office":"Mayor","decision":"departed"},
+        {"id":71019,"name":"Scott Kershaw","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "belcarra-village-council": {
+      "sources": ["https://belcarra.ca/municipal-hall/mayor-council/"],
+      "rosterDigest": "5f3a93708273dc4c81a4e4eac6065b1465922f210493709f017122704f4b056e",
+      "seats": [
+        {"id":71028,"name":"Joe Elworthy","office":"Councillor","decision":"departed"},
+        {"id":71029,"name":"Janet Ruzycki","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "bowen-island-island-municipality-council": {
+      "sources": ["https://bowenislandmunicipality.ca/our-government/council/"],
+      "rosterDigest": "323bc0dda43f31c68dc6785d453946a17984e92c1900044a93b4e420cba936a4",
+      "seats": [
+        {"id":71416,"name":"Alison Morse","office":"Councillor","decision":"departed"},
+        {"id":71417,"name":"John Saunders","office":"Councillor","decision":"departed"},
+        {"id":71418,"name":"Tim Wake","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "burnaby-city-council": {
+      "sources": ["https://www.burnaby.ca/our-city/news/2026-11-12/burnabys-new-council-begins-four-year-term"],
+      "rosterDigest": "72197e4a4d8e8fa7c0c932ac446f52670ee617e5e6b81d41ff1f6e7f67589dad",
+      "seats": [
+        {"id":72166,"name":"Pietro Calendino","office":"Councillor","decision":"departed"},
+        {"id":72167,"name":"Sav Dhaliwal","office":"Councillor","decision":"departed"},
+        {"id":72168,"name":"Alison Gu","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "burns-lake-village-council": {
+      "sources": ["https://www.burnslake.ca/local-government/mayor-council"],
+      "rosterDigest": "047b7266694a88d4e8acb1a9c204bea40f608472e8a0cc8100a994e731c22666",
+      "seats": [
+        {"id":71365,"name":"Henry Wiebe","office":"Mayor","decision":"departed"},
+        {"id":71369,"name":"Kevin White","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "cache-creek-village-council": {
+      "sources": ["https://cachecreek.ca/council","https://localelections.ca/election_candidates/9_2026_candidates.html","https://cachecreek.ca/minutes"],
+      "rosterDigest": "46c67b6bde8769c4ba204dbf19bf49f95a40d6fbcbdc38a30fa2210ed1b8c4c9",
+      "seats": [
+        {"id":71781,"name":"P.A. John Ranta","office":"Mayor","decision":"pending"},
+        {"id":71784,"name":"Susan Peters","office":"Councillor","decision":"retain","matchedName":"Sue Peters"}
+      ]
+    },
+    "campbell-river-city-council": {
+      "sources": ["https://www.campbellriver.ca/government/news/2026-11-03-council-highlights-november-2-2026"],
+      "rosterDigest": "d04f9a3d5392fe07a020afae6bdec9e25f70e142cb882955c91eba5c01e1abda",
+      "seats": [
+        {"id":70942,"name":"Kermit H Dahl","office":"Mayor","decision":"pending"},
+        {"id":70944,"name":"Miranda Tanille Johnston","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "canal-flats-village-council": {
+      "sources": ["https://www.canalflats.ca/village-services/council/"],
+      "rosterDigest": "2edd71438ecbb7fc705506da43a67518079abdc2578274c3a622c033ed9682a2",
+      "seats": [
+        {"id":71479,"name":"Mark Doherty","office":"Mayor","decision":"departed"},
+        {"id":71481,"name":"Jennifer Noble","office":"Councillor","decision":"departed"},
+        {"id":71482,"name":"Patricia Reed","office":"Councillor","decision":"departed"},
+        {"id":71483,"name":"Justin Stanbury","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "castlegar-city-council": {
+      "sources": ["https://castlegar.ca/government/city-council/"],
+      "rosterDigest": "89c9a60462f96d14e3e1880e08a66bb0f6ea81358c3116cd9fa9904c2e4ec071",
+      "seats": [
+        {"id":71453,"name":"Maria Mcfaddin","office":"Mayor","decision":"departed"},
+        {"id":71456,"name":"Sandy Bojechko","office":"Councillor","decision":"departed"},
+        {"id":71457,"name":"Shirley Falstead","office":"Councillor","decision":"departed"},
+        {"id":71458,"name":"Sue Heaton-Sherstobitoff","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "central-saanich-district-council": {
+      "sources": ["https://www.centralsaanich.ca/municipal-hall/mayor-council"],
+      "rosterDigest": "22546cd57a72156a3fc72d1fa441c3c3889307e1f463259109d9cb49fad2d20a",
+      "seats": [
+        {"id":72226,"name":"Ryan Windsor","office":"Mayor","decision":"departed"},
+        {"id":72227,"name":"Christopher R Graham","office":"Councillor","decision":"departed"},
+        {"id":72229,"name":"Gord Newton","office":"Councillor","decision":"departed"},
+        {"id":72230,"name":"Niall A Paltiel","office":"Councillor","decision":"departed"},
+        {"id":72232,"name":"Bob L Thompson","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "chase-village-council": {
+      "sources": ["https://chasebc.ca/council-meetings","https://www.youtube.com/watch?v=ztyVklbjBxk&t=39s","https://www.youtube.com/watch?v=ztyVklbjBxk&t=192s","https://www.youtube.com/watch?v=ztyVklbjBxk&t=345s","https://localelections.ca/election_results/13_2026_results.html"],
+      "rosterDigest": "bb73dff6bde4b7335a68a309dff7482fe2a430e6f034d4f63af6d24b476745ef",
+      "seats": [
+        {"id":71328,"name":"David Lepsoe","office":"Mayor","decision":"departed"},
+        {"id":71329,"name":"Colin Connett","office":"Councillor","decision":"departed"},
+        {"id":71330,"name":"Ron Harder","office":"Councillor","decision":"departed"},
+        {"id":71332,"name":"Fred Torbohm","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "chetwynd-district-council": {
+      "sources": ["https://www.gochetwynd.com/municipal-office/mayor-and-council/"],
+      "rosterDigest": "708297ff67875b5b618bb31fedd57ecf981e0720cb29a66cb51a4b723245e429",
+      "seats": [
+        {"id":72114,"name":"Clay Bassendowski","office":"Councillor","decision":"departed"},
+        {"id":72119,"name":"Janet Wark","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "chilliwack-city-council": {
+      "sources": ["https://www.chilliwack.com/main/page.cfm?id=13"],
+      "rosterDigest": "5042485b2e05b6fc1e3fe346e67b2106f9d38ef5673d0e89b5c6efcde081e936",
+      "seats": [
+        {"id":72008,"name":"Kenneth Robin Popove","office":"Mayor","decision":"departed"},
+        {"id":72010,"name":"Jason Lum","office":"Councillor, City Of Chilliwack","decision":"pending"},
+        {"id":72011,"name":"Bud Russell Mercer","office":"Councillor","decision":"departed"},
+        {"id":72012,"name":"Nicole Read","office":"Councillor","decision":"retain","matchedName":"Nicole Huitema-Read"},
+        {"id":72013,"name":"Jeffrey Edward Shields","office":"Councillor","decision":"departed"},
+        {"id":98095,"name":"Sue Knott","office":"Councillor","decision":"retain","matchedName":"Sue Attrill-Knott"}
+      ]
+    },
+    "clearwater-district-council": {
+      "sources": ["https://districtofclearwater.civicweb.net/portal/members.aspx?id=10"],
+      "rosterDigest": "98ad1937f9c58b1beb02b549e058f5f6f783a4e800bbc0fe674aafb343999516",
+      "seats": [
+        {"id":71772,"name":"Merlin Blackwell","office":"Mayor","decision":"departed"},
+        {"id":71774,"name":"Lynne Frizzle","office":"Councillor","decision":"departed"},
+        {"id":71775,"name":"Bill (William) Haring","office":"Councillor","decision":"retain","matchedName":"Bill P Haring"},
+        {"id":71777,"name":"Ken Matheson","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "clinton-village-council": {
+      "sources": ["https://village.clinton.bc.ca/wp-content/uploads/2026/11/NOVEMBER-18-MEETING-Complete.pdf#page=8"],
+      "rosterDigest": "acda74a345ab4292b475b43fdaa36656721c7f4c0599ba2d7336ed10e907dbe2",
+      "seats": [
+        {"id":71178,"name":"Sandra Burrage","office":"Councillor","decision":"retain","matchedName":"Sandi Burrage"},
+        {"id":71180,"name":"David Park","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "coldstream-district-council": {
+      "sources": ["https://www.coldstream.ca/mayor-council"],
+      "rosterDigest": "0d25159a6b35d47b94fcc24631b923947213b6c6579893a19b75bf1e70faf5cf",
+      "seats": [
+        {"id":71863,"name":"Pat Cochrane","office":"Councillor","decision":"departed"},
+        {"id":71865,"name":"Stephanie Hoffman","office":"Councillor","decision":"departed"},
+        {"id":71867,"name":"Simone Runyan","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "colwood-city-council": {
+      "sources": ["https://www.colwood.ca/local-government/mayor-council/council-profiles"],
+      "rosterDigest": "2774a48f5ccc5bf71d5624e57b1486da2b238edf52c2b09107319d09f6e42820",
+      "seats": [
+        {"id":71403,"name":"Cynthia Day","office":"Councillor","decision":"departed"},
+        {"id":71405,"name":"Dean Jantzen","office":"Councillor","decision":"departed"},
+        {"id":71406,"name":"Kim Jordison","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "comox-town-council": {
+      "sources": ["https://www.comox.ca/towncouncil"],
+      "rosterDigest": "23ebeb41223ac24280e709b56a5e0d5562fcfdf08ca64669acec7728722c2234",
+      "seats": [
+        {"id":71148,"name":"Steve Blacklock","office":"Councillor","decision":"departed"},
+        {"id":71149,"name":"Ken Grant","office":"Councillor","decision":"departed"},
+        {"id":71150,"name":"Chris Haslett","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "coquitlam-city-council": {
+      "sources": ["https://coquitlam.ca/619/City-Council"],
+      "rosterDigest": "68a726c0f26a342d7eae61c2ac0d2889c2164ceed479484da63d076e0f74f62d",
+      "seats": [
+        {"id":71830,"name":"Richard Stewart","office":"Mayor","decision":"departed"},
+        {"id":71831,"name":"Brent Asmundson","office":"Councillor","decision":"departed"},
+        {"id":71835,"name":"Trish Mandewo","office":"Councillor","decision":"departed"},
+        {"id":71836,"name":"Dennis Marsden","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "courtenay-city-council": {
+      "sources": ["https://www.courtenay.ca/news/2026-11-06/courtenay-council-meeting-highlights-november-4-2026"],
+      "rosterDigest": "8ec0926d925dfa1845ae6c7f316a35d80ad9b71e4e59c0026734b456e1ad16de",
+      "seats": [
+        {"id":71803,"name":"Bob Wells","office":"Mayor","decision":"departed"},
+        {"id":71804,"name":"Will Cole-Hamilton","office":"Councillor","decision":"departed"},
+        {"id":71805,"name":"David Frisch","office":"Councillor","decision":"departed"},
+        {"id":71806,"name":"Doug Hillian","office":"Councillor","decision":"departed"},
+        {"id":71808,"name":"Melanie Mccollum","office":"Councillor","decision":"departed"},
+        {"id":71809,"name":"Wendy E Morin","office":"Councillor","decision":"pending"},
+        {"id":97776,"name":"Melanie McCollum","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "cranbrook-city-council": {
+      "sources": ["https://cranbrook.ca/our-city/mayor-and-council/meet-our-councillors/","https://cranbrook.ca/news/new-council-officially-sworn-in-at-ceremony-at-city-hall-tuesday"],
+      "rosterDigest": "3b7e0d23971d706115f59393a50dceec48feffc2e93254ff41855a3c4bc9c8cc",
+      "seats": [
+        {"id":71616,"name":"Norma Blissett","office":"Councillor","decision":"departed"},
+        {"id":71617,"name":"Wesly Graham","office":"Councillor","decision":"departed"},
+        {"id":71618,"name":"Mike Peabody","office":"Councillor","decision":"departed"},
+        {"id":71619,"name":"Ron Popoff","office":"Councillor","decision":"departed"},
+        {"id":71620,"name":"Wayne Stetski","office":"Councillor","decision":"departed"},
+        {"id":71621,"name":"Lynnette Wray","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "creston-town-council": {
+      "sources": ["https://www.creston.ca/our-council"],
+      "rosterDigest": "58c8ead9cf0b4713b93c39a27d0a71d1fd3c9dac778084e59d29e43c2685447e",
+      "seats": [
+        {"id":71624,"name":"Arnold Deboon","office":"Mayor","decision":"departed"},
+        {"id":71625,"name":"Monique Ares","office":"Councillor","decision":"departed"},
+        {"id":71626,"name":"Keith Baldwin","office":"Councillor","decision":"departed"},
+        {"id":71629,"name":"Jim Elford","office":"Councillor","decision":"departed"},
+        {"id":71630,"name":"Anthony Mondia","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "cumberland-village-council": {
+      "sources": ["https://cumberland.ca/council/"],
+      "rosterDigest": "ad0f4bd27307ed3af58812350507554d93f5d96a23c79ebbfe22892869a013c3",
+      "seats": [
+        {"id":71898,"name":"Neil Borecky","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "daajing-giids-village-council": {
+      "sources": ["https://daajinggiids.ca/contact/"],
+      "rosterDigest": "530ce3ca297ab54ba6c936eee6521c939bccbe766a3f3c2feafac233fc47722b",
+      "seats": [
+        {"id":72053,"name":"Lisa Pineault","office":"Mayor","decision":"departed"},
+        {"id":72054,"name":"Jesse Embree","office":"Councillor","decision":"departed"},
+        {"id":72055,"name":"Jim Lemottee","office":"Councillor","decision":"departed"},
+        {"id":72056,"name":"Alanah Faye Mountifield","office":"Councillor","decision":"departed"},
+        {"id":72057,"name":"Ayla Pearson","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "dawson-creek-city-council": {
+      "sources": ["https://www.dawsoncreek.ca/our-government/council/councillors/"],
+      "rosterDigest": "397ced15ae8326d9d61da365c32412cb7d3f2924ec45f9eafc7ee9ac9090f236",
+      "seats": [
+        {"id":71737,"name":"Darcy Dober","office":"Mayor","decision":"departed"},
+        {"id":71739,"name":"Jerimy A Earl","office":"Councillor","decision":"departed"},
+        {"id":71741,"name":"Kyle Macdonald","office":"Councillor","decision":"departed"},
+        {"id":71742,"name":"Charlie Parslow","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "delta-city-council": {
+      "sources": ["https://www.delta.ca/city-hall/delta-council/delta-council-members"],
+      "rosterDigest": "fbb66efb5b86e8d7267ede2328db555b008643f04d6a0bcf4490daf9844b3aca",
+      "seats": [
+        {"id":70998,"name":"George V. Harvie","office":"Mayor","decision":"departed"},
+        {"id":70999,"name":"Rod Binder","office":"Councillor","decision":"departed"},
+        {"id":71001,"name":"Jessie Dosanjh","office":"Councillor","decision":"departed"},
+        {"id":71003,"name":"Jennifer Johal","office":"Councillor","decision":"departed"},
+        {"id":71004,"name":"Dylan Kruger","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "duncan-city-council": {
+      "sources": ["https://duncan.ca/2026/11/council-update-november-9-2026/"],
+      "rosterDigest": "3f0c0fc39651fd19c05ad2c4d71ac347c9b0de5456a9440303a7baf035bfe12d",
+      "seats": [
+        {"id":71103,"name":"Michelle Staples","office":"Mayor","decision":"departed"},
+        {"id":71108,"name":"Stacy Middlemiss","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "elkford-district-council": {
+      "sources": ["https://www.elkford.ca/town-hall/departmental-directory"],
+      "rosterDigest": "cbbe6758c43e4fcf81397e186386afb7d2952dd3a31e44af9ac04b8d4e10aa5c",
+      "seats": [
+        {"id":71747,"name":"Steve Fairbairn","office":"Mayor","decision":"departed"},
+        {"id":71748,"name":"Shawna Bryant","office":"Councillor","decision":"departed"},
+        {"id":71749,"name":"Leonard Gostick","office":"Councillor","decision":"retain","matchedName":"Len Gostick"},
+        {"id":71750,"name":"Tathlina Lovlin","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "enderby-city-council": {
+      "sources": ["https://www.cityofenderby.com/wp-content/uploads/2026/11/Council-Minutes-November-2-2026.pdf"],
+      "rosterDigest": "273e1e59a0a8e77735e13f9217aaac25c96824847fb21eec1abd10b98dbc43ef",
+      "seats": [
+        {"id":71704,"name":"Huck Galbraith","office":"Mayor","decision":"departed"},
+        {"id":71707,"name":"David Ramey","office":"Councillor","decision":"departed"},
+        {"id":71708,"name":"Brian Schreiner","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "esquimalt-township-council": {
+      "sources": ["https://www.esquimalt.ca/government-bylaws/mayor-council"],
+      "rosterDigest": "116192fa8ab60e4bcfaf520747ef9e71bc7d1a6ff02469e03d37b957cf650dc7",
+      "seats": [
+        {"id":71795,"name":"Barbara Desjardins","office":"Mayor","decision":"departed"},
+        {"id":71796,"name":"Ken Armour","office":"Councillor","decision":"departed"},
+        {"id":71799,"name":"Jacob Helliwell","office":"Councillor","decision":"departed"},
+        {"id":71801,"name":"Darlene Rotchford","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "fernie-city-council": {
+      "sources": ["https://www.fernie.ca/EN/meta/whats-new/news-archives/2026-archive/council-holds-inaugural-meeting.html?media=mobile"],
+      "rosterDigest": "140e7e279d5e6747d7381f3fb424816e896512cfeaec40327dd46cdc13388629",
+      "seats": [
+        {"id":72078,"name":"Nic Milligan","office":"Mayor","decision":"departed"},
+        {"id":72080,"name":"Kyle Hamilton","office":"Councillor","decision":"departed"},
+        {"id":72081,"name":"Kevin Mcisaac","office":"Councillor","decision":"departed"},
+        {"id":72082,"name":"Troy Nixon","office":"Councillor","decision":"departed"},
+        {"id":72083,"name":"Harsh Ramadass","office":"Councillor","decision":"retain","matchedName":"Harshan Ramadass"}
+      ]
+    },
+    "fort-st-james-district-council": {
+      "sources": ["https://www.fortstjames.ca/government/mayor-council"],
+      "rosterDigest": "c8df9af03e9e45990f63430944e1ffd91d368e942b63eba3fa461c574a5502c8",
+      "seats": [
+        {"id":71132,"name":"Corbett Boschman","office":"Councillor","decision":"departed"},
+        {"id":71133,"name":"Judith Griesen","office":"Councillor","decision":"retain","matchedName":"Judith Friesen"},
+        {"id":71135,"name":"Kris Nielsen","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "fort-st-john-city-council": {
+      "sources": ["https://www.fortstjohn.ca/local-government/council"],
+      "rosterDigest": "dc26159575702d231962f49e838ed5022374d1d09e626557e2190454b6b09e86",
+      "seats": [
+        {"id":71491,"name":"Lilia Hansen","office":"Mayor","decision":"departed"},
+        {"id":71496,"name":"Byron Stewart","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "fraser-lake-village-council": {
+      "sources": ["https://www.fraserlake.ca/municipal-hall/mayor-council"],
+      "rosterDigest": "535416ff5ea6ac3dad13b78747e161fac96793dc73eb2db26aaf187d0a5a60f9",
+      "seats": [
+        {"id":71207,"name":"Joe R. Jenkinson","office":"Councillor","decision":"departed"},
+        {"id":71208,"name":"Craig Lepoidevin","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "fruitvale-village-council": {
+      "sources": ["https://fruitvale.ca/council/","https://fruitvale.ca/wp-content/uploads/2025/01/Regular-Council-06-Jan-2025-Agenda.pdf"],
+      "rosterDigest": "8ea1568a97eb3e442316235b2c842416c1feb426dcd155056ffb00f0af8b697a",
+      "seats": [
+        {"id":71057,"name":"Catherine Ellison","office":"Councillor","decision":"retain","matchedName":"CATHERINE GUESFORD"},
+        {"id":71059,"name":"Wes Startup","office":"Councillor","decision":"departed"},
+        {"id":71060,"name":"Bill Wenman","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "gibsons-town-council": {
+      "sources": ["https://gibsons.ca/town-of-gibsons-welcomes-new-council-at-inauguration-ceremony/"],
+      "rosterDigest": "686a8b25161f781797dd409034ed390cab4a1b8e6377bcfec7040ccfa211e7cb",
+      "seats": [
+        {"id":71261,"name":"Stafford Lumley","office":"Councillor","decision":"departed"},
+        {"id":71262,"name":"Christi Thompson","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "gold-river-village-council": {
+      "sources": ["https://goldriver.ca/village-hall/council/"],
+      "rosterDigest": "21f4173df20fbde4622862b2c73ca08fc3956ac9a91d6d7348fd4c4dec8e92de",
+      "seats": [
+        {"id":71766,"name":"Michael Lott","office":"Mayor","decision":"departed"},
+        {"id":71767,"name":"Henry Fossen","office":"Councillor","decision":"departed"},
+        {"id":71768,"name":"Nikki Pichert","office":"Councillor","decision":"departed"},
+        {"id":71769,"name":"Alison Pringle","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "golden-town-council": {
+      "sources": ["https://www.golden.ca/town-hall/town-council"],
+      "rosterDigest": "6ce61a04c1d7c658c8887dcff43cd5c78297f4f10cc7b45409e1113723aa07a3",
+      "seats": [
+        {"id":71662,"name":"Richard Dale","office":"Councillor","decision":"departed"},
+        {"id":71663,"name":"Joy Guyot","office":"Councillor","decision":"departed"},
+        {"id":71664,"name":"Chris Hambruch","office":"Councillor","decision":"departed"},
+        {"id":71665,"name":"Wes Routley","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "grand-forks-city-council": {
+      "sources": ["https://www.grandforks.ca/wp-content/uploads/261109-Council-Highlights.png"],
+      "rosterDigest": "2638693a08affafd7d459ab32e0339461863735833cb2cc962c841cd7e5ff58b",
+      "seats": [
+        {"id":71985,"name":"Deborah Lafleur","office":"Councillor","decision":"departed"},
+        {"id":71987,"name":"Christine Thompson","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "granisle-village-council": {
+      "sources": ["https://villageofgranisle.ca/contact/"],
+      "rosterDigest": "461ca8a3f29a44d296439218fc1f74cffddd321b968572ffa7fd92c98119e11a",
+      "seats": [
+        {"id":71173,"name":"Marilyn Berglund","office":"Councillor","decision":"departed"},
+        {"id":71174,"name":"Calvin Thompson","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "greenwood-city-council": {
+      "sources": ["https://www.greenwoodcity.com/government/mayor-council/"],
+      "rosterDigest": "6318d9f525ad2166745112c0504338dae15b3c5c92fe0b4b5ba17185b24a794b",
+      "seats": [
+        {"id":71893,"name":"Jim Nathorst","office":"Councillor","decision":"departed"},
+        {"id":71894,"name":"Gerry Shaw","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "harrison-hot-springs-village-council": {
+      "sources": ["https://www.harrisonhotsprings.ca/village-office/mayor-council","https://www.harrisonhotsprings.ca/village-office/public-notices/inaugural-council-meeting-highlights-november-2-2026"],
+      "rosterDigest": "93170b993329dceff3178ffd341cad4f1c69937700d6288f3579b85731b901d0",
+      "seats": [
+        {"id":71509,"name":"Ed Wood","office":"Mayor","decision":"departed"},
+        {"id":71510,"name":"John Buckley","office":"Councillor - Village Of Harrison Hot Springs","decision":"departed"},
+        {"id":71511,"name":"Leo Facio","office":"Councillor - Village Of Harrison Hot Springs","decision":"departed"},
+        {"id":71512,"name":"Allan Hoffman Jackson","office":"Councillor - Village Of Harrison Hot Springs","decision":"departed"},
+        {"id":71513,"name":"Michie Patrice Vidal","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "hazelton-village-council": {
+      "sources": ["https://pub-hazelton.escribemeetings.com/Meeting.aspx?Id=dde6689f-e82f-47d3-895f-bad79af23c23&Agenda=Agenda&lang=English","https://hazelton.ca/village-office/mayor-and-council/","https://www.bclaws.gov.bc.ca/civix/document/id/bcgaz1/bcgaz1/535971132","https://hazelton.ca/wp-content/uploads/2024/06/Media-Release-re-Councillor-Tetreau-Resignation.jpg","https://hazelton.ca/wp-json/wp/v2/awsm_team_member/2170"],
+      "rosterDigest": "70d1d93c7dd94b9d9bc1838bf99c7131573943d6671120cdbcd79c25c6b64fc9",
+      "seats": [
+        {"id":71379,"name":"Christine Añonuevo","office":"Councillor","decision":"pending"},
+        {"id":71381,"name":"Buddy Smith","office":"Councillor","decision":"retain","matchedName":"Charles (Buddy) Smith"},
+        {"id":71382,"name":"Jody Tetreau","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "highlands-district-council": {
+      "sources": ["https://www.highlands.ca/mayor-council"],
+      "rosterDigest": "395b58f6c88ebf8375387cd31b9aaa19a8f24edbb7b528288e7f64fec719632c",
+      "seats": [
+        {"id":71534,"name":"Ken Williams","office":"Mayor","decision":"departed"},
+        {"id":71538,"name":"Marcie Mclean","office":"Councillor","decision":"departed"},
+        {"id":71540,"name":"Rose Stanton","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "hope-district-council": {
+      "sources": ["https://hope.ca/mayor-and-councillors"],
+      "rosterDigest": "089a4f3b1344e3eb00fecb9d26a890f2e241a6ea82f329340edfed36ec50ac00",
+      "seats": [
+        {"id":71465,"name":"Crystal Sedore","office":"Councillor","decision":"departed"},
+        {"id":71466,"name":"Angela Skoglund","office":"Councillor","decision":"departed"},
+        {"id":71468,"name":"Zachary Wells","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "houston-district-council": {
+      "sources": ["https://houston.ca/contact/"],
+      "rosterDigest": "e5b23afdd8fc9cef043cb7b15287806b7680e4e0c33175ae78add22e33eb0ee8",
+      "seats": [
+        {"id":71813,"name":"Tom Euverman","office":"Councillor","decision":"departed"},
+        {"id":71815,"name":"Lisa Mueller","office":"Councillor","decision":"departed"},
+        {"id":71816,"name":"Troy Reitsma","office":"Councillor","decision":"departed"},
+        {"id":71817,"name":"Tom Stringfellow","office":"Councillor","decision":"retain","matchedName":"Thomas Edward Stringfellow"},
+        {"id":71818,"name":"Jonathan Van Barneveld","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "hudsons-hope-district-council": {
+      "sources": ["https://hudsonshope.ca/district-office/mayor-council/"],
+      "rosterDigest": "a9f5f29ab87c95fdf99ad21598a7c40cb990e70ececcd655c8cb0160589df5c0",
+      "seats": [
+        {"id":72003,"name":"James Cryderman","office":"Councillor","decision":"departed"},
+        {"id":72005,"name":"Kelly Miller","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "invermere-district-council": {
+      "sources": ["https://invermere.net/local-government/meet-your-council/"],
+      "rosterDigest": "e9c078400333f58802438577f873acb7b7d5b8d982f2a5db6631c1055fb3f615",
+      "seats": [
+        {"id":71214,"name":"Gerry Taft","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "kamloops-city-council": {
+      "sources": ["https://www.kamloops.ca/city-hall/city-council/council-highlights/inaugural-council-meeting-november-2-2026"],
+      "rosterDigest": "34fc13b0948b321bdfcc887abb120ee3a70b1683c518130ec6ced2e2ee137177",
+      "seats": [
+        {"id":71677,"name":"Reid Hamer-Jackson","office":"Mayor","decision":"departed"},
+        {"id":71678,"name":"Dale Bass","office":"Councillor","decision":"departed"},
+        {"id":71679,"name":"Nancy Bepple","office":"Councillor","decision":"departed"},
+        {"id":71681,"name":"Stephen Karpuk","office":"Councillor","decision":"departed"},
+        {"id":71685,"name":"Bill Sarai","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "kaslo-village-council": {
+      "sources": ["https://kaslo.ca/p/council"],
+      "rosterDigest": "0a2e3b9def7fdc9c78337af2810136c01044ecc008fd09c8144d69b4e76d2455",
+      "seats": [
+        {"id":71042,"name":"Suzan Hewat","office":"Mayor","decision":"departed"},
+        {"id":71045,"name":"Rob Lang","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "kelowna-city-council": {
+      "sources": ["https://www.kelowna.ca/city-hall/council/our-council","https://www.kelowna.ca/sites/files/1/docs/related/connect_with_council_-_2022-2026.pdf"],
+      "rosterDigest": "d6590ca80491263a689a3843c864e891edf0a4d338a291c7a90dbce41264b06c",
+      "seats": [
+        {"id":71695,"name":"Ron Cannan","office":"Councillor","decision":"departed"},
+        {"id":71697,"name":"Charlie Hodge","office":"Councillor","decision":"departed"},
+        {"id":71700,"name":"Luke Stack","office":"Councillor","decision":"departed"},
+        {"id":96908,"name":"Loyal Wooldridge","office":"Councillor","decision":"departed"},
+        {"id":96909,"name":"Maxine DeHart","office":"Councillor","decision":"departed"},
+        {"id":96910,"name":"Gord Lordgrove","office":"Councillor","decision":"retain","matchedName":"GORD RICHARD LOVEGROVE"}
+      ]
+    },
+    "kent-district-council": {
+      "sources": ["https://www.kentbc.ca/news/posts/2026-inaugural-meeting/","https://www.kentbc.ca/district-hall/mayor-and-council/council-members/"],
+      "rosterDigest": "116f7a99ffd4bb9915df09058827c86262f4f0af4c197fb05df2a21c9388dfd2",
+      "seats": [
+        {"id":71502,"name":"Sylvia Pranger","office":"Mayor","decision":"departed"}
+      ]
+    },
+    "keremeos-village-council": {
+      "sources": ["https://www.keremeos.ca/council-contact"],
+      "rosterDigest": "146be8ae2858452b21a4ec42c3cda0ef371a8901c130005770fa5b58904ffd3d",
+      "seats": [
+        {"id":70906,"name":"Jason Wiebe","office":"Mayor","decision":"departed"},
+        {"id":70909,"name":"Tracy Henderson","office":"Councillor","decision":"departed"},
+        {"id":70910,"name":"Arden Holley","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "kimberley-city-council": {
+      "sources": ["https://www.kimberley.ca/council/mayor-council"],
+      "rosterDigest": "5ea128d5f928584ffce73fa5e7ecaa44d93e2ba058e2ff6c75cd51b7a7697044",
+      "seats": [
+        {"id":72256,"name":"Don Mccormick","office":"Mayor, City Of Kimberley","decision":"departed"},
+        {"id":72258,"name":"Kevin Dunnebacke","office":"Councillor","decision":"departed"},
+        {"id":72260,"name":"Jason Mcbain","office":"Councillor","decision":"departed"},
+        {"id":72261,"name":"Sandra Roberts","office":"Councillor","decision":"departed"},
+        {"id":72262,"name":"Steven Royer","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "kitimat-district-council": {
+      "sources": ["https://www.kitimat.ca/municipal-office/mayor-and-council"],
+      "rosterDigest": "f91aee24167d8f4cee52905dc78c0204f129fa733d57a8a53d7a8259edc869cc",
+      "seats": [
+        {"id":70922,"name":"Edwin Empinado","office":"Councillor","decision":"departed"},
+        {"id":70925,"name":"Terry Marleau","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "ladysmith-town-council": {
+      "sources": ["https://www.ladysmith.ca/docs/default-source/council-meetings/2026-council-meetings/2026-11-03-inaugural-minutes.pdf"],
+      "rosterDigest": "0994c9bb9ad682f887108563f861e4f75fce7a0576c9c049f6af1686580d1ffa",
+      "seats": [
+        {"id":71668,"name":"Aaron Stone","office":"Mayor","decision":"departed"},
+        {"id":71669,"name":"Raymond (Ray) Gourlay","office":"Councillor","decision":"departed"},
+        {"id":71670,"name":"Amanda Jacobson","office":"Councillor","decision":"departed"},
+        {"id":71671,"name":"Tricia Mckay","office":"Councillor","decision":"departed"},
+        {"id":71672,"name":"Duck (Don) Paterson","office":"Councillor","decision":"departed"},
+        {"id":71673,"name":"Marsh Stevens","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "lake-country-district-council": {
+      "sources": ["https://www.lakecountry.bc.ca/government/news/regular-council-highlights-november-17-2026","https://www.lakecountry.bc.ca/mayorandcouncil"],
+      "rosterDigest": "ab405c73598e5699b1c3d989d2c6ce049aa220998ea58247fae35ac810bc8166",
+      "seats": [
+        {"id":72067,"name":"Blair Ireland","office":"Councillor - Okanagan Centre","decision":"departed"},
+        {"id":72073,"name":"Cara Reed","office":"Councillor - Carr'S Landing","decision":"departed"}
+      ]
+    },
+    "lake-cowichan-town-council": {
+      "sources": ["https://www.lakecowichan.ca/dl/5c%2026-11-03INAUG.pdf","https://www.lakecowichan.ca/dl/REG26-11-24.pdf"],
+      "rosterDigest": "d4fa0bb7809e6e04a76eb6baa8cec80d41e907b8327fd0d77190250284013f1b",
+      "seats": [
+        {"id":71292,"name":"Carolyne Austin","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "langley-city-council": {
+      "sources": ["https://www.langleycity.ca/city-hall/city-council-0"],
+      "rosterDigest": "f7f383e1245b450ac70227eb90666e2b624c19affc7d13f6861a3f8064fe6561",
+      "seats": [
+        {"id":97338,"name":"Paul Albrecht","office":"Councillor","decision":"departed"},
+        {"id":97339,"name":"Leith White","office":"Councillor","decision":"departed"},
+        {"id":97340,"name":"Mike Solyom","office":"Councillor","decision":"departed"},
+        {"id":97341,"name":"Rosemary Wallace","office":"Councillor","decision":"departed"},
+        {"id":97342,"name":"Teri James","office":"Councillor","decision":"departed"},
+        {"id":97343,"name":"Nathan Pachal","office":"Mayor","decision":"departed"}
+      ]
+    },
+    "lantzville-district-council": {
+      "sources": ["https://www.lantzville.ca/cms.asp?wpID=465"],
+      "rosterDigest": "5427439f9ba373d48cb10a967a065ca5b49e81a1d17217a098886a12dfb8e06a",
+      "seats": [
+        {"id":71089,"name":"Joan Jones","office":"Councillor","decision":"departed"},
+        {"id":71091,"name":"Rachelle Mundell","office":"Councillor","decision":"departed"},
+        {"id":71092,"name":"Ian Savage","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "lillooet-district-council": {
+      "sources": ["https://www.lillooet.ca/mayor-council-2"],
+      "rosterDigest": "c24f7c1a1212fd59ecaedafc09885845cd5fcf5a2af8a930f2b8a58c98bdf3fb",
+      "seats": [
+        {"id":71608,"name":"Rolf De Bruin","office":"Councillor","decision":"departed"},
+        {"id":71611,"name":"Barbara Wiebe","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "lions-bay-village-council": {
+      "sources": ["https://www.lionsbay.ca/governance/council"],
+      "rosterDigest": "ea01935dc97f2c69a14e4786fccc6d72db900aa9c721446fcdee1599aa6124fe",
+      "seats": [
+        {"id":72131,"name":"Ken Berry","office":"Mayor","decision":"departed"},
+        {"id":72133,"name":"Michael Broughton","office":"Councillor","decision":"departed"},
+        {"id":72134,"name":"Jaime Cunliffe","office":"Councillor","decision":"departed"},
+        {"id":72135,"name":"Marcus Reuter","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "logan-lake-district-council": {
+      "sources": ["https://loganlake.ca/news-releases/welcoming-the-2026-2030-district-of-logan-lake-council/"],
+      "rosterDigest": "6827edf996899a1d6dc1dc54877f3e7407174b0fbe05596c203e6b2844e95b93",
+      "seats": [
+        {"id":71842,"name":"Marion Bell","office":"Councillor","decision":"departed"},
+        {"id":71843,"name":"Chris Candy","office":"Councillor","decision":"departed"},
+        {"id":71844,"name":"Lawrence Hart","office":"Councillor","decision":"departed"},
+        {"id":71847,"name":"Garry Youd","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "lytton-village-council": {
+      "sources": ["https://www.lytton.ca/local-government/mayor-council/meet-mayor-council","https://www.lytton.ca/news/read-message-outgoing-mayor-denise-oconnor"],
+      "rosterDigest": "e41861c75c52f55f37610361a0972ce278fcc2d905b746b5066b45d3283543ac",
+      "seats": [
+        {"id":71634,"name":"Denise Dorothy O'Connor","office":"Mayor","decision":"departed"}
+      ]
+    },
+    "mackenzie-district-council": {
+      "sources": ["https://districtofmackenzie.ca/government-town-hall/council/"],
+      "rosterDigest": "4b8cb9129c81f57c133285a4216048f33584694473db29c35aeaaf61f53fe233",
+      "seats": [
+        {"id":71881,"name":"Joan Atkinson","office":"Mayor","decision":"departed"},
+        {"id":71882,"name":"Andy Barnes","office":"Councillor","decision":"departed"},
+        {"id":71884,"name":"Amber Hipkiss","office":"Councillor","decision":"departed"},
+        {"id":71885,"name":"Raye Mcmeeken","office":"Councillor","decision":"departed"},
+        {"id":71887,"name":"Jesse Wright","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "maple-ridge-city-council": {
+      "sources": ["https://www.mapleridge.ca/news/meet-your-new-maple-ridge-council-inaugurated-nov-3"],
+      "rosterDigest": "18808d7446cc49a291907cb914a472828fb1a9f37f1b19dca95505b2a636804e",
+      "seats": [
+        {"id":71112,"name":"Dan Ruimy","office":"Mayor","decision":"departed"},
+        {"id":71114,"name":"Onyeka \"Dozie\" Dozie","office":"Councillor","decision":"departed"},
+        {"id":71116,"name":"Sunny Schiller","office":"Councillor","decision":"departed"},
+        {"id":71117,"name":"Jenny Tan","office":"Councillor","decision":"departed"},
+        {"id":71118,"name":"Ahmed Yousef","office":"Councillor","decision":"departed"},
+        {"id":97787,"name":"Onyeka Dozie","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "masset-village-council": {
+      "sources": ["https://www.masset.ca/government/mayor-and-council/2026-2030-council","https://massetbc.com/village-office/council/"],
+      "rosterDigest": "f6beaa6275ca65b65a02dce77b4cd6d341ab1c5fa02f0b2b61967b0845cdd178",
+      "seats": [
+        {"id":71431,"name":"Sheri A Disney","office":"Mayor","decision":"departed"},
+        {"id":71432,"name":"Terry Carty","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "mcbride-village-council": {
+      "sources": ["https://www.mcbride.ca/government-bylaws/council"],
+      "rosterDigest": "cc35f2c944deab1694f14cd37b2a27d84f6c98cca307eb0e587e94e891a91c9b",
+      "seats": [
+        {"id":71938,"name":"Gene Runtz","office":"Mayor","decision":"departed"},
+        {"id":71939,"name":"Peter Caputo","office":"Councillor","decision":"departed"},
+        {"id":71941,"name":"Joe Kolida","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "merritt-city-council": {
+      "sources": ["https://old.merritt.ca/council/"],
+      "rosterDigest": "f6a4fe97e40d56205237785ce67aee26619a4602f8692565cc7a294cab97aa45",
+      "seats": [
+        {"id":70952,"name":"Mike Goetz","office":"Mayor","decision":"retain","matchedName":"Michael Goetz"},
+        {"id":70956,"name":"Claire Newman","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "metchosin-district-council": {
+      "sources": ["https://www.metchosin.ca/contact-us-0"],
+      "rosterDigest": "df7f7739ea6eaa46403750950d6d3e69a6c4314d9cbc8d7d650ea6f130667e2e",
+      "seats": [
+        {"id":71313,"name":"Marie-Terese Little","office":"Mayor","decision":"departed"},
+        {"id":71315,"name":"Sharie Epp","office":"Councillor","decision":"departed"},
+        {"id":71317,"name":"Jay Shukin","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "midway-village-council": {
+      "sources": ["https://midwaybc.ca/mayor-council/","https://midwaybc.ca/wp-content/uploads/2025/06/2024-Annual-Report-Final-Merged-copy.pdf"],
+      "rosterDigest": "35b24b2b4feef62aa7cf0fb1867735f7291a93547a413b681b4c92947e557f24",
+      "seats": [
+        {"id":70874,"name":"Douglas Mcmynn","office":"Mayor","decision":"retain","matchedName":"Doug McMynn"},
+        {"id":70875,"name":"Richard Dunsdon","office":"Councillor, Village Of Midway","decision":"departed"}
+      ]
+    },
+    "mission-city-council": {
+      "sources": ["https://www.mission.ca/council-government/mayor-council"],
+      "rosterDigest": "2fce3c9a09e6c7976e9eb24eb45f378e201e034a173c5628c34f89c489f1a4b9",
+      "seats": [
+        {"id":71221,"name":"Jag Gill","office":"Councillor","decision":"pending"},
+        {"id":71223,"name":"Danny Plecas","office":"Councillor, District Of Mission","decision":"departed"}
+      ]
+    },
+    "montrose-village-council": {
+      "sources": ["https://www.montrose.ca/people/"],
+      "rosterDigest": "f1a7de0b20a90682dbe47325704c59f18e78dcf1e5af43773fa7884c364af637",
+      "seats": [
+        {"id":71372,"name":"Don Berriault","office":"Councillor","decision":"departed"},
+        {"id":71373,"name":"Paul A Caron","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "nakusp-village-council": {
+      "sources": ["https://www.nakusp.com/mayor-council-biographies"],
+      "rosterDigest": "f8d657a8e2b45e3f2c368bfef06ea2334ea6c20aade4256f4f5f1275e8045abd",
+      "seats": [
+        {"id":72211,"name":"Thomas Zeleznik","office":"Mayor","decision":"retain","matchedName":"Tom Zeleznik"},
+        {"id":72212,"name":"Dolly (Dawn) Edwards","office":"Councillor","decision":"departed"},
+        {"id":72213,"name":"Mason Hough","office":"Councillor","decision":"departed"},
+        {"id":72214,"name":"Tina Knooihuizen","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "nanaimo-city-council": {
+      "sources": ["https://www.nanaimo.ca/your-government/city-council/contact-mayor-and-council","https://www.nanaimo.ca/NewsReleases/NR261027NanaimoWelcomesItsNextMayorAndCouncilAtThe2026InauguralCeremony.html"],
+      "rosterDigest": "84d28e1edbccd21f0f99dfcb8a4a5c6a251260b5bff0ba2c3109af7b8f9295db",
+      "seats": [
+        {"id":71974,"name":"Tyler Brown","office":"Councillor","decision":"departed"},
+        {"id":97692,"name":"Janice Perrino","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "nelson-city-council": {
+      "sources": ["https://nelson.civicweb.net/document/139860/#page=19","https://www.youtube.com/watch?v=fWFLc6AsI-A&t=1233s","https://nelson.civicweb.net/document/139308/#page=26","https://www.youtube.com/watch?v=SXsoOwPORzc&t=5288s","https://www.youtube.com/watch?v=SXsoOwPORzc&t=5144s","https://www.youtube.com/watch?v=SXsoOwPORzc&t=5808s","https://www.youtube.com/watch?v=y-z9rbuVEPM&t=4761s"],
+      "rosterDigest": "96e408c32d7be4e195e2b049884ac82888726fdcd891676b9934fba7bfd214e4",
+      "seats": [
+        {"id":72182,"name":"Rik Logtenberg","office":"Councillor","decision":"departed"},
+        {"id":72187,"name":"Jesse Woodward","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "new-denver-village-council": {
+      "sources": ["https://newdenver.ca/village-business/mayor-and-council/"],
+      "rosterDigest": "cffa75028af9388ba8c5c2705013e4da89058a15484dcba343937e1f5d29bc7a",
+      "seats": [
+        {"id":72193,"name":"John Fyke","office":"Councillor","decision":"departed"},
+        {"id":72194,"name":"Danika Hammond","office":"Councillor","decision":"departed"},
+        {"id":72195,"name":"Casey Law","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "new-hazelton-district-council": {
+      "sources": ["https://newhazelton.ca/mayor-and-council/","https://newhazelton.ca/wp-json/wp/v2/media/204"],
+      "rosterDigest": "85eabf9a890eee0b1f59bb9ad135721444a8256269261a5b3bc428c605f799b2",
+      "seats": [
+        {"id":71914,"name":"Braunwyn Henwood","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "north-cowichan-district-council": {
+      "sources": ["https://www.northcowichan.ca/municipal-hall/mayor-council/current-council"],
+      "rosterDigest": "09589eccc5e342eca90ab01c6594540e88cc4ce8c2ab8ca0aedf83eb89618c52",
+      "seats": [
+        {"id":70898,"name":"Mike Caljouw","office":"Councillor","decision":"departed"},
+        {"id":70899,"name":"Bruce Findlay","office":"Councillor","decision":"departed"},
+        {"id":70902,"name":"Tek Manhas","office":"Councillor","decision":"departed"},
+        {"id":70903,"name":"Debra Toporowski","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "north-saanich-district-council": {
+      "sources": ["https://www.northsaanich.ca/news-community/news-notices/mayor-council-sworn-2026-2030-term","https://www.northsaanich.ca/local-government/mayor-council/contact-mayor-council"],
+      "rosterDigest": "a3bf0355f37d65b254ba83fa0ffa37cbafdcf8158b848131ff57d987714667ca",
+      "seats": [
+        {"id":70912,"name":"Peter Jones","office":"Mayor","decision":"departed"},
+        {"id":70913,"name":"Phil Dibattista","office":"Councillor","decision":"retain","matchedName":"Phillip John DiBattista"},
+        {"id":70915,"name":"Irene Mcconkey","office":"Councillor","decision":"departed"},
+        {"id":70916,"name":"Sanjiv Shrivastava","office":"Councillor","decision":"departed"},
+        {"id":70917,"name":"Brett Smyth","office":"Councillor","decision":"departed"},
+        {"id":70918,"name":"Celia Stock","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "north-vancouver-city-council": {
+      "sources": ["https://www.cnv.org/City-Hall/Mayor-Council"],
+      "rosterDigest": "d2ec269ba92f3ea26b8992bf60afacb64ad65f230914db1e6dc6e5ec8d56c197",
+      "seats": [
+        {"id":72203,"name":"Jessica Mcilroy","office":"Councillor","decision":"departed"},
+        {"id":97788,"name":"Jessica McIlroy","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "north-vancouver-district-council": {
+      "sources": ["https://www.dnv.org/government-administration/mayor-and-councillors"],
+      "rosterDigest": "8819dc31721152f93dba95dcf6e58002e7c1c0740977aeb867776d2fed6e48cf",
+      "seats": [
+        {"id":70856,"name":"Jim M Hanson","office":"Councillor","decision":"pending"},
+        {"id":98115,"name":"Dan Anderson","office":"Councillor","decision":"retain","matchedName":"Daniel Anderson"}
+      ]
+    },
+    "northern-rockies-regional-municipality-council": {
+      "sources": ["https://nr.civicweb.net/portal/members.aspx?id=8","https://www.northernrockies.ca/our-government/mayor-council","https://www.northernrockies.ca/our-government/news/2026-11-27-bear-pit-council-newsletter-november-2026"],
+      "rosterDigest": "937d46122092a211033d2072ee5945604835699b58fd89ad13f6005ea31cc3fd",
+      "seats": [
+        {"id":70980,"name":"Kyle Andrews","office":"Regional Councillor","decision":"departed"},
+        {"id":70981,"name":"Leslie Dickie","office":"Regional Councillor","decision":"departed"},
+        {"id":70983,"name":"Lorraine Gerwing","office":"Regional Councillor","decision":"departed"},
+        {"id":70984,"name":"John Roper","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "oak-bay-district-council": {
+      "sources": ["https://www.oakbay.ca/council-administration/mayor-council/council-profiles/"],
+      "rosterDigest": "5b6848b811aba5b6725e97f38ebd09d9c86a66610e60ee5338564aa51a8a26a4",
+      "seats": [
+        {"id":71240,"name":"Andrew Appleton","office":"Councillor","decision":"departed"},
+        {"id":71244,"name":"Carrie Smart","office":"Councillor","decision":"departed"},
+        {"id":71245,"name":"Lesley Watson","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "oliver-town-council": {
+      "sources": ["https://www.oliver.ca/town-hall/mayor-council"],
+      "rosterDigest": "8cb5c23550d4345226aa15a65e0cda528ce4574ece13f3f1e760a12e6ffc35de",
+      "seats": [
+        {"id":71195,"name":"Martin Johansen","office":"Mayor","decision":"departed"},
+        {"id":71196,"name":"Aimee Grice","office":"Councillor","decision":"departed"},
+        {"id":71197,"name":"David Mattes","office":"Councillor","decision":"departed"},
+        {"id":71198,"name":"Terry Schafer","office":"Councillor","decision":"departed"},
+        {"id":71199,"name":"Petra Veintimilla","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "osoyoos-town-council": {
+      "sources": ["https://www.osoyoos.ca/council/council"],
+      "rosterDigest": "96ef08ecc2c23d599331f54c3a0b72c5509fb279421e27f85221790ae4f4f01e",
+      "seats": [
+        {"id":71298,"name":"Sue Mckortoff","office":"Mayor","decision":"departed"},
+        {"id":71299,"name":"Myers Bennett","office":"Councillor","decision":"departed"},
+        {"id":71301,"name":"Jim King","office":"Councillor","decision":"departed"},
+        {"id":71302,"name":"Zach Poturica","office":"Councillor","decision":"departed"},
+        {"id":71303,"name":"Robert S. Appleby","office":"Water Councillor","decision":"departed"},
+        {"id":71304,"name":"Claude Moreira","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "parksville-city-council": {
+      "sources": ["https://www.parksville.ca/members-of-council"],
+      "rosterDigest": "3222d629a7e45791dd94640f63752ad380e10ff70a32474a79b9e5dfa7e16de9",
+      "seats": [
+        {"id":70931,"name":"Doug O'Brien","office":"Mayor","decision":"departed"},
+        {"id":70935,"name":"Joel Grenz","office":"Councillor","decision":"departed"},
+        {"id":70936,"name":"Sylvia Martin","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "peachland-district-council": {
+      "sources": ["https://www.peachland.ca/government/mayor-council"],
+      "rosterDigest": "5d4b329d061dc1a5f83c6a5598bdff0a2d11adb043c9d958057fe6038fea18dc",
+      "seats": [
+        {"id":71650,"name":"Patrick Van Minsel","office":"Mayor","decision":"departed"},
+        {"id":71652,"name":"David Collins","office":"Councillor","decision":"departed"},
+        {"id":71653,"name":"Terry Condon","office":"Councillor","decision":"departed"},
+        {"id":71656,"name":"Keith Thom","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "pemberton-village-council": {
+      "sources": ["https://www.pemberton.ca/government/about-the-village-of-pemberton/news/post/council-meeting-highlights-november-3-2026","https://www.pemberton.ca/government/council-meetings/mayor-council"],
+      "rosterDigest": "2d92821f7e61d3a8fad1eb8e39883e6522c1c8974aecc5d077042c847d9a5fd7",
+      "seats": [
+        {"id":71099,"name":"Laura Catherine Ramsden","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "penticton-city-council": {
+      "sources": ["https://www.penticton.ca/city-hall/city-council/meet-your-city-council"],
+      "rosterDigest": "aea5d0b062f13d5538034120eb6d1f507f7433afd28dfbd82f5e4f14f2da9802",
+      "seats": [
+        {"id":71564,"name":"Amelia Boultbee","office":"Councillor","decision":"departed"},
+        {"id":71567,"name":"Helena Konanz","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "pitt-meadows-city-council": {
+      "sources": ["https://www.pittmeadows.ca/city-hall/council/mayor-and-council-biographies","https://www.pittmeadows.ca/our-community/news/media-releases/pitt-meadows-elects-mayor-and-city-council-2026-2030-term"],
+      "rosterDigest": "ee22599ce41dfac3097c7316e1bc4b7d8c356aa70f1bf740940083aa6ea7f46e",
+      "seats": [
+        {"id":70974,"name":"Gwen O'Connell","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "port-alberni-city-council": {
+      "sources": ["https://www.portalberni.ca/meet-your-council"],
+      "rosterDigest": "28a039a2e81f6f69d5ab190a81376dbc48d2c594e0b882b6bfd7186ecf69b643",
+      "seats": [
+        {"id":72247,"name":"Sharie Minions","office":"Mayor","decision":"departed"},
+        {"id":72248,"name":"Dustin Dame","office":"Councillor","decision":"departed"},
+        {"id":72249,"name":"John Douglas","office":"Councillor","decision":"departed"},
+        {"id":72252,"name":"Todd Patola","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "port-alice-village-council": {
+      "sources": ["https://portalice.ca/wp-content/uploads/2026/11/Council-Meeting-Agenda-Nov-25.pdf#page=9","https://portalice.ca/town-hall/mayor-council/"],
+      "rosterDigest": "18199890e0751fe176de716a1ed4c4a2513465b19540790f3653c0cc34afb949",
+      "seats": [
+        {"id":71346,"name":"Kevin Cameron","office":"Mayor","decision":"departed"}
+      ]
+    },
+    "port-clements-village-council": {
+      "sources": ["https://portclements.ca/wp-content/uploads/2026/11/23-November-2-2026-Inaugural-Council-Meeting-Minutes.pdf","https://portclements.ca/municipal-government/mayor-and-council/"],
+      "rosterDigest": "aee56a5bd29d04e0c783d693e47fc19577629df389c6dc0086f15e86a2fee41b",
+      "seats": [
+        {"id":71575,"name":"Kazamir Falconbridge","office":"Councillor","decision":"departed"},
+        {"id":71576,"name":"Wayne Nicol","office":"Councillor","decision":"departed"},
+        {"id":71577,"name":"Dennis John Reindl","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "port-coquitlam-city-council": {
+      "sources": ["https://www.portcoquitlam.ca/our-government/city-council"],
+      "rosterDigest": "959d6232cdf03fc45bf2ed929f7754745f8e2b39bbfbd1e3260cbe7624559efb",
+      "seats": [
+        {"id":71338,"name":"Nancy Mccurrach","office":"Councillor","decision":"pending"}
+      ]
+    },
+    "port-edward-district-council": {
+      "sources": ["https://portedward.community-ca.highbond.com/document/33999","https://www.portedward.ca/municipal-hall/mayor-and-council","https://portedward.community-ca.highbond.com/document/33918","https://www.portedward.ca/alerts/Election-Results"],
+      "rosterDigest": "6f45dbbe67bd212326f9a7e095bd8bc3ae9c3a2d091697dfed14c9da7cd9bec1",
+      "seats": [
+        {"id":71472,"name":"Knut Bjorndal","office":"Mayor","decision":"pending"},
+        {"id":71475,"name":"Christine Mackenzie","office":"Councillor","decision":"pending"}
+      ]
+    },
+    "port-hardy-district-council": {
+      "sources": ["https://porthardy.ca/municipal-hall/our-council/current-council-members-bios/"],
+      "rosterDigest": "058f9b3abc6e7bdfa63847fa830391cd32ecf7c40edc9ac3d19f6391d3f44590",
+      "seats": [
+        {"id":70865,"name":"Dennis Dugas","office":"Councillor","decision":"departed"},
+        {"id":70866,"name":"Fred Robertson","office":"Councillor","decision":"departed"},
+        {"id":70867,"name":"Treena Smith","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "port-mcneill-town-council": {
+      "sources": ["https://portmcneill.ca/town-hall/council/"],
+      "rosterDigest": "8b2b61cadd4f1fbfb728157fa6de32e73f9c73331304280bdf5f9616335fbe61",
+      "seats": [
+        {"id":71904,"name":"Ann-Marie Baron","office":"Councillor","decision":"departed"},
+        {"id":71905,"name":"Michelle Carson","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "port-moody-city-council": {
+      "sources": ["https://www.portmoody.ca/city-government/council/"],
+      "rosterDigest": "adc884e80aaf4126ae41affde3cea0a08ca4938963fa219e0118baaacb053330",
+      "seats": [
+        {"id":71943,"name":"Meghan Lahti","office":"Mayor","decision":"departed"},
+        {"id":71944,"name":"Samantha Agtarap","office":"Councillor","decision":"departed"},
+        {"id":71945,"name":"Diana Dilworth","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "pouce-coupe-village-council": {
+      "sources": ["https://poucecoupe.ca/government/administration/mayor-council-2/"],
+      "rosterDigest": "477e3a37912a4b28ea50e2216859083be44daa8987751743c36b55a7dd86e785",
+      "seats": [
+        {"id":71439,"name":"Raymond Johnston","office":"Councillor","decision":"departed"},
+        {"id":71440,"name":"Kurtis Rabel","office":"Councillor","decision":"departed"},
+        {"id":71441,"name":"James Wall","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "powell-river-city-council": {
+      "sources": ["https://powellriver.civicweb.net/document/162340?printPdf=true","https://powellriver.ca/pages/mayor-and-councilor-directory"],
+      "rosterDigest": "f1b87670f2c83d1cac5ef9a123347e3b2d5920750dcf203e2fa0e1ed89d700da",
+      "seats": [
+        {"id":71599,"name":"Ron Woznow","office":"Mayor","decision":"departed"},
+        {"id":71600,"name":"Earl Almeida","office":"Councillor","decision":"departed"},
+        {"id":71601,"name":"George Doubt","office":"Councillor","decision":"departed"},
+        {"id":71602,"name":"Cindy Elliott","office":"Councillor","decision":"departed"},
+        {"id":71603,"name":"Trina Isakson","office":"Councillor","decision":"departed"},
+        {"id":71605,"name":"Rob Southcott","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "prince-george-city-council": {
+      "sources": ["https://www.princegeorge.ca/city-hall/mayor-council/council-members"],
+      "rosterDigest": "cf1beb5b6ac9aa80c7c8d3306a08f16151f6521c742c41bc87ad04620898b58b",
+      "seats": [
+        {"id":71233,"name":"Ron Pollilo","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "prince-rupert-city-council": {
+      "sources": ["https://www.princerupert.ca/city-hall/mayor-and-council"],
+      "rosterDigest": "8f7afb0bca6a2a1d99e5388ee9f52c63edf554e39f9b2d4e5235bb4b8254a8ec",
+      "seats": [
+        {"id":71759,"name":"Teresa Forster","office":"Councillor","decision":"retain","matchedName":"Teri Forster"},
+        {"id":71761,"name":"Gurvinder Randhawa","office":"Councillor","decision":"departed"},
+        {"id":71762,"name":"Reid Skelton-Morven","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "princeton-town-council": {
+      "sources": ["https://princeton.civicweb.net/document/73923","https://www.princeton.ca/p/council-information"],
+      "rosterDigest": "8c43a0a83bd02ae86a7deb4cb61ebaf0c7dbc6c8112c3f71c8c2bbf3d09cb33f",
+      "seats": [
+        {"id":71074,"name":"Randy Mclean","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "qualicum-beach-town-council": {
+      "sources": ["https://qualicumbeach.com/government/mayor-town-council/"],
+      "rosterDigest": "fd1b90ffd9b152ad0fed13b6db59b198d911cd91d5efa4f029172e0979426217",
+      "seats": [
+        {"id":71423,"name":"Teunis Westbroek","office":"Mayor","decision":"departed"},
+        {"id":71426,"name":"Petronella Vander Valk","office":"Councillor","decision":"departed"},
+        {"id":71427,"name":"Jean Young","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "quesnel-city-council": {
+      "sources": ["https://www.quesnel.ca/city-hall/mayor-council/meet-council"],
+      "rosterDigest": "0d35d3e9eda813b183a5770d029b3d48b2261f7e5b163093731ca7c6075a336b",
+      "seats": [
+        {"id":71516,"name":"Ron Paull","office":"Councillor","decision":"departed"},
+        {"id":71519,"name":"Debra Mckelvie","office":"Councillor","decision":"departed"},
+        {"id":71521,"name":"Martin Runge","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "radium-hot-springs-village-council": {
+      "sources": ["https://radiumhotsprings.ca/administration/mayor-council/"],
+      "rosterDigest": "6cd3c17fd328e8ead390317f9393fdb62cd9ddd3e48e44534fd5edce2a3d3258",
+      "seats": [
+        {"id":71581,"name":"Mike Gray","office":"Mayor","decision":"departed"},
+        {"id":71583,"name":"Christi Ferguson-Huston","office":"Councillor","decision":"departed"},
+        {"id":71584,"name":"Erin Palashniuk","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "revelstoke-city-council": {
+      "sources": ["https://revelstoke.civicweb.net/portal/members.aspx?id=8","https://revelstoke.ca/City-Council"],
+      "rosterDigest": "dafbcee50df688ac6728f15bc85d9ac758fcf5fe537fe4aead0262a7e5bbfd83",
+      "seats": [
+        {"id":71525,"name":"Gary Sulz","office":"Mayor","decision":"departed"},
+        {"id":71526,"name":"Matthew Cherry","office":"Councillor","decision":"departed"},
+        {"id":71530,"name":"Tim Palmer","office":"Councillor","decision":"departed"},
+        {"id":71531,"name":"Tim Stapenhurst","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "rossland-city-council": {
+      "sources": ["https://rossland.civicweb.net/document/57557","https://rossland.ca/council/"],
+      "rosterDigest": "158eecdab9362a53a701818220aac7cb41d89804c879c12b730dbfa8580a4a09",
+      "seats": [
+        {"id":72239,"name":"Eliza Boyce","office":"Councillor","decision":"departed"},
+        {"id":72240,"name":"Craig Humpherys","office":"Councillor","decision":"departed"},
+        {"id":72242,"name":"Maya Provençal","office":"Councillor","decision":"retain","matchedName":"Maya Provencal"},
+        {"id":72243,"name":"Stewart Spooner","office":"Councillor","decision":"departed"},
+        {"id":72244,"name":"Jeff Weaver","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "saanich-district-council": {
+      "sources": ["https://www.saanich.ca/EN/main/news-events/news-archives/2026-news/new-saanich-mayor-and-council-sworn-in.html","https://www.saanich.ca/EN/main/local-government/mayor-council/meet-your-council.html"],
+      "rosterDigest": "91746ffef8c95cf5929df30d2ecddc487352d8312c5d61d6042f0e1fbad9366d",
+      "seats": [
+        {"id":71544,"name":"Dean Murdock","office":"Mayor","decision":"departed"}
+      ]
+    },
+    "salmo-village-council": {
+      "sources": ["https://salmo.ca/council/"],
+      "rosterDigest": "b3a8bbc04d4499039d70328a3847fa2abfa2782b3bc9528e68456ba7a76fb617",
+      "seats": [
+        {"id":71283,"name":"Diana Lockwood","office":"Mayor","decision":"departed"},
+        {"id":71284,"name":"Melanie Cox","office":"Councillor","decision":"departed"},
+        {"id":71285,"name":"Jonathon Heatlie","office":"Councillor","decision":"departed"},
+        {"id":71287,"name":"Kenzie Neil","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "salmon-arm-city-council": {
+      "sources": ["https://www.salmonarm.ca/103/Mayor-and-Council"],
+      "rosterDigest": "4f0988f892bf915a170ba24868f90a78b28223056f1ab730f115ea01a13d6a51",
+      "seats": [
+        {"id":71956,"name":"Kevin Flynn","office":"Councillor","decision":"departed"},
+        {"id":71958,"name":"Tim Lavery","office":"Councillor","decision":"departed"},
+        {"id":71959,"name":"Sylvia Lindgren","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "sayward-village-council": {
+      "sources": ["https://www.sayward.ca/government-bylaws/mayor-council"],
+      "rosterDigest": "370dd5d3fea10ef12ab4582de01292b957ab3e702c7495f9554efc86f169e30e",
+      "seats": [
+        {"id":71124,"name":"Mark Baker","office":"Mayor","decision":"departed"},
+        {"id":71125,"name":"Scott Burchett","office":"Councillor","decision":"departed"},
+        {"id":71126,"name":"Kohen Gilkin","office":"Councillor","decision":"departed"},
+        {"id":71127,"name":"Sue Poulsen","office":"Councillor","decision":"departed"},
+        {"id":71128,"name":"Tom Tinsley","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "sechelt-district-council": {
+      "sources": ["https://www.sechelt.ca/our-government/council/"],
+      "rosterDigest": "630c080c40bc0c9bd6b4ca7d674369e81ea5433dff496741f0fd09aab75d0224",
+      "seats": [
+        {"id":72218,"name":"Donna Bell","office":"Councillor","decision":"departed"},
+        {"id":72219,"name":"Dianne Mclauchlan","office":"Councillor","decision":"departed"},
+        {"id":72220,"name":"Brenda Rowe","office":"Councillor","decision":"departed"},
+        {"id":72221,"name":"Adam Shepherd","office":"Councillor","decision":"departed"},
+        {"id":72222,"name":"Alton Toth","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "sicamous-district-council": {
+      "sources": ["https://www.sicamous.ca/live-here/news/post/district-of-sicamous-inaugural-council-meeting-2026"],
+      "rosterDigest": "326bef3449116c418e2a5261ecf31d1d60650f9f0e4986c531f8041af1078a09",
+      "seats": [
+        {"id":71921,"name":"Colleen Anderson","office":"Mayor","decision":"departed"},
+        {"id":71923,"name":"Pam Beech","office":"Councillor","decision":"departed"},
+        {"id":71926,"name":"Malcolm Makayev","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "sidney-town-council": {
+      "sources": ["https://www.sidney.ca/government/your-council/"],
+      "rosterDigest": "6302972d05de97f1ec055cb4597c1e0051f77aae58c20784322ea10cf0d60b1d",
+      "seats": [
+        {"id":72032,"name":"Cliff Mcneil-Smith","office":"Mayor - Sidney","decision":"departed"},
+        {"id":72034,"name":"Sara Duncan","office":"Councillor","decision":"departed"},
+        {"id":72038,"name":"Chad Rintoul","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "silverton-village-council": {
+      "sources": ["https://silverton.civicweb.net/Portal/MeetingInformation.aspx?Id=242"],
+      "rosterDigest": "749e9eb416ce66d5b40e42fdaac06dca9b19bb673a5ae7d7eb65b003308c7b0f",
+      "seats": [
+        {"id":71267,"name":"Leah Main","office":"Councillor","decision":"departed"},
+        {"id":71268,"name":"Brian Mills","office":"Councillor","decision":"departed"},
+        {"id":71269,"name":"Margaret Scaia","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "slocan-village-council": {
+      "sources": ["https://www.slocancity.com/council/"],
+      "rosterDigest": "d163829b18f944673cd3cd6631b3dea5b84eba2150c63652cc328fba2bc7d7c5",
+      "seats": [
+        {"id":70961,"name":"Jessica Lunn","office":"Mayor","decision":"departed"},
+        {"id":70962,"name":"Ezra Buller","office":"Councillor","decision":"departed"},
+        {"id":70963,"name":"Jordan Knott","office":"Councillor","decision":"departed"},
+        {"id":70964,"name":"Madeleine Perriere","office":"Councillor","decision":"departed"},
+        {"id":70965,"name":"Joanna Van Bynen","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "smithers-town-council": {
+      "sources": ["https://www.smithers.ca/node/490"],
+      "rosterDigest": "f234f1abb774d9bd6861e68f43a31362f488ccd1d6ace9a2675d58042fa1bbf7",
+      "seats": [
+        {"id":71444,"name":"Gladys Atrill","office":"Mayor","decision":"departed"},
+        {"id":71446,"name":"Calvin Elliot","office":"Councillor","decision":"retain","matchedName":"CALVIN ELLIOTT"}
+      ]
+    },
+    "sooke-district-council": {
+      "sources": ["https://www.sooke.ca/municipal-hall/council-and-governance/elected-officials/"],
+      "rosterDigest": "e4392a1fdf650b7482a0f213c0b4069cb7689ee95e959da445bdaffeec7cc861",
+      "seats": [
+        {"id":70886,"name":"Maja Tait","office":"Mayor","decision":"departed"},
+        {"id":70887,"name":"Jeff Bateman","office":"Councillor","decision":"departed"},
+        {"id":70888,"name":"Al Beddows","office":"Councillor","decision":"departed"},
+        {"id":70889,"name":"Dana Lajeunesse","office":"Councillor","decision":"departed"},
+        {"id":70890,"name":"Megan Mcmath","office":"Councillor","decision":"departed"},
+        {"id":70892,"name":"Tony St-Pierre","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "sparwood-district-council": {
+      "sources": ["https://www.sparwood.ca/municipal-hall/contact"],
+      "rosterDigest": "5ada48ebb346f712bfd931d4e3c1d3add863cc5ec015f74fbd9f881b51eeddf6",
+      "seats": [
+        {"id":71009,"name":"David Wilks","office":"Mayor, District Of Sparwood","decision":"departed"},
+        {"id":71010,"name":"Sam Atwal","office":"Councillor","decision":"departed"},
+        {"id":71011,"name":"John Baher","office":"Councillor","decision":"departed"},
+        {"id":71012,"name":"Amy Cardozo","office":"Councillor","decision":"departed"},
+        {"id":71013,"name":"Jason Christensen","office":"Councillor","decision":"departed"},
+        {"id":71014,"name":"Steve Kallies","office":"Councillor","decision":"retain","matchedName":"Steven Kallies"},
+        {"id":71015,"name":"Chris Nand","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "squamish-district-council": {
+      "sources": ["https://squamish.ca/government-and-administration/district-information/news/2026-2030-squamish-council-inaugurated/"],
+      "rosterDigest": "3e2b2532c3f7155baddc8a73cc395fe20adc3cbb00e646b1ba7411af8625e4d5",
+      "seats": [
+        {"id":71032,"name":"Armand Hurford","office":"Mayor","decision":"departed"},
+        {"id":71034,"name":"John French","office":"Councillor","decision":"departed"},
+        {"id":71035,"name":"Lauren Greenlaw","office":"Councillor","decision":"departed"},
+        {"id":71036,"name":"Andrew Hamilton","office":"Councillor","decision":"departed"},
+        {"id":71037,"name":"Chris Pettingill","office":"Councillor","decision":"departed"},
+        {"id":71038,"name":"Jenna Stoner","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "stewart-district-council": {
+      "sources": ["https://districtofstewart.com/district-hall/district-council/mayor-and-councillors","https://districtofstewart.com/uploads/_annual_reports/2022-Annual-Report_r.pdf#page=4"],
+      "rosterDigest": "a6be2b1deabdd5a62539f44cd51efbfacd6b444855af41537bdfe83fc5259198",
+      "seats": [
+        {"id":71156,"name":"Angela Band Danuser","office":"Mayor","decision":"departed"},
+        {"id":71157,"name":"Frank Kamermans","office":"Councillor","decision":"departed"},
+        {"id":71158,"name":"Jessica Kennedy","office":"Councillor","decision":"departed"},
+        {"id":71159,"name":"Keenan Kennedy","office":"Councillor","decision":"retain","matchedName":"John Keenan Kennedy"},
+        {"id":71160,"name":"Hopi Kruchkowski","office":"Councillor","decision":"departed"},
+        {"id":71161,"name":"Sean Pownall","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "summerland-district-council": {
+      "sources": ["https://www.summerland.ca/your-city-hall/mayor-council"],
+      "rosterDigest": "4e2bc2fc5f1a30ecd2da47674cadccf82a11ec094c7ab46bf9003ccc1e1ee77c",
+      "seats": [
+        {"id":72126,"name":"Janet Peake","office":"Councillor","decision":"departed"},
+        {"id":72128,"name":"Marty Van Alphen","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "sun-peaks-mountain-resort-municipality-council": {
+      "sources": ["https://www.sunpeaksmunicipality.ca/municipal-hall/council"],
+      "rosterDigest": "d9b2052350b913a0f03e208b22e1342190b709a33837f35dbd933c9867c122ad",
+      "seats": [
+        {"id":71966,"name":"Kelly Dye","office":"Councillor","decision":"departed"},
+        {"id":71967,"name":"Len Hrycan","office":"Councillor","decision":"departed"},
+        {"id":71968,"name":"Julie Kimmel","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "surrey-city-council": {
+      "sources": ["https://www.surrey.ca/city-government/mayor-council"],
+      "rosterDigest": "415aa7bc24ed1f922ae58e2e47415c3d25508a1b565c70b3aa9362b77adca253",
+      "seats": [
+        {"id":71850,"name":"Brenda Locke","office":"Mayor","decision":"departed"},
+        {"id":71851,"name":"Linda Annis","office":"Councillor","decision":"departed"},
+        {"id":71853,"name":"Mike Bose","office":"Councillor","decision":"departed"},
+        {"id":71855,"name":"Gordon Hepner","office":"Councillor","decision":"departed"},
+        {"id":71856,"name":"Pardeep Kooner","office":"Councillor","decision":"departed"},
+        {"id":71857,"name":"Mandeep Nagra","office":"Councillor","decision":"retain","matchedName":"Mandeep Singh Nagra"},
+        {"id":71858,"name":"Rob Stutt","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "tahsis-village-council": {
+      "sources": ["https://villageoftahsis.com/government/our-organization/council/"],
+      "rosterDigest": "64d75ee73f532845334f6a078cb0f492398c55f5303330ef9c1587ac27f736a8",
+      "seats": [
+        {"id":70991,"name":"Martin Davis","office":"Mayor","decision":"departed"},
+        {"id":70992,"name":"Douglas Elliott","office":"Councillor","decision":"departed"},
+        {"id":70993,"name":"Sarah Fowler","office":"Councillor","decision":"departed"},
+        {"id":70994,"name":"Meggan Joseph","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "taylor-district-council": {
+      "sources": ["https://districtoftaylor.com/mayor-council/"],
+      "rosterDigest": "0e5348efba26ac6bd0e9b07341e8f0786adc09972ed14c5bf0c1895dd836e447",
+      "seats": [
+        {"id":72159,"name":"Desirae Graziano","office":"Councillor","decision":"departed"},
+        {"id":72160,"name":"Betty Ponto","office":"Councillor","decision":"departed"},
+        {"id":72161,"name":"Michelle Turnbull","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "telkwa-village-council": {
+      "sources": ["https://www.telkwa.ca/mayor-and-council"],
+      "rosterDigest": "fcee6ed8152a49dcf71f83b05a834c042e441235914332978d6cd279e0185783",
+      "seats": [
+        {"id":71714,"name":"Leroy Dekens","office":"Mayor","decision":"departed"},
+        {"id":71716,"name":"Cathy Frenette","office":"Councillor","decision":"departed"},
+        {"id":71718,"name":"Simon Schat","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "terrace-city-council": {
+      "sources": ["https://terrace.civicweb.net/Portal/MeetingInformation.aspx?Id=769&Org=Cal","https://www.terrace.ca/city-hall/mayor-council"],
+      "rosterDigest": "29f980796a87ea05c1d0979b7003eeb6633e5a5c68763bc6735c9fd58f1f2d45",
+      "seats": [
+        {"id":71323,"name":"Inder Dhillon","office":"Councillor","decision":"departed"},
+        {"id":71324,"name":"Brian Downie","office":"Councillor","decision":"departed"},
+        {"id":71325,"name":"Dave Stewart Gordon","office":"Councillor","decision":"departed"},
+        {"id":71326,"name":"Sarah Zimmerman","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "tofino-district-council": {
+      "sources": ["https://tofino.ca/your-government/council/mayor-council/"],
+      "rosterDigest": "41b09d1f90b2a782de30e70833329ae22987990515426209fe62630160ab4e16",
+      "seats": [
+        {"id":71062,"name":"Dan Law","office":"Councillor","decision":"departed"},
+        {"id":71063,"name":"Allen Anderson","office":"Councillor","decision":"pending"},
+        {"id":71064,"name":"Duncan Mcmaster","office":"Councillor","decision":"departed"},
+        {"id":71065,"name":"Ali Elizabeth Sawyer","office":"Councillor","decision":"pending"},
+        {"id":71066,"name":"Sarah Rae Sloman","office":"Councillor","decision":"pending"},
+        {"id":71068,"name":"Kat Rae Thomas","office":"Councillor","decision":"pending"},
+        {"id":97808,"name":"Dan Law","office":"Mayor","decision":"departed"},
+        {"id":97810,"name":"Duncan McMaster","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "trail-city-council": {
+      "sources": ["https://trail.ca/city-hall/mayor-council/council-members/","https://trail.ca/city-hall/mayor-council/mayor/"],
+      "rosterDigest": "855aa6012c3e431cae6ed25924a2d0012c328646cd819451f60deb6d446eff4c",
+      "seats": [
+        {"id":71930,"name":"Colleen Jones","office":"Mayor","decision":"departed"},
+        {"id":71935,"name":"Doug E. Wilson","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "tumbler-ridge-district-council": {
+      "sources": ["https://districtoftumblerridge.ca/p/district-council"],
+      "rosterDigest": "4227ee96e3810776d42351561765e4bd7ac925fc46bead730921eb4c3303c6d1",
+      "seats": [
+        {"id":72089,"name":"Luanna Dusseault","office":"Councillor","decision":"departed"},
+        {"id":72090,"name":"Roxanne Gulick","office":"Councillor","decision":"departed"},
+        {"id":72092,"name":"Ken Klikach","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "ucluelet-district-council": {
+      "sources": ["https://ucluelet.ca/government/mayor-and-council/"],
+      "rosterDigest": "d6cfa4d043f7b7976d60342747ec99032506ad3e2ac7c6cbc6261530c51a2cf4",
+      "seats": [
+        {"id":71396,"name":"Marilyn Mcewen","office":"Councillor","decision":"departed"},
+        {"id":71398,"name":"Jennifer A. Hoar","office":"Councillor","decision":"departed"},
+        {"id":71399,"name":"Ian Kennington","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "valemount-village-council": {
+      "sources": ["https://valemount.ca/village-office/mayor-council/"],
+      "rosterDigest": "ce955708aa877d49a44c890ee06c68cc8c0a2865b3513973109f4b1d8dadd612",
+      "seats": [
+        {"id":71691,"name":"Hollie Blanchette","office":"Councillor","decision":"departed"},
+        {"id":71692,"name":"Pete Pearson","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "vancouver-city-council": {
+      "sources": ["https://vancouver.ca/news-calendar/vancouver-mayor-and-council-officially-sworn-in-today-nov-2026.aspx","https://vancouver.ca/news-calendar/vancouver-park-board-commissioners-officially-sworn-in-nov-2026.aspx"],
+      "rosterDigest": "6713bcb64442b80195c66e21037c58ee6f250152bcf4fc75212466aac101125f",
+      "seats": [
+        {"id":72095,"name":"Ken Sim","office":"Mayor","decision":"departed"},
+        {"id":72096,"name":"Rebecca Bligh","office":"Councillor","decision":"departed"},
+        {"id":72099,"name":"Lisa Dominato","office":"Councillor","decision":"departed"},
+        {"id":72101,"name":"Sarah Kirby-Yung","office":"Councillor","decision":"departed"},
+        {"id":72103,"name":"Peter Meiszner","office":"Councillor","decision":"departed"},
+        {"id":72104,"name":"Brian Montague","office":"Councillor","decision":"departed"},
+        {"id":72105,"name":"Lenny Zhou","office":"Councillor","decision":"departed"},
+        {"id":96914,"name":"Jas Virdi","office":"Commissioner","decision":"departed"},
+        {"id":96915,"name":"Adriane Carr","office":"Councillor","decision":"departed"},
+        {"id":96916,"name":"Angela Haer","office":"Commissioner","decision":"departed"},
+        {"id":96917,"name":"Brennan Bastyovanszky","office":"Commissioner","decision":"departed"},
+        {"id":96919,"name":"Marie-Claire Howard","office":"Commissioner","decision":"departed"},
+        {"id":96920,"name":"Laura Christensen","office":"Commissioner","decision":"departed"},
+        {"id":96921,"name":"Christine Boyle","office":"Councillor","decision":"departed"},
+        {"id":96922,"name":"Scott Jensen","office":"Commissioner","decision":"departed"}
+      ]
+    },
+    "vanderhoof-district-council": {
+      "sources": ["https://vanderhoof.civicweb.net/document/99667/2026-11-09%20RCM%20DRAFT.pdf?handle=E2939D063D074594832FC8C4CDD71CF4","https://vanderhoof.civicweb.net/document/99341/2026-11-02%20Inaugural%20DRAFT.pdf?handle=730762F81ACB49099479668E41815D02","https://vanderhoof.ca/municipal-hall/mayor-council/"],
+      "rosterDigest": "7e713234e1a835ea4f875c73a27d0646c1cff17893b0cf32b2a51dcc3638ad60",
+      "seats": [
+        {"id":71723,"name":"Tom Bulmer","office":"Councillor","decision":"departed"},
+        {"id":71724,"name":"Brian Frenkel","office":"Councillor","decision":"departed"},
+        {"id":71727,"name":"David Vandolah","office":"Councillor","decision":"retain","matchedName":"David L Van Dolah"},
+        {"id":71728,"name":"Kenneth Young","office":"Councillor","decision":"retain","matchedName":"Ken D Young"}
+      ]
+    },
+    "vernon-city-council": {
+      "sources": ["https://www.vernon.ca/government-services/mayor-council"],
+      "rosterDigest": "45a6d902c9c7cb4d3b3bd46d08d7707fec47cacbfac11a3e82cc8d78bb2bbe34",
+      "seats": [
+        {"id":71185,"name":"Victor I. Cumming","office":"Mayor","decision":"departed"},
+        {"id":71188,"name":"Kari L. Gares","office":"Councillor","decision":"pending"}
+      ]
+    },
+    "victoria-city-council": {
+      "sources": ["https://www.victoria.ca/city-government/mayor-council/members-council","https://www.victoria.ca/city-government/mayor-council/mayor-marianne-alto"],
+      "rosterDigest": "4f8f94702dd64780c2f8b39a4fdc3196dbcb45126e404e18cc10536b1a9e6d10",
+      "seats": [
+        {"id":71277,"name":"Susan Kim","office":"Councillor","decision":"departed"},
+        {"id":71278,"name":"Krista Loughton","office":"Councillor","decision":"departed"},
+        {"id":96923,"name":"Chris Coleman","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "view-royal-town-council": {
+      "sources": ["https://www.viewroyal.ca/EN/main/town/mayor-council/faq.html"],
+      "rosterDigest": "6df4f93c51598fef528906db796b2d6b505b5d07116c628fbe80d3db51991822",
+      "seats": [
+        {"id":72136,"name":"Sid Tobias","office":"Mayor","decision":"departed"},
+        {"id":72138,"name":"Damian Kowalewich","office":"Councillor","decision":"departed"},
+        {"id":72140,"name":"Alison Mackenzie","office":"Councillor","decision":"departed"},
+        {"id":72141,"name":"Ron Mattson","office":"Councillor","decision":"departed"},
+        {"id":72142,"name":"John Rogers","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "warfield-village-council": {
+      "sources": ["https://warfield.ca/village-office/mayor-council/"],
+      "rosterDigest": "d88b3ba13a71de408805f060a77850afd773e5a9c5efbc4d64b86754e9b6f6a0",
+      "seats": [
+        {"id":72062,"name":"Carolyn Amantea","office":"Councillor","decision":"departed"},
+        {"id":72063,"name":"Jim Hill","office":"Councillor","decision":"departed"},
+        {"id":72064,"name":"Ray Masleck","office":"Councillor","decision":"retain","matchedName":"RAYMOND MASLECK"},
+        {"id":72065,"name":"Fran Noone","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "wells-district-council": {
+      "sources": ["https://www.wells.ca/district-wells/mayor-council"],
+      "rosterDigest": "566d901afb229b1ddc265b8d1278545ca75447ae12f4b1e706c5a33b5e444828",
+      "seats": [
+        {"id":70881,"name":"Ed Coleman","office":"Mayor","decision":"departed"},
+        {"id":70882,"name":"Dorothera Funk","office":"Councillor","decision":"departed"},
+        {"id":70883,"name":"Jennifer Lewis","office":"Councillor","decision":"departed"},
+        {"id":70885,"name":"Dirk Van Stralen","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "west-kelowna-city-council": {
+      "sources": ["https://www.westkelownacity.ca/city-hall/mayor-and-council/contact-mayor-and-council/"],
+      "rosterDigest": "f98d2664ddbcb698becc09e2295504af1d3144ef49cabab57cc43ad3b7d1baeb",
+      "seats": [
+        {"id":72041,"name":"Gord Milsom","office":"Mayor","decision":"departed"},
+        {"id":72043,"name":"Rick De Jong","office":"Councillor","decision":"pending"},
+        {"id":72044,"name":"Jason Friesen","office":"Councillor","decision":"departed"},
+        {"id":72047,"name":"Carol Zanon","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "west-vancouver-district-council": {
+      "sources": ["https://www.westvancouver.ca/mayor-council"],
+      "rosterDigest": "627928528539410297fd4f0814e040ab60b61a316f6e63afbdf628a84baec34c",
+      "seats": [
+        {"id":71048,"name":"Mark Sager","office":"Mayor","decision":"departed"},
+        {"id":71049,"name":"Christine Cassidy","office":"Councillor","decision":"departed"},
+        {"id":71050,"name":"Nora Gambioli","office":"Councillor","decision":"departed"},
+        {"id":71053,"name":"Sharon Thompson","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "whistler-municipal-council": {
+      "sources": ["https://www.whistler.ca/mayor-council/your-council/"],
+      "rosterDigest": "70c333a45ab05c03dbafafb461cb4df79544f7374d80aa4cec40377359cfb45f",
+      "seats": [
+        {"id":71644,"name":"Ralph Forsyth","office":"Councillor","decision":"departed"},
+        {"id":71646,"name":"Jessie Morden","office":"Councillor","decision":"departed"},
+        {"id":71647,"name":"Jeff Murl","office":"Councillor","decision":"departed"},
+        {"id":97814,"name":"Arthur DeJong","office":"Councillor","decision":"pending"}
+      ]
+    },
+    "white-rock-city-council": {
+      "sources": ["https://www.whiterockcity.ca/736/Mayor-and-Council"],
+      "rosterDigest": "ef99262e9fcec507eb2f5d77ce9f32e2019dadb2ae0a5bf181dbe6b58ac356af",
+      "seats": [
+        {"id":71249,"name":"Megan Knight","office":"Mayor","decision":"departed"},
+        {"id":71251,"name":"Elaine Cheung","office":"Councillor","decision":"departed"},
+        {"id":71252,"name":"Ernie Klassen","office":"Councillor","decision":"departed"},
+        {"id":71254,"name":"Michele Partridge","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "williams-lake-city-council": {
+      "sources": ["https://www.williamslake.ca/m/NewsFlash/Home/Detail/1030"],
+      "rosterDigest": "b0d3ad374726b79989a68d702b4a7c92870ffd09b0a0408d8a2cfee7296eaa1e",
+      "seats": [
+        {"id":71080,"name":"Sheila Boehm","office":"Councillor","decision":"departed"},
+        {"id":71081,"name":"Joan Flaspohler","office":"Councillor","decision":"departed"},
+        {"id":71082,"name":"Jazmyn Lyons","office":"Councillor","decision":"departed"}
+      ]
+    },
+    "zeballos-village-council": {
+      "sources": ["https://www.zeballos.com/home/municipal-services/council-staff/"],
+      "rosterDigest": "1437e7fdaf53a1571484d0715ec9754d7927e8c673661ba86bbc5855930854d7",
+      "seats": [
+        {"id":71789,"name":"Julie Colborne","office":"Mayor","decision":"departed"},
+        {"id":71790,"name":"Ronald Deck","office":"Councillor","decision":"departed"},
+        {"id":71793,"name":"Adrian O'Connor","office":"Councillor","decision":"departed"}
+      ]
+    }
+  }
+}

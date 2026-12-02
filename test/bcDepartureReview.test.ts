@@ -57,19 +57,20 @@ function save(slug: string, winners: Rep[], source = municipalTargets[slug].open
 }
 
 test("the Port Hardy and Burnaby IDs survive while uncertain names and partial stored rosters stay pending", async (t) => {
+  t.mock.timers.enable({ apis: ["Date"], now: new Date("2026-12-02T12:00:00-08:00") });
   const sun = "sun-peaks-mountain-resort-municipality-council", port = "port-hardy-district-council";
-  const burnaby = "burnaby-city-council", merritt = "merritt-city-council";
+  const burnaby = "burnaby-city-council", cacheCreek = "cache-creek-village-council";
   const sp = (name: string, office = "Councillor", id?: number) => member("Sun Peaks", "5933045", name, office, id);
   const former = sp("Al Raine", "Mayor", 71965);
   const pat = member("Port Hardy", "5943023", "Patricia Corbett-Labatt", "Mayor", 70863);
   const richard = member("Burnaby", "5915025", "Richard T. Lee", "Councillor", 96867);
-  const mike = member("Merritt", "5933006", "Mike Goetz", "Mayor", 70952);
-  const current = [former, sp("Kelly Dye", "Councillor", 71966), pat, richard, mike];
+  const ranta = member("Cache Creek", "5933024", "P.A. John Ranta", "Mayor", 71781);
+  const current = [former, sp("Kelly Dye", "Councillor", 71966), pat, richard, ranta];
   await mockSnapshot(t, current);
   const winners = [sp("Jason White", "Mayor"), sp("Rob O'Toole"), sp("Brian Gillespie"), sp("Dave Burnham"), sp("Liz Wilkinson")];
   await save(port, [member("Port Hardy", "5943023", "Pat Corbett-Labatt", "Mayor")]);
   await save(burnaby, [member("Burnaby", "5915025", "Richard T Lee"), member("Burnaby", "5915025", "Cindy Lee")]);
-  await save(merritt, [member("Merritt", "5933006", "Michael Goetz", "Mayor")]);
+  await save(cacheCreek, [member("Cache Creek", "5933024", "Carmen Ranta")]);
   for (const [rows, source] of [[winners.slice(0, 1), municipalTargets[sun].opennorthUrl], [winners, municipalTargets[burnaby].opennorthUrl]] as const) {
     await save(sun, rows, source);
     const result = await computeMunicipalAggregateDiff();
@@ -82,15 +83,14 @@ test("the Port Hardy and Burnaby IDs survive while uncertain names and partial s
   assert.deepEqual(sorted(result.combined.changed.map((r) => r.id)), [70863, 96867]);
   assert.deepEqual(result.mayors.diff.changed.map((r) => r.id), [70863]);
   assert.deepEqual(result.councillors.diff.changed.map((r) => r.id), [96867]);
-  assert.deepEqual(result.combined.deleted.map((r) => r.id), [71965]);
+  assert.deepEqual(sorted(result.combined.deleted.map((r) => r.id)), [71965, 71966]);
   assert.deepEqual(result.mayors.diff.deleted.map((r) => r.id), [71965]);
-  assert.deepEqual(result.councillors.diff.deleted, []);
+  assert.deepEqual(result.councillors.diff.deleted.map((r) => r.id), [71966]);
   assert.deepEqual(result.councils.find((c) => c.slug === burnaby)!.diff!.added.map((r) => r.name), ["Cindy Lee"]);
   assert.deepEqual(result.councils.find((c) => c.slug === port)!.diff!.added, []);
-  const pending = result.councils.find((c) => c.slug === merritt)!;
+  const pending = result.councils.find((c) => c.slug === cacheCreek)!;
   assert.deepEqual(pending.diff!.counts, { added: 0, changed: 0, deleted: 0 });
-  assert.match(pending.diffError!, /"retainedIds":\[70952\],"withheldAdditions":\["Michael Goetz"\]/);
-  assert.match(result.councils.find((c) => c.slug === sun)!.diffError!, /71966/);
+  assert.match(pending.diffError!, /"retainedIds":\[71781\],"withheldAdditions":\["Carmen Ranta"\]/);
 });
 
 test("a stored Lumby success with Lori alone cannot remove Sherry or Randal from any diff", async (t) => {
