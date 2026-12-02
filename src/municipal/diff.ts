@@ -10,6 +10,7 @@ import { getDataDir, getStoredRun } from "../storage/runStore";
 import { normalizeSlug } from "../slug";
 import { normalizeRepBoundary } from "../util/boundary";
 import { municipalTargets } from "./index";
+import { compatibleBcCouncilNames, matchBcCouncilNames } from "./bcNames";
 
 const YOUCOUNT_BASE = "https://www.youcount.ca/representatives";
 const AGGREGATE_FILE = "_aggregate-diff.json";
@@ -43,7 +44,7 @@ export type MunicipalAggregateDiff = {
     councilsQueried: number;
   };
   currentSource: string;
-  /** All 108 councils: scraped reps vs YouCount (mayors + councillors). */
+  /** Registered councils: scraped reps vs YouCount (mayors + councillors). */
   combined: RepDiff;
   mayors: MunicipalRoleDiff;
   councillors: MunicipalRoleDiff;
@@ -167,6 +168,80 @@ async function fetchYouCountMunicipal(
   return { total: filtered.length, reps: filtered };
 }
 
+const BC_PROVINCE = "British Columbia";
+const BC_MUNICIPALITIES = "British Columbia Municipalities";
+const BC_YOUCOUNT_URL = `${YOUCOUNT_BASE}?gov_level=municipal&province=British+Columbia&limit=1000`;
+
+async function fetchBcSnapshot(): Promise<Rep[]> {
+  const rows: Rep[] = [];
+  const ids = new Set<number>();
+  let total: number | undefined;
+  for (;;) {
+    const { data } = await http.get<{
+      objects: Rep[];
+      meta: { total_count: number; offset: number; next: string | null };
+    }>(BC_YOUCOUNT_URL, { params: { offset: rows.length } });
+    const meta = data?.meta;
+    if (
+      !Array.isArray(data?.objects) || !Number.isSafeInteger(meta?.total_count) ||
+      meta.total_count < 0 || meta.offset !== rows.length ||
+      (total !== undefined && meta.total_count !== total)
+    ) {
+      throw new Error("Incomplete BC municipal YouCount snapshot: invalid page metadata");
+    }
+    total = meta.total_count;
+    for (const rep of data.objects) {
+      if (rep.id == null || ids.has(rep.id)) {
+        throw new Error("Incomplete BC municipal YouCount snapshot: missing or repeated ID");
+      }
+      ids.add(rep.id);
+      rows.push(normalizeRepBoundary(rep));
+    }
+    if (rows.length === total && meta.next === null) break;
+    if (!data.objects.length || !meta.next || rows.length >= total) {
+      throw new Error(`Incomplete BC municipal YouCount snapshot: received ${rows.length} of ${total}`);
+    }
+  }
+  // The API also returns provincial and federal seats for this query.
+  return rows.filter((row) => row.gov_level === "municipal" && row.province === BC_PROVINCE);
+}
+
+// CivicInfo's older rows use titles such as "Mayor - Sidney" and
+// "Councillor, District Of Mission". Do not include municipal employees.
+function bcCouncilRole(office: string | undefined): string {
+  const role = normalizeOffice(office);
+  if (/^Mayor(?:$|\s*[-,]\s*)/i.test(role)) return "Mayor";
+  if (/^(?:(?:Regional|City) )?Councillor(?:$| At Large$|\s*[-,]\s*)/i.test(role) ||
+      /^Deputy Mayor$/i.test(role)) {
+    return "Councillor";
+  }
+  return role;
+}
+
+function bcCouncilSnapshot(snapshot: Rep[], slug: string, scraped: Rep[]): Rep[] {
+  // The CSD distinguishes the identically named cities and districts of Langley
+  // and North Vancouver. A name-only match would mix their two councils.
+  const boundary = scraped.find((r) => r.boundary?.startsWith("census-subdivisions/"))?.boundary;
+  const district = inferDistrictName(slug, scraped);
+  if (!boundary) {
+    const matches = snapshot.filter((r) =>
+      r.organization === BC_MUNICIPALITIES && r.district_name === district && r.boundary
+    );
+    if (new Set(matches.map((r) => r.boundary)).size > 1) {
+      throw new Error(`Ambiguous BC municipal boundary for ${slug}`);
+    }
+  }
+  const roles = new Set(["Mayor", "Councillor"]);
+  // Some returning sources also cover elected park or water commissioners.
+  if (slug === "vancouver-city-council") roles.add("Commissioner");
+  if (scraped.some((r) => r.elected_office === "Water Councillor")) roles.add("Water Councillor");
+  return snapshot.filter((row) => {
+    const legacy = row.organization === BC_MUNICIPALITIES &&
+      (boundary ? row.boundary === boundary : row.district_name === district);
+    return (row.organization === slug || legacy) && roles.has(bcCouncilRole(row.elected_office));
+  });
+}
+
 function tagOrganization(reps: Rep[], organization: string): TaggedRep[] {
   return reps.map((r) => ({ ...r, organization }));
 }
@@ -184,14 +259,14 @@ async function loadScrapedByCouncil(): Promise<
   return byCouncil;
 }
 
-function splitByRole(reps: TaggedRep[]): {
+function splitByRole(reps: TaggedRep[], isBc = false): {
   mayors: TaggedRep[];
   councillors: TaggedRep[];
 } {
   const mayors: TaggedRep[] = [];
   const councillors: TaggedRep[] = [];
   for (const r of reps) {
-    if (isMayorOffice(r.elected_office)) mayors.push(r);
+    if (isMayorOffice(isBc ? bcCouncilRole(r.elected_office) : r.elected_office)) mayors.push(r);
     else councillors.push(r);
   }
   return { mayors, councillors };
@@ -203,24 +278,75 @@ function readField(rep: Rep, field: string): string {
   return String(v);
 }
 
+/** Keep each YouCount seat ID. A former seat is a separate deletion even when the person returned. */
+function matchBcSeats(latest: Rep[], current: Rep[], council: string): Map<Rep, Rep> {
+  const pairs = new Map<Rep, Rep>();
+  const used = new Set<Rep>();
+  function resolve(eligible: (winner: Rep, old: Rep) => boolean) {
+    const unmatched = latest.filter((rep) => !pairs.has(rep));
+    const unclaimed = current.filter((rep) => !used.has(rep));
+    for (const [winner, old] of matchBcCouncilNames(unmatched, unclaimed, eligible)) {
+      pairs.set(winner, old);
+      used.add(old);
+    }
+  }
+  const sameOffice = (winner: Rep, old: Rep) => bcCouncilRole(winner.elected_office) === bcCouncilRole(old.elected_office);
+  const email = (rep: Rep) => rep.email?.trim().toLowerCase();
+  const sameEmail = (a: Rep, b: Rep) => !!email(a) && email(a) === email(b);
+  resolve((winner, old) => winner.id != null && winner.id === old.id);
+  // Prefer a confirmed seat in the current office over a separate former seat.
+  resolve((winner, old) => sameOffice(winner, old) && sameEmail(winner, old));
+  resolve(sameOffice);
+  // A legacy feed and the council feed can both carry the same published email.
+  // If the office, person and email match, retain the council-specific ID.
+  resolve((winner, old) => sameOffice(winner, old) && sameEmail(winner, old) && old.organization === council);
+  resolve(sameEmail);
+  resolve(() => true);
+  for (const winner of latest) {
+    if (pairs.has(winner)) continue;
+    const ambiguous = current.filter((old) => !used.has(old) && compatibleBcCouncilNames(winner, old));
+    if (ambiguous.length) {
+      throw new Error(`Ambiguous seat for ${winner.name} in ${council}; review YouCount IDs ${ambiguous.map((r) => r.id).join(", ")}`);
+    }
+  }
+  return pairs;
+}
+
+function bcPersonDiff(latest: Rep[], current: Rep[], council: string, matches: Map<Rep, Rep>): RepDiff {
+  const used = new Set<Rep>();
+  const inScope = new Set(current);
+  const compare = (old: Rep[], fresh: Rep[]) => getDiff({
+    currentReps: old, latestReps: fresh,
+    primaryFields: [...MUNICIPAL_PRIMARY],
+    secondaryFields: [...MUNICIPAL_SECONDARY, "name"],
+    matchField: (_, field) => field === "organization" ? council : "matched",
+  });
+  const diffs: RepDiff[] = [];
+  for (const rep of latest) {
+    const prior = matches.get(rep);
+    if (!prior || !inScope.has(prior)) {
+      diffs.push(compare([], [rep]));
+      continue;
+    }
+    used.add(prior);
+    // Election returns can confirm a seat without publishing an email or party.
+    diffs.push(compare([prior], [{ ...rep, email: rep.email || prior.email, party_name: rep.party_name || prior.party_name }]));
+  }
+  for (const rep of current) if (!used.has(rep)) diffs.push(compare([rep], []));
+  return mergeDiffs(diffs);
+}
+
 function computeRoleDiff(
   scrapeReps: TaggedRep[],
   youcountReps: Rep[],
-  organizationSlug?: string,
+  councilOf: (rep: Rep) => string,
 ): RepDiff {
   return getDiff({
-    currentReps: youcountReps,
     latestReps: scrapeReps,
+    currentReps: youcountReps,
     primaryFields: [...MUNICIPAL_PRIMARY],
     secondaryFields: [...MUNICIPAL_SECONDARY],
-    ...(organizationSlug && {
-      // Scrape side always has organization = council slug (tagOrganization).
-      // Use slug for identity matching; secondary compare keeps raw YouCount values.
-      matchField: (rep, field) => {
-        if (field === "organization") return organizationSlug;
-        return readField(rep, field);
-      },
-    }),
+    matchField: (rep, field) => field === "organization" ? councilOf(rep) : readField(rep, field),
   });
 }
 
@@ -239,7 +365,7 @@ function mergeDiffs(diffs: RepDiff[]): RepDiff {
       changed: changed.length,
     },
     primaryFields: [...diffs[0]!.primaryFields],
-    secondaryFields: [...diffs[0]!.secondaryFields],
+    secondaryFields: [...new Set(diffs.flatMap((d) => d.secondaryFields))],
     date: new Date().toISOString(),
   };
 }
@@ -307,36 +433,67 @@ export async function computeMunicipalAggregateDiff(): Promise<MunicipalAggregat
   let councilsQueried = 0;
   let fetchError: string | null = null;
 
+  const bcMayorDiffs: RepDiff[] = [];
+  const bcCouncillorDiffs: RepDiff[] = [];
+  const bcCouncilDiffs: RepDiff[] = [];
+  const otherRoleDiffs: RepDiff[] = [];
+  const currentCouncils = new WeakMap<Rep, string>();
+  let bcSnapshot: Promise<Rep[]> | undefined;
   for (const [slug, { province, reps }] of scrapedByCouncil) {
+    const isBc = province === BC_PROVINCE;
     const taggedScrape = tagOrganization(reps, slug);
-    const allowedOffices = allowedOfficesFromScrape(reps);
-    const { mayors: sMayors, councillors: sCouncillors } = splitByRole(taggedScrape);
-    scrapeMayors.push(...sMayors);
-    scrapeCouncillors.push(...sCouncillors);
-
     try {
-      const municipalFetch = await fetchYouCountMunicipal(province, slug);
-      const youcountFiltered = filterByAllowedOffices(
-        municipalFetch.reps,
-        allowedOffices,
-      );
-      const youcountTagged = tagOrganization(youcountFiltered, slug);
+      let youcountFiltered: Rep[];
+      if (isBc) {
+        bcSnapshot ??= fetchBcSnapshot();
+        youcountFiltered = bcCouncilSnapshot(await bcSnapshot, slug, reps);
+      } else {
+        const { reps: current } = await fetchYouCountMunicipal(province, slug);
+        youcountFiltered = filterByAllowedOffices(current, allowedOfficesFromScrape(reps));
+      }
+      const youcountTagged = youcountFiltered.map((r) => ({
+        ...r,
+        organization: isBc ? r.organization ?? slug : slug,
+      }));
+      for (const row of youcountTagged) currentCouncils.set(row, slug);
       const { mayors: yMayors, councillors: yCouncillors } =
-        splitByRole(youcountTagged);
+        splitByRole(youcountTagged, isBc);
+
+      if (isBc) {
+        const matches = matchBcSeats(taggedScrape, youcountTagged, slug);
+        const full = bcPersonDiff(taggedScrape, youcountTagged, slug, matches);
+        const split = splitByRole(taggedScrape, true);
+        bcMayorDiffs.push(bcPersonDiff(split.mayors, yMayors, slug, matches));
+        bcCouncillorDiffs.push(bcPersonDiff(split.councillors, yCouncillors, slug, matches));
+        bcCouncilDiffs.push(full);
+        councilDiffs.set(slug, full);
+      } else {
+        councilDiffs.set(slug, computeRoleDiff(taggedScrape, youcountFiltered, () => slug));
+      }
       youcountMayors.push(...yMayors);
       youcountCouncillors.push(...yCouncillors);
-
-      councilDiffs.set(slug, computeRoleDiff(taggedScrape, youcountFiltered, slug));
       councilsQueried++;
     } catch (e) {
       fetchError = e instanceof Error ? e.message : String(e);
-      console.warn(`[municipal/diff] YouCount fetch failed for ${slug}:`, fetchError);
+      if (isBc) {
+        const council = councils.find((c) => c.slug === slug);
+        if (council) {
+          council.status = "error";
+          council.diffError = fetchError;
+        }
+      }
+      console.warn(`[municipal/diff] YouCount comparison failed for ${slug}:`, fetchError);
+      if (isBc) continue;
     }
+    const { mayors, councillors } = splitByRole(taggedScrape);
+    scrapeMayors.push(...mayors);
+    scrapeCouncillors.push(...councillors);
   }
 
   const buildRole = (
     scrapeReps: TaggedRep[],
     youcountReps: TaggedRep[],
+    bcDiffs: RepDiff[],
   ): MunicipalRoleDiff => {
     if (scrapedByCouncil.size === 0) {
       return {
@@ -360,19 +517,25 @@ export async function computeMunicipalAggregateDiff(): Promise<MunicipalAggregat
         diffError: fetchError,
       };
     }
+    const otherDiff = computeRoleDiff(
+      scrapeReps.filter((r) => r.province !== BC_PROVINCE),
+      youcountReps.filter((r) => r.province !== BC_PROVINCE),
+      (r) => currentCouncils.get(r) ?? r.organization ?? "",
+    );
+    otherRoleDiffs.push(otherDiff);
     return {
       status: "success",
       scrapeCount: scrapeReps.length,
       youcountCount: youcountReps.length,
       councilsQueried,
       currentSource: MUNICIPAL_YOUCOUNT_SOURCE,
-      diff: computeRoleDiff(scrapeReps, youcountReps),
+      diff: mergeDiffs([...bcDiffs, otherDiff]),
       diffError: fetchError,
     };
   };
 
-  const mayors = buildRole(scrapeMayors, youcountMayors);
-  const councillors = buildRole(scrapeCouncillors, youcountCouncillors);
+  const mayors = buildRole(scrapeMayors, youcountMayors, bcMayorDiffs);
+  const councillors = buildRole(scrapeCouncillors, youcountCouncillors, bcCouncillorDiffs);
 
   return normalizeMunicipalAggregate({
     generatedAt: new Date().toISOString(),
@@ -382,7 +545,7 @@ export async function computeMunicipalAggregateDiff(): Promise<MunicipalAggregat
       councilsQueried,
     },
     currentSource: MUNICIPAL_YOUCOUNT_SOURCE,
-    combined: mergeDiffs([mayors.diff, councillors.diff]),
+    combined: mergeDiffs([...bcCouncilDiffs, ...otherRoleDiffs]),
     mayors,
     councillors,
     councils: attachCouncilDiffs(councils, councilDiffs),
@@ -426,7 +589,7 @@ export async function getMunicipalCouncilDiff(
     finishedAt: council.finishedAt,
     scrapeCount: council.scrapeCount,
     diffError: council.diffError,
-    currentSource: aggregate.currentSource,
+    currentSource: municipalTargets[slug]?.province === BC_PROVINCE ? BC_YOUCOUNT_URL : aggregate.currentSource,
     diff: council.diff ?? emptyMunicipalRepDiff(),
   };
 }

@@ -4,8 +4,16 @@ import { createOpenNorthScraper } from "../provincial/opennorth";
 import { getBoundaryConfig, isMayorOffice, type WardRep } from "../boundaries/municipal";
 import { normalizeElectedOffice } from "../boundaries";
 
+import { bcCouncils } from "./bcCouncils";
+import { BC_ELECTION_RESULTS_URL, scrapeBcElectionCouncil } from "./bcElection";
+import { addCouncilContactDetails } from "./bcRoster";
+import { lakeCountry, scrapeDirectory, sunPeaks } from "./bcCouncilDirectories";
+import { lumbyCouncilUrl, scrapeLumby } from "./lumby";
+import { scrapeVancouver } from "./vancouver";
+
 const BASE = "https://python-scrapers.youcount.ca/represent/";
 
+// Existing per-council feeds also supply contact details for returning BC officials.
 const SETS: { slug: string; herokSlug: string; province: string }[] = [
   // Alberta
   { slug: "airdrie-city-council", herokSlug: "ca_ab_airdrie", province: "Alberta" },
@@ -237,32 +245,62 @@ function withBoundaries(
   };
 }
 
-export const municipalRegistry: Record<string, () => Promise<Rep[]>> =
-  Object.fromEntries(
-    SETS.map(({ slug, herokSlug, province }) => [
-      slug,
-      withBoundaries(
-        slug,
-        createOpenNorthScraper(`${BASE}${herokSlug}/`, {
-          province,
-          gov_level: "municipal",
-        }),
-      ),
-    ]),
-  );
+const sources = SETS.map(({ slug, herokSlug, province }) => {
+  const url = `${BASE}${herokSlug}/`;
+  return {
+    slug, province, url,
+    scrape: createOpenNorthScraper(url, { province, gov_level: "municipal" }),
+  };
+});
+const contactSources = new Map(sources
+  .filter((source) => source.province === "British Columbia")
+  .map((source) => [source.slug, source.scrape]),
+);
 
-export const municipalTargets: Record<string, SyncTarget> =
-  Object.fromEntries(
-    SETS.map(({ slug, herokSlug, province }) => [
-      slug,
-      {
-        gov_level: "municipal" as const,
-        slug,
-        currentUrl: "",
-        opennorthUrl: `${BASE}${herokSlug}/`,
-        elected_office: "Councillor",
-        province,
-        enabled: true,
-      } satisfies SyncTarget,
-    ]),
-  );
+type CouncilSource = { url: string; scrape: () => Promise<Rep[]> };
+const bcOverrides: Record<string, CouncilSource> = {
+  "sun-peaks-mountain-resort-municipality-council": { url: sunPeaks.url, scrape: () => scrapeDirectory(sunPeaks) },
+  "lake-country-district-council": { url: lakeCountry.url, scrape: () => scrapeDirectory(lakeCountry) },
+  "vancouver-city-council": { url: BC_ELECTION_RESULTS_URL, scrape: scrapeVancouver },
+  "lumby-village-council": { url: lumbyCouncilUrl, scrape: scrapeLumby },
+};
+
+const bcSources = bcCouncils.map(({ slug, electionName, censusId }) => {
+  const override = bcOverrides[slug];
+  const contacts = contactSources.get(slug);
+  return {
+    slug,
+    province: "British Columbia",
+    url: override?.url ?? BC_ELECTION_RESULTS_URL,
+    async scrape(): Promise<Rep[]> {
+      let reps = override ? await override.scrape() : await scrapeBcElectionCouncil(electionName);
+      if (!override && contacts) reps = await addCouncilContactDetails(reps, contacts);
+      if (!censusId) return reps;
+      const boundary = `census-subdivisions/${censusId}`;
+      return reps.map((rep) => ({
+        ...rep,
+        boundary,
+        related: { boundary_url: `/boundaries/${boundary}/` },
+      }));
+    },
+  };
+});
+const councils = [
+  ...sources
+    .filter((source) => source.province !== "British Columbia")
+    .map((source) => ({ ...source, scrape: withBoundaries(source.slug, source.scrape) })),
+  ...bcSources,
+];
+
+export const municipalRegistry: Record<string, () => Promise<Rep[]>> =
+  Object.fromEntries(councils.map(({ slug, scrape }) => [slug, scrape]));
+
+export const municipalTargets: Record<string, SyncTarget> = Object.fromEntries(
+  councils.map(({ slug, province, url }) => [
+    slug,
+    {
+      gov_level: "municipal", slug, province, currentUrl: "", opennorthUrl: url,
+      elected_office: "Councillor", enabled: true,
+    } satisfies SyncTarget,
+  ]),
+);

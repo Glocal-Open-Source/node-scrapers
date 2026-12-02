@@ -97,3 +97,9 @@ After `build`, production one-off / scheduled runs: **`node dist/runAll.js`** (a
 ls -la apps/scrapers/data/federal/
 ls -la apps/scrapers/data/provincial/
 ```
+
+## British Columbia municipal councils
+
+Run `pnpm scrape:bc-municipal` (or `node dist/runBcMunicipal.js` after building) to refresh all registered BC councils and their YouCount diffs. Each council uses the existing `data/municipal/<slug>.json` format. The `bc` command is for provincial MLAs.
+
+The council register covers the 161 mayor-and-council contests in the [CivicInfo BC municipal directory](https://localelections.ca/results/index_m.html). The scraper checks elected candidates against each municipality's reported winners and seat counts. Election returns describe the general election. Mid-term vacancies and by-elections require a current municipal source. Directory and contest sources are registered in `src/municipal/index.ts`. For example, Sun Peaks uses its [current council directory](https://www.sunpeaksmunicipality.ca/municipal-hall/council), which lists officeholders separately from former members in the page history. The municipal diff also checks YouCount's older province-wide organization by census subdivision.
