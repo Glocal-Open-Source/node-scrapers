@@ -4,10 +4,12 @@ The December 2, 2026 review revisited all 17 held IDs against municipal council 
 
 ## Duplicate records for serving officeholders
 
+The [proposed merge plan](bc-municipal-duplicate-merge-plan.md) gives the recommended representative and politician IDs, the fields to reconcile and the historical seats to preserve.
+
 | Municipality | Held ID and recorded name | Matched ID and recorded name | Politician IDs, held / matched | Identity evidence |
 | --- | --- | --- | --- | --- |
 | Campbell River | 70942 Kermit H Dahl | 97757 Kermit Dahl | 39680 / 65369 | Individual municipal email matches both records. [Municipal source](<https://www.campbellriver.ca/government/news/2026-11-03-council-highlights-november-2-2026>) |
-| Chilliwack | 72010 Jason Lum | 97767 Jason Lum | 40748 / 65379 | Same name, municipality and individual councillor profile. The city lists Jason Lum as mayor. [Municipal source](<https://www.chilliwack.com/main/page.cfm?id=13>) |
+| Chilliwack | 72010 Jason Lum | 97767 Jason Lum | 40748 / 65379 | The city’s mayoral biography identifies Jason Lum and his 15 years on council. [Municipal source](<https://www.chilliwack.com/main/page.cfm?id=2082>) |
 | Courtenay | 71809 Wendy E Morin | 97775 Wendy Morin | 40547 / 65387 | The original record’s individual municipal email matches Wendy Morin’s council profile. [Municipal source](<https://www.courtenay.ca/city-hall/mayor-and-council>) |
 | Mission | 71221 Jag Gill | 98117 Jag Gill | 39959 / 65729 | Both records share the same individual municipal email; the municipal directory lists Jag Gill as mayor. [Municipal source](<https://www.mission.ca/council-government/mayor-council>) |
 | North Vancouver | 70856 Jim M Hanson | 97789 Jim Hanson | 39594 / 65401 | Both records share the individual municipal email. [Municipal source](<https://www.dnv.org/government-administration/mayor-and-councillors>) |
