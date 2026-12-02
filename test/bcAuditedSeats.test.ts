@@ -142,6 +142,18 @@ test("Squamish's six named outgoing members are eligible while returning council
   assert.deepEqual(previous.filter(confirmed).map(row => row.id), [71032, 71034, 71035, 71036, 71037, 71038]);
 });
 
+test("Port Edward's mayoral handover leaves the disputed councillor ID pending", () => {
+  const local = seat.bind(null, "Port Edward", "5947007");
+  const roster = [
+    local("Dan Franzen", "Mayor"), local("Colleen McDonald"), local("James Lines"),
+    local("James W. Brown"), local("Destiny Komadina"),
+  ];
+  const confirmed = reviewedDepartures("port-edward-district-council", roster, reviewedAt);
+  assert.ok(confirmed(local("Knut Bjorndal", "Mayor", 71472)));
+  assert.equal(confirmed(local("Christine Mackenzie", "Councillor", 71475)), false);
+  assert.equal(confirmed(local("Dan Franzen", "Councillor", 71474)), false);
+});
+
 test("Tofino distinguishes former officeholders from duplicate IDs belonging to four sitting councillors", () => {
   const tofinoSeat = seat.bind(null, "Tofino", "5923025");
   const roster = [

@@ -93,10 +93,10 @@
       ]
     },
     "cache-creek-village-council": {
-      "sources": ["https://cachecreek.ca/council","https://localelections.ca/election_candidates/9_2026_candidates.html","https://cachecreek.ca/minutes"],
+      "sources": ["https://cachecreek.ca/council","https://localelections.ca/election_candidates/9_2026_candidates.html","https://cachecreek.ca/minutes","https://www.youtube.com/watch?v=Pyp8bdA1V-c&t=394s","https://www.youtube.com/watch?v=Pyp8bdA1V-c&t=1023s","https://www.youtube.com/watch?v=GSHgnnChkcI&t=395s","https://www.ashcrofthub.com/hon"],
       "rosterDigest": "46c67b6bde8769c4ba204dbf19bf49f95a40d6fbcbdc38a30fa2210ed1b8c4c9",
       "seats": [
-        {"id":71781,"name":"P.A. John Ranta","office":"Mayor","decision":"pending"},
+        {"id":71781,"name":"P.A. John Ranta","office":"Mayor","decision":"departed"},
         {"id":71784,"name":"Susan Peters","office":"Councillor","decision":"retain","matchedName":"Sue Peters"}
       ]
     },
@@ -445,10 +445,10 @@
       ]
     },
     "hazelton-village-council": {
-      "sources": ["https://pub-hazelton.escribemeetings.com/Meeting.aspx?Id=dde6689f-e82f-47d3-895f-bad79af23c23&Agenda=Agenda&lang=English","https://hazelton.ca/village-office/mayor-and-council/","https://www.bclaws.gov.bc.ca/civix/document/id/bcgaz1/bcgaz1/535971132","https://hazelton.ca/wp-content/uploads/2024/06/Media-Release-re-Councillor-Tetreau-Resignation.jpg","https://hazelton.ca/wp-json/wp/v2/awsm_team_member/2170"],
+      "sources": ["https://pub-hazelton.escribemeetings.com/Meeting.aspx?Id=dde6689f-e82f-47d3-895f-bad79af23c23&Agenda=Agenda&lang=English","https://hazelton.ca/village-office/mayor-and-council/","https://www.bclaws.gov.bc.ca/civix/document/id/bcgaz1/bcgaz1/535971132","https://hazelton.ca/wp-content/uploads/2024/06/Media-Release-re-Councillor-Tetreau-Resignation.jpg","https://hazelton.ca/wp-json/wp/v2/awsm_team_member/2170","https://kitimatstikine.civicweb.net/document/94113/Village%20of%20Hazelton.pdf?handle=734A8CAF0A7848F581DC3F172ECDB486","https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/03026_05#section119","https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/03026_05#section125"],
       "rosterDigest": "70d1d93c7dd94b9d9bc1838bf99c7131573943d6671120cdbcd79c25c6b64fc9",
       "seats": [
-        {"id":71379,"name":"Christine Añonuevo","office":"Councillor","decision":"pending"},
+        {"id":71379,"name":"Christine Añonuevo","office":"Councillor","decision":"departed"},
         {"id":71381,"name":"Buddy Smith","office":"Councillor","decision":"retain","matchedName":"Charles (Buddy) Smith"},
         {"id":71382,"name":"Jody Tetreau","office":"Councillor","decision":"departed"}
       ]
@@ -924,10 +924,10 @@
       ]
     },
     "port-edward-district-council": {
-      "sources": ["https://portedward.community-ca.highbond.com/document/33999","https://www.portedward.ca/municipal-hall/mayor-and-council","https://portedward.community-ca.highbond.com/document/33918","https://www.portedward.ca/alerts/Election-Results"],
+      "sources": ["https://portedward.community-ca.highbond.com/document/33999","https://www.portedward.ca/municipal-hall/mayor-and-council","https://portedward.community-ca.highbond.com/document/33918","https://www.portedward.ca/alerts/Election-Results","https://houston.civicweb.net/document/151955/#page=2","https://www.bclaws.gov.bc.ca/civix/document/id/bcgaz1/bcgaz1/535971132","https://portedward.ca/alerts/declaration_of_election_by_voting/168","https://portedward.community-ca.highbond.com/document/33836/","https://portedward.community-ca.highbond.com/document/33840/"],
       "rosterDigest": "6f45dbbe67bd212326f9a7e095bd8bc3ae9c3a2d091697dfed14c9da7cd9bec1",
       "seats": [
-        {"id":71472,"name":"Knut Bjorndal","office":"Mayor","decision":"pending"},
+        {"id":71472,"name":"Knut Bjorndal","office":"Mayor","decision":"departed"},
         {"id":71475,"name":"Christine Mackenzie","office":"Councillor","decision":"pending"}
       ]
     },

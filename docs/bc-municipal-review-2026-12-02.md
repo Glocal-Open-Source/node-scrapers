@@ -5,25 +5,22 @@ This review follows the 526 YouCount IDs held by the previous BC comparison. Eac
 | Outcome | IDs |
 | --- | ---: |
 | Keep original ID | 29 |
-| Confirmed departure | 480 |
-| Keep pending | 17 |
+| Confirmed departure | 483 |
+| Keep pending | 14 |
 
 ## Records still pending
 
-The [follow-up review](bc-municipal-followup-17.md) identifies the paired IDs for 13 serving officials and explains the four unresolved service records. All 17 remain protected in the comparison.
+Thirteen IDs are duplicates for serving officials. The remaining service question concerns Christine Mackenzie in Port Edward. [Review of the original 17 IDs](bc-municipal-followup-17.md)
 
 | Municipality | YouCount ID | Recorded name | What needs resolving |
 | --- | ---: | --- | --- |
-| Cache Creek (Village) | 71781 | P.A. John Ranta | The local directory still lists John Ranta as the previous term's mayor. Election results identify a successor, but the current municipal roster could not be verified. |
 | Campbell River (City) | 70942 | Kermit H Dahl | Mayor Kermit Dahl is serving and is already represented by council-specific ID 97757. Both IDs share his personal municipal email. Keep the older ID pending duplicate reconciliation. |
 | Chilliwack (City) | 72010 | Jason Lum | Mayor Jason Lum already has council-specific ID 97767. His old councillor ID cannot be treated as a departure from council. |
 | Courtenay (City) | 71809 | Wendy E Morin | The sworn councillor Wendy Morin already has ID 97775. The legacy ID Wendy E Morin stays pending duplicate reconciliation. |
-| Hazelton (Village) | 71379 | Christine Añonuevo | The Village directory still lists Christine Añonuevo, while the new-term agenda proposes appointments for four other councillors. Adopted new-term minutes or an explicit departure notice would resolve the conflict. |
 | Mission (City) | 71221 | Jag Gill | The councillor record belongs to serving Mayor Jag Gill, whose mayoral record already uses ID 98117. Keep the duplicate ID for manual reconciliation. |
 | North Vancouver (District) | 70856 | Jim M Hanson | The directory names Jim Hanson. His identical municipal email already belongs to the matched council-specific seat ID 97789; the legacy seat needs duplicate-record review. |
 | Port Coquitlam (City) | 71338 | Nancy Mccurrach | Nancy McCurrach is serving. The same person and municipal email already use council-specific ID 97797; the older ID needs duplicate-record review. |
-| Port Edward (District) | 71472 | Knut Bjorndal | The recount records his defeat and the November 24 attendance list names Dan Franzen as mayor. The same minutes credit Bjorndal with seconding motion 26-208, and the council directory still lists him. |
-| Port Edward (District) | 71475 | Christine Mackenzie | The recount candidate list omits her and the November 24 attendance list names four other councillors. The same minutes credit Mackenzie with moving motion 26-208, and the council directory still lists her. |
+| Port Edward (District) | 71475 | Christine Mackenzie | Mackenzie did not stand for election. The incoming roster and quorum support the end of her previous term. The November 24 attendance list names four other councillors, yet the draft credits Mackenzie with moving or seconding multiple motions, including 26-208. Neither the late-October minutes nor the independent confirmation of the mayor explains those entries. Keep her ID pending until a corrected roll or a statement from the District resolves the conflict. |
 | Tofino (District) | 71063 | Allen Anderson | Al Anderson is serving on the already-matched ID 97807. Keep the older Allen Anderson ID for duplicate-seat review. |
 | Tofino (District) | 71065 | Ali Elizabeth Sawyer | Ali Sawyer is serving on ID 97806. The older ID includes her middle name and needs duplicate-seat review. |
 | Tofino (District) | 71066 | Sarah Rae Sloman | Sarah Sloman is serving on ID 97805. Keep the older middle-name variant for duplicate-seat review. |
@@ -177,13 +174,13 @@ Published names include Charlie Rensby, Darrell Hill, Kristy Bjarnason, Dolores 
 
 ### Cache Creek (Village)
 
-The Village labels its directory as the 2022 council. The election confirms the identity of returning councillor Peters, but the municipal minutes portal did not provide a public current roll call.
+The directory covers the 2022 council. The 2026 inaugural meeting recording documents the mayoral handover, and the 2026 contest identifies Susan Peters as returning councillor Sue Peters.
 
-[Municipal source](<https://cachecreek.ca/council>) · [Supporting record 1](<https://localelections.ca/election_candidates/9_2026_candidates.html>) · [Supporting record 2](<https://cachecreek.ca/minutes>)
+[Municipal source](<https://cachecreek.ca/council>) · [Supporting record 1](<https://localelections.ca/election_candidates/9_2026_candidates.html>) · [Supporting record 2](<https://cachecreek.ca/minutes>) · [Outgoing mayor’s address, 6:34](<https://www.youtube.com/watch?v=Pyp8bdA1V-c&t=394s>) · [Incoming mayor’s remarks, 17:03](<https://www.youtube.com/watch?v=Pyp8bdA1V-c&t=1023s>) · [Adoption of the inaugural minutes, 6:35](<https://www.youtube.com/watch?v=GSHgnnChkcI&t=395s>) · [Ashcroft HUB meeting coverage](<https://www.ashcrofthub.com/hon>)
 
 | Original ID | Name on YouCount | Recorded office | Outcome | Basis |
 | ---: | --- | --- | --- | --- |
-| 71781 | P.A. John Ranta | Mayor | Keep pending | The local directory still lists John Ranta as the previous term's mayor. Election results identify a successor, but the current municipal roster could not be verified. |
+| 71781 | P.A. John Ranta | Mayor | Confirmed departure | In the November 2 inaugural meeting recording, John Ranta gives his farewell address and Wendy Coomber takes the chair. At the November 16 meeting council adopts the inaugural minutes. Carmen Ranta is a different person and serves as a councillor. |
 | 71784 | Susan Peters | Councillor | Keep original ID → Sue Peters | The local directory names Councillor Sue Peters. The 2026 contest explicitly gives her name as Sue Peters (Susan Jean Peters) and identifies her as the incumbent. |
 
 ### Campbell River (City)
@@ -712,15 +709,15 @@ Published names include Fred Talen, Stewart Pritchard, Landry Winkles, Susan Gal
 
 ### Hazelton (Village)
 
-The November 10 Village agenda proposes 2027 appointments for the mayor and four councillors named in the election officer’s declaration. The Village still publishes Añonuevo’s profile, last updated February 12, 2025. The November 10 meeting page offered an agenda only. A post-meeting roll call or explicit departure notice is still needed for her ID.
+The November 10 Village agenda proposes 2027 appointments for the mayor and four councillors named in the election officer’s declaration. The Village still publishes Añonuevo’s profile, last updated February 12, 2025. On November 12 the CAO confirmed in writing that the November 10 regular meeting took place and council passed the regional appointment.
 
 Published names include Julie Maitland, Wendy Blackstock, Charles (Buddy) Smith, Morgan Yee, Shanna Lawrence.
 
-[Municipal source](<https://pub-hazelton.escribemeetings.com/Meeting.aspx?Id=dde6689f-e82f-47d3-895f-bad79af23c23&Agenda=Agenda&lang=English>) · [Supporting record 1](<https://hazelton.ca/village-office/mayor-and-council/>) · [Supporting record 2](<https://www.bclaws.gov.bc.ca/civix/document/id/bcgaz1/bcgaz1/535971132>) · [Supporting record 3](<https://hazelton.ca/wp-content/uploads/2024/06/Media-Release-re-Councillor-Tetreau-Resignation.jpg>) · [Supporting record 4](<https://hazelton.ca/wp-json/wp/v2/awsm_team_member/2170>)
+[Municipal source](<https://pub-hazelton.escribemeetings.com/Meeting.aspx?Id=dde6689f-e82f-47d3-895f-bad79af23c23&Agenda=Agenda&lang=English>) · [Supporting record 1](<https://hazelton.ca/village-office/mayor-and-council/>) · [Supporting record 2](<https://www.bclaws.gov.bc.ca/civix/document/id/bcgaz1/bcgaz1/535971132>) · [Supporting record 3](<https://hazelton.ca/wp-content/uploads/2024/06/Media-Release-re-Councillor-Tetreau-Resignation.jpg>) · [Supporting record 4](<https://hazelton.ca/wp-json/wp/v2/awsm_team_member/2170>) · [Village CAO’s November 12 letter](<https://kitimatstikine.civicweb.net/document/94113/Village%20of%20Hazelton.pdf?handle=734A8CAF0A7848F581DC3F172ECDB486>) · [Community Charter, s. 119](<https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/03026_05#section119>) · [First council meeting, s. 125](<https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/03026_05#section125>)
 
 | Original ID | Name on YouCount | Recorded office | Outcome | Basis |
 | ---: | --- | --- | --- | --- |
-| 71379 | Christine Añonuevo | Councillor | Keep pending | The Village directory still lists Christine Añonuevo, while the new-term agenda proposes appointments for four other councillors. Adopted new-term minutes or an explicit departure notice would resolve the conflict. |
+| 71379 | Christine Añonuevo | Councillor | Confirmed departure | The election officer declared all four councillors elected. Añonuevo was outside that roster. The CAO’s November 12 letter confirms that the new council held its November 10 regular meeting and passed a four-year appointment. Under Community Charter sections 119 and 125, that meeting requires an incoming quorum and ends the outgoing councillors’ holdover. This establishes the end of her term without assigning individual oath times. |
 | 71381 | Buddy Smith | Councillor | Keep original ID → Charles (Buddy) Smith | The Village profile uses Buddy Smith; the election officer lists Charles Smith, the election scraper records Charles (Buddy) Smith, and the new-term council agenda identifies Councillor Smith. |
 | 71382 | Jody Tetreau | Councillor | Confirmed departure | The Mayor’s June 12, 2024 signed notice confirms Jody Tetreau resigned effective immediately; the 2026 new-term agenda identifies four other councillors. |
 
@@ -1456,14 +1453,14 @@ Published names include Brad West, Darrell Penner, Dean Washington, Glenn Polloc
 
 ### Port Edward (District)
 
-The District’s election recount and the November 24 draft minutes name the new council. The attendance list gives Dan Franzen, James Brown, Destiny Komadina, James Lines and Colleen McDonald. The same minutes attribute motion 26-208 to Christine Mackenzie and Knut Bjorndal, whom the council directory also lists. The November 10 and 24 meeting pages offered neither signed minutes nor video to resolve the discrepancy.
+The District’s election recount and the November 24 draft minutes name the new council. The attendance list gives Dan Franzen, James Brown, Destiny Komadina, James Lines and Colleen McDonald. The same minutes attribute motion 26-208 to Christine Mackenzie and Knut Bjorndal, whom the council directory also lists. Independent November 23 correspondence confirms Franzen was serving as mayor. Mackenzie’s repeated appearance in the motion records remains unresolved.
 
-[Municipal source](<https://portedward.community-ca.highbond.com/document/33999>) · [Supporting record 1](<https://www.portedward.ca/municipal-hall/mayor-and-council>) · [Supporting record 2](<https://portedward.community-ca.highbond.com/document/33918>) · [Supporting record 3](<https://www.portedward.ca/alerts/Election-Results>)
+[Municipal source](<https://portedward.community-ca.highbond.com/document/33999>) · [Supporting record 1](<https://www.portedward.ca/municipal-hall/mayor-and-council>) · [Supporting record 2](<https://portedward.community-ca.highbond.com/document/33918>) · [Supporting record 3](<https://www.portedward.ca/alerts/Election-Results>) · [Executive director’s November 23 correspondence, p. 2](<https://houston.civicweb.net/document/151955/#page=2>) · [Election declaration](<https://www.bclaws.gov.bc.ca/civix/document/id/bcgaz1/bcgaz1/535971132>) · [Candidate list](<https://portedward.ca/alerts/declaration_of_election_by_voting/168>) · [October 27 minutes](<https://portedward.community-ca.highbond.com/document/33836/>) · [October 29 minutes](<https://portedward.community-ca.highbond.com/document/33840/>)
 
 | Original ID | Name on YouCount | Recorded office | Outcome | Basis |
 | ---: | --- | --- | --- | --- |
-| 71472 | Knut Bjorndal | Mayor | Keep pending | The recount records his defeat and the November 24 attendance list names Dan Franzen as mayor. The same minutes credit Bjorndal with seconding motion 26-208, and the council directory still lists him. |
-| 71475 | Christine Mackenzie | Councillor | Keep pending | The recount candidate list omits her and the November 24 attendance list names four other councillors. The same minutes credit Mackenzie with moving motion 26-208, and the council directory still lists her. |
+| 71472 | Knut Bjorndal | Mayor | Confirmed departure | Bjorndal ran only for mayor. The district records the incoming mayor’s oath and Dan Franzen’s inaugural address on November 10. In November 23 correspondence copied to Franzen, the Trans Canada Yellowhead Highway Association’s executive director names him as the serving mayor. This corroborates the mayoral handover despite the old names on draft motions. |
+| 71475 | Christine Mackenzie | Councillor | Keep pending | Mackenzie did not stand for election. The incoming roster and quorum support the end of her previous term. The November 24 attendance list names four other councillors, yet the draft credits Mackenzie with moving or seconding multiple motions, including 26-208. Neither the late-October minutes nor the independent confirmation of the mayor explains those entries. Keep her ID pending until a corrected roll or a statement from the District resolves the conflict. |
 
 ### Port Hardy (District)
 
