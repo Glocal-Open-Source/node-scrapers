@@ -3,6 +3,7 @@ import { getDiff, type RepDiff } from "./diff";
 import { http } from "./http";
 import type { Rep, SyncTarget } from "./interfaces";
 import { refreshMunicipalAggregateDiff } from "./municipal/diff";
+import { getBcMlaDiff, readBcMlaSnapshot } from "./provincial/bcDiff";
 import { registry } from "./registry";
 import { writeRunError, writeRunSuccess } from "./storage/runStore";
 import { normalizeRepBoundary } from "./util/boundary";
@@ -25,13 +26,14 @@ export async function runOne(target: SyncTarget): Promise<void> {
     if (currentUrl) {
       try {
         const { data } = await http.get<{ objects?: Rep[] }>(currentUrl);
-        const currentReps = (data?.objects ?? []).map(normalizeRepBoundary);
-        diff = getDiff({
-          currentReps,
-          latestReps: reps,
-          primaryFields: target.diffFields?.primary,
-          secondaryFields: target.diffFields?.secondary,
-        });
+        diff = govLevel === "provincial" && slug === "bc"
+          ? getBcMlaDiff(readBcMlaSnapshot(data), reps)
+          : getDiff({
+            currentReps: (data?.objects ?? []).map(normalizeRepBoundary),
+            latestReps: reps,
+            primaryFields: target.diffFields?.primary,
+            secondaryFields: target.diffFields?.secondary,
+          });
       } catch (e) {
         diffError = e instanceof Error ? e.message : String(e);
         console.warn(`[${govLevel}/${slug}] YouCount diff failed:`, diffError);
