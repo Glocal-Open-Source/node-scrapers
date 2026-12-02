@@ -1,3 +1,4 @@
+import { createHash, randomUUID } from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
 
@@ -10,7 +11,10 @@ import { getDataDir, getStoredRun } from "../storage/runStore";
 import { normalizeSlug } from "../slug";
 import { normalizeRepBoundary } from "../util/boundary";
 import { municipalTargets } from "./index";
-import { compatibleBcCouncilNames, matchBcCouncilNames } from "./bcNames";
+import { normalizeBcMunicipalRep, type BcMunicipalRepInput } from "./bcRep";
+import { matchBcCouncilNames, needsBcNameReview } from "./bcNames";
+import { hasFullDirectoryRoster, sunPeaks } from "./bcCouncilDirectories";
+import { isCompleteLumbyCouncil, isDepartedLumbySeat, lumbyCouncilUrl } from "./lumby";
 
 const YOUCOUNT_BASE = "https://www.youcount.ca/representatives";
 const AGGREGATE_FILE = "_aggregate-diff.json";
@@ -178,7 +182,7 @@ async function fetchBcSnapshot(): Promise<Rep[]> {
   let total: number | undefined;
   for (;;) {
     const { data } = await http.get<{
-      objects: Rep[];
+      objects: BcMunicipalRepInput[];
       meta: { total_count: number; offset: number; next: string | null };
     }>(BC_YOUCOUNT_URL, { params: { offset: rows.length } });
     const meta = data?.meta;
@@ -195,7 +199,7 @@ async function fetchBcSnapshot(): Promise<Rep[]> {
         throw new Error("Incomplete BC municipal YouCount snapshot: missing or repeated ID");
       }
       ids.add(rep.id);
-      rows.push(normalizeRepBoundary(rep));
+      rows.push(normalizeBcMunicipalRep(rep));
     }
     if (rows.length === total && meta.next === null) break;
     if (!data.objects.length || !meta.next || rows.length >= total) {
@@ -246,19 +250,6 @@ function tagOrganization(reps: Rep[], organization: string): TaggedRep[] {
   return reps.map((r) => ({ ...r, organization }));
 }
 
-async function loadScrapedByCouncil(): Promise<
-  Map<string, { province: string; reps: Rep[] }>
-> {
-  const byCouncil = new Map<string, { province: string; reps: Rep[] }>();
-  for (const target of Object.values(municipalTargets)) {
-    const run = await getStoredRun("municipal", target.slug);
-    if (run?.status === "success" && run.data?.length) {
-      byCouncil.set(target.slug, { province: target.province, reps: run.data });
-    }
-  }
-  return byCouncil;
-}
-
 function splitByRole(reps: TaggedRep[], isBc = false): {
   mayors: TaggedRep[];
   councillors: TaggedRep[];
@@ -278,14 +269,14 @@ function readField(rep: Rep, field: string): string {
   return String(v);
 }
 
-/** Keep each YouCount seat ID. A former seat is a separate deletion even when the person returned. */
+/** Preserve stable seat IDs for people who return or change office. */
 function matchBcSeats(latest: Rep[], current: Rep[], council: string): Map<Rep, Rep> {
   const pairs = new Map<Rep, Rep>();
   const used = new Set<Rep>();
   function resolve(eligible: (winner: Rep, old: Rep) => boolean) {
     const unmatched = latest.filter((rep) => !pairs.has(rep));
     const unclaimed = current.filter((rep) => !used.has(rep));
-    for (const [winner, old] of matchBcCouncilNames(unmatched, unclaimed, eligible)) {
+    for (const [winner, old] of matchBcCouncilNames(unmatched, unclaimed, eligible, council)) {
       pairs.set(winner, old);
       used.add(old);
     }
@@ -302,38 +293,74 @@ function matchBcSeats(latest: Rep[], current: Rep[], council: string): Map<Rep, 
   resolve((winner, old) => sameOffice(winner, old) && sameEmail(winner, old) && old.organization === council);
   resolve(sameEmail);
   resolve(() => true);
-  for (const winner of latest) {
-    if (pairs.has(winner)) continue;
-    const ambiguous = current.filter((old) => !used.has(old) && compatibleBcCouncilNames(winner, old));
-    if (ambiguous.length) {
-      throw new Error(`Ambiguous seat for ${winner.name} in ${council}; review YouCount IDs ${ambiguous.map((r) => r.id).join(", ")}`);
-    }
-  }
   return pairs;
 }
 
-function bcPersonDiff(latest: Rep[], current: Rep[], council: string, matches: Map<Rep, Rep>): RepDiff {
-  const used = new Set<Rep>();
-  const inScope = new Set(current);
+/** A complete directory corroborates a documented departure. Election results alone never do. */
+function confirmedBcDepartures(council: string, source: string | null | undefined, roster: Rep[]): (old: Rep) => boolean {
+  if (council === "sun-peaks-mountain-resort-municipality-council" &&
+      source === sunPeaks.url && hasFullDirectoryRoster(sunPeaks, roster)) {
+    // https://sunpeaksmunicipality.ca/news-notices/mayor-al-raine-passing
+    return (old) => old.id === 71965 && old.name === "Al Raine" && bcCouncilRole(old.elected_office) === "Mayor";
+  }
+  if (council === "lumby-village-council" && source === lumbyCouncilUrl && isCompleteLumbyCouncil(roster)) {
+    return (old) => ((old.id === 71139 && old.name === "Kevin Acton") || (old.id === 71140 && old.name === "Geoff Bevan")) &&
+      isDepartedLumbySeat({ ...old, elected_office: bcCouncilRole(old.elected_office) });
+  }
+  return () => false;
+}
+
+function bcPersonDiff(latest: Rep[], current: Rep[], council: string, source?: string | null) {
+  const matches = matchBcSeats(latest, current, council);
+  const used = new Set(matches.values());
+  const unmatched = current.filter((rep) => !used.has(rep));
+  const mayors: RepDiff[] = [];
+  const councillors: RepDiff[] = [];
+  const retainedIds: number[] = [];
+  const withheldAdditions: string[] = [];
+  const record = (rep: Rep, diff: RepDiff) => {
+    const role = isMayorOffice(bcCouncilRole(rep.elected_office)) ? mayors : councillors;
+    role.push(diff);
+  };
+  const confirmedDeparture = confirmedBcDepartures(council, source, latest);
   const compare = (old: Rep[], fresh: Rep[]) => getDiff({
     currentReps: old, latestReps: fresh,
     primaryFields: [...MUNICIPAL_PRIMARY],
     secondaryFields: [...MUNICIPAL_SECONDARY, "name"],
     matchField: (_, field) => field === "organization" ? council : "matched",
   });
-  const diffs: RepDiff[] = [];
   for (const rep of latest) {
     const prior = matches.get(rep);
-    if (!prior || !inScope.has(prior)) {
-      diffs.push(compare([], [rep]));
-      continue;
+    if (prior) {
+      // A promotion belongs in the new role's changes, preserving the old seat ID.
+      record(rep, compare([prior], [{
+        ...rep,
+        email: rep.email || prior.email,
+        party_name: rep.party_name || prior.party_name,
+      }]));
+    } else if (unmatched.some((old) => needsBcNameReview(rep, old))) {
+      withheldAdditions.push(rep.name);
+    } else {
+      record(rep, compare([], [rep]));
     }
-    used.add(prior);
-    // Election returns can confirm a seat without publishing an email or party.
-    diffs.push(compare([prior], [{ ...rep, email: rep.email || prior.email, party_name: rep.party_name || prior.party_name }]));
   }
-  for (const rep of current) if (!used.has(rep)) diffs.push(compare([rep], []));
-  return mergeDiffs(diffs);
+  for (const old of unmatched) {
+    if (confirmedDeparture(old) && !latest.some((rep) => needsBcNameReview(rep, old))) {
+      record(old, compare([old], []));
+    } else if (old.id != null) {
+      retainedIds.push(old.id);
+    }
+  }
+  retainedIds.sort((a, b) => a - b);
+  withheldAdditions.sort();
+  return {
+    full: mergeDiffs([...mayors, ...councillors]),
+    mayors: mergeDiffs(mayors),
+    councillors: mergeDiffs(councillors),
+    review: retainedIds.length || withheldAdditions.length
+      ? `BC manual review: ${JSON.stringify({ retainedIds, withheldAdditions })}`
+      : null,
+  };
 }
 
 function computeRoleDiff(
@@ -370,43 +397,29 @@ function mergeDiffs(diffs: RepDiff[]): RepDiff {
   };
 }
 
-async function loadCouncilStatuses(): Promise<MunicipalCouncilStatus[]> {
-  return Promise.all(
-    Object.values(municipalTargets).map(async (target) => {
-      const run = await getStoredRun("municipal", target.slug);
-      if (!run) {
-        return {
-          slug: target.slug,
-          status: "missing" as const,
-          finishedAt: null,
-          scrapeCount: 0,
-          diffError: null,
-          counts: null,
-          diff: null,
-        };
-      }
-      if (run.status === "error") {
-        return {
-          slug: target.slug,
-          status: "error" as const,
-          finishedAt: run.finishedAt,
-          scrapeCount: 0,
-          diffError: run.error,
-          counts: null,
-          diff: null,
-        };
-      }
-      return {
-        slug: target.slug,
-        status: "success" as const,
-        finishedAt: run.finishedAt,
-        scrapeCount: run.count ?? run.data?.length ?? 0,
-        diffError: run.diffError ?? null,
-        counts: null,
-        diff: null,
-      };
-    }),
-  );
+async function loadCouncilRuns() {
+  const scrapedByCouncil = new Map<string, { province: string; reps: Rep[]; source?: string | null }>();
+  const councils: MunicipalCouncilStatus[] = [];
+  for (const { slug, province } of Object.values(municipalTargets)) {
+    const run = await getStoredRun("municipal", slug);
+    const council: MunicipalCouncilStatus = {
+      slug, status: run?.status ?? "missing", finishedAt: run?.finishedAt ?? null,
+      scrapeCount: run?.count ?? run?.data?.length ?? 0,
+      diffError: run?.error ?? run?.diffError ?? null, counts: null, diff: null,
+    };
+    councils.push(council);
+    if (run?.status !== "success") continue;
+    if (province === BC_PROVINCE && (!run.data?.length || council.scrapeCount !== run.data.length)) {
+      council.status = "error";
+      council.diffError = "Incomplete stored BC municipal roster";
+      continue;
+    }
+    if (run.data?.length) {
+      const reps = province === BC_PROVINCE ? run.data.map(normalizeBcMunicipalRep) : run.data;
+      scrapedByCouncil.set(slug, { province, reps, source: run.currentSource });
+    }
+  }
+  return { scrapedByCouncil, councils };
 }
 
 function attachCouncilDiffs(
@@ -421,10 +434,7 @@ function attachCouncilDiffs(
 }
 
 export async function computeMunicipalAggregateDiff(): Promise<MunicipalAggregateDiff> {
-  const [scrapedByCouncil, councils] = await Promise.all([
-    loadScrapedByCouncil(),
-    loadCouncilStatuses(),
-  ]);
+  const { scrapedByCouncil, councils } = await loadCouncilRuns();
   const scrapeMayors: TaggedRep[] = [];
   const scrapeCouncillors: TaggedRep[] = [];
   const youcountMayors: TaggedRep[] = [];
@@ -439,7 +449,7 @@ export async function computeMunicipalAggregateDiff(): Promise<MunicipalAggregat
   const otherRoleDiffs: RepDiff[] = [];
   const currentCouncils = new WeakMap<Rep, string>();
   let bcSnapshot: Promise<Rep[]> | undefined;
-  for (const [slug, { province, reps }] of scrapedByCouncil) {
+  for (const [slug, { province, reps, source }] of scrapedByCouncil) {
     const isBc = province === BC_PROVINCE;
     const taggedScrape = tagOrganization(reps, slug);
     try {
@@ -460,13 +470,13 @@ export async function computeMunicipalAggregateDiff(): Promise<MunicipalAggregat
         splitByRole(youcountTagged, isBc);
 
       if (isBc) {
-        const matches = matchBcSeats(taggedScrape, youcountTagged, slug);
-        const full = bcPersonDiff(taggedScrape, youcountTagged, slug, matches);
-        const split = splitByRole(taggedScrape, true);
-        bcMayorDiffs.push(bcPersonDiff(split.mayors, yMayors, slug, matches));
-        bcCouncillorDiffs.push(bcPersonDiff(split.councillors, yCouncillors, slug, matches));
-        bcCouncilDiffs.push(full);
-        councilDiffs.set(slug, full);
+        const result = bcPersonDiff(taggedScrape, youcountTagged, slug, source);
+        bcMayorDiffs.push(result.mayors);
+        bcCouncillorDiffs.push(result.councillors);
+        bcCouncilDiffs.push(result.full);
+        councilDiffs.set(slug, result.full);
+        const status = councils.find((c) => c.slug === slug);
+        if (status && result.review) status.diffError = result.review;
       } else {
         councilDiffs.set(slug, computeRoleDiff(taggedScrape, youcountFiltered, () => slug));
       }
@@ -598,20 +608,57 @@ export function aggregateDiffPath(): string {
   return path.join(getDataDir(), "municipal", AGGREGATE_FILE);
 }
 
+// An older deployment may have written unconfirmed departures to the same
+// public JSON path. Verify the cached bytes before serving them.
+const CACHE_SIGNATURE = ".bc-departures-v2.sha256";
+export async function invalidateMunicipalAggregateDiff(): Promise<void> {
+  await fs.rm(aggregateDiffPath() + CACHE_SIGNATURE, { force: true });
+}
+
+function aggregateDigest(json: string): string {
+  return createHash("sha256").update(json).digest("hex");
+}
+
+async function replaceFile(file: string, body: string): Promise<void> {
+  const temp = file + "." + randomUUID() + ".tmp";
+  try {
+    await fs.writeFile(temp, body, "utf8");
+    await fs.rename(temp, file);
+  } finally {
+    await fs.rm(temp, { force: true });
+  }
+}
+
 export async function writeMunicipalAggregateDiff(
   record: MunicipalAggregateDiff,
 ): Promise<void> {
   const file = aggregateDiffPath();
+  const body = JSON.stringify(record, null, 2);
   await fs.mkdir(path.dirname(file), { recursive: true });
-  await fs.writeFile(file, JSON.stringify(record, null, 2), "utf8");
+  await replaceFile(file, body);
+  await replaceFile(file + CACHE_SIGNATURE, aggregateDigest(body));
 }
 
 export async function readMunicipalAggregateDiff(): Promise<MunicipalAggregateDiff | null> {
   try {
-    const raw = await fs.readFile(aggregateDiffPath(), "utf8");
-    return normalizeMunicipalAggregate(
-      JSON.parse(raw) as MunicipalAggregateDiff,
-    );
+    const file = aggregateDiffPath();
+    const [raw, signature] = await Promise.all([
+      fs.readFile(file, "utf8"), fs.readFile(file + CACHE_SIGNATURE, "utf8"),
+    ]);
+    if (aggregateDigest(raw) !== signature) return null;
+    const record = normalizeMunicipalAggregate(JSON.parse(raw) as MunicipalAggregateDiff);
+    for (const council of record.councils) {
+      const deleted = council.diff?.deleted;
+      if (municipalTargets[council.slug]?.province !== BC_PROVINCE || !deleted?.length) continue;
+      const run = await getStoredRun("municipal", council.slug);
+      const roster = run?.data;
+      if (run?.status !== "success" || !roster?.length || run.finishedAt !== council.finishedAt ||
+        (run.count != null && run.count !== roster.length)) return null;
+      // A vacancy confirmation can expire even when the stored JSON has not changed.
+      const confirmed = confirmedBcDepartures(council.slug, run.currentSource, roster);
+      if (!deleted.every(old => confirmed(old) && !roster.some(rep => needsBcNameReview(rep, old)))) return null;
+    }
+    return record;
   } catch (e) {
     const code = (e as NodeJS.ErrnoException).code;
     if (code === "ENOENT") return null;

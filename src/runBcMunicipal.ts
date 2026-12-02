@@ -23,13 +23,19 @@ async function main(): Promise<void> {
   }
   await Promise.all(Array.from({ length: 3 }, worker));
   const aggregate = await refreshMunicipalAggregateDiff();
-  for (const council of aggregate.councils) {
-    if (municipalTargets[council.slug].province === "British Columbia" && !council.diff) {
+  const results = aggregate.councils.filter((council) =>
+    municipalTargets[council.slug].province === "British Columbia",
+  );
+  const review = results.filter((council) => council.diff && council.diffError);
+  for (const council of results) {
+    if (!council.diff) {
       failed.add(council.slug);
     }
   }
   if (failed.size) throw new Error(`Incomplete BC municipal refresh: ${[...failed].join(", ")}`);
-  console.log(`Refreshed ${councils.length} BC councils and their YouCount comparisons.`);
+  const seats = results.reduce((sum, council) => sum + council.scrapeCount, 0);
+  const deleted = results.reduce((sum, council) => sum + council.diff!.deleted.length, 0);
+  console.log(`Compared ${councils.length} BC councils (${seats} seats). Confirmed removals: ${deleted}. Councils with records held for review: ${review.length}.`);
 }
 
 void main().catch((error) => {

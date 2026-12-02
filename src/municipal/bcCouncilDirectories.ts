@@ -30,6 +30,14 @@ export const lakeCountry: Directory = {
   heading: ".accordion__heading",
 };
 
+export function hasFullDirectoryRoster(directory: Directory, reps: Rep[]): boolean {
+  const names = reps.map(rep => rep.name.trim().toLowerCase());
+  return reps.length === directory.councillorSeats + 1 &&
+    names.every(Boolean) && new Set(names).size === reps.length &&
+    reps.filter(rep => rep.elected_office === "Mayor").length === 1 &&
+    reps.filter(rep => rep.elected_office === "Councillor").length === directory.councillorSeats;
+}
+
 export async function scrapeDirectory(directory: Directory): Promise<Rep[]> {
   const { data } = await http.get<string>(directory.url);
   const page = parse(data);
@@ -59,9 +67,7 @@ export async function scrapeDirectory(directory: Directory): Promise<Rep[]> {
     });
   });
   // A partially rendered directory must not mark the remaining seats as departed.
-  if (reps.filter((rep) => rep.elected_office === "Mayor").length !== 1 ||
-      reps.filter((rep) => rep.elected_office === "Councillor").length !== directory.councillorSeats ||
-      new Set(reps.map((rep) => rep.name)).size !== reps.length) {
+  if (!hasFullDirectoryRoster(directory, reps)) {
     throw new Error(`Incomplete or duplicate council members in ${directory.district}`);
   }
   return reps.filter((rep) => !/^(?:seat )?vacant$|^vacancy$/i.test(rep.name));

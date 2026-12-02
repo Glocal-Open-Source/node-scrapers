@@ -5,6 +5,7 @@ import { matchBcCouncilNames } from "./bcNames";
 export async function addCouncilContactDetails(
   elected: Rep[],
   fetchContacts: () => Promise<Rep[]>,
+  council?: string,
 ): Promise<Rep[]> {
   let contacts: Rep[];
   try {
@@ -13,7 +14,7 @@ export async function addCouncilContactDetails(
     console.warn("[BC municipal] Contact directory unavailable:", error instanceof Error ? error.message : error);
     return elected;
   }
-  const matches = matchBcCouncilNames(elected, contacts, (rep, contact) => rep.elected_office === contact.elected_office);
+  const matches = matchBcCouncilNames(elected, contacts, (rep, contact) => rep.elected_office === contact.elected_office, council);
   return elected.map((rep) => {
     const contact = matches.get(rep);
     if (!contact) return rep;

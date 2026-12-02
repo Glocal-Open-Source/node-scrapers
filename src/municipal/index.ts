@@ -5,7 +5,10 @@ import { getBoundaryConfig, isMayorOffice, type WardRep } from "../boundaries/mu
 import { normalizeElectedOffice } from "../boundaries";
 
 import { bcCouncils } from "./bcCouncils";
+import { normalizeBcMunicipalRep } from "./bcRep";
+import { scrapeAbbotsfordContacts, scrapeNewWestminsterContacts } from "./bcCouncilContacts";
 import { BC_ELECTION_RESULTS_URL, scrapeBcElectionCouncil } from "./bcElection";
+import { scrapeGrandForks } from "./grandForks";
 import { addCouncilContactDetails } from "./bcRoster";
 import { lakeCountry, scrapeDirectory, sunPeaks } from "./bcCouncilDirectories";
 import { lumbyCouncilUrl, scrapeLumby } from "./lumby";
@@ -256,9 +259,12 @@ const contactSources = new Map(sources
   .filter((source) => source.province === "British Columbia")
   .map((source) => [source.slug, source.scrape]),
 );
+contactSources.set("abbotsford-city-council", scrapeAbbotsfordContacts);
+contactSources.set("new-westminster-city-council", scrapeNewWestminsterContacts);
 
 type CouncilSource = { url: string; scrape: () => Promise<Rep[]> };
 const bcOverrides: Record<string, CouncilSource> = {
+  "grand-forks-city-council": { url: BC_ELECTION_RESULTS_URL, scrape: scrapeGrandForks },
   "sun-peaks-mountain-resort-municipality-council": { url: sunPeaks.url, scrape: () => scrapeDirectory(sunPeaks) },
   "lake-country-district-council": { url: lakeCountry.url, scrape: () => scrapeDirectory(lakeCountry) },
   "vancouver-city-council": { url: BC_ELECTION_RESULTS_URL, scrape: scrapeVancouver },
@@ -274,7 +280,8 @@ const bcSources = bcCouncils.map(({ slug, electionName, censusId }) => {
     url: override?.url ?? BC_ELECTION_RESULTS_URL,
     async scrape(): Promise<Rep[]> {
       let reps = override ? await override.scrape() : await scrapeBcElectionCouncil(electionName);
-      if (!override && contacts) reps = await addCouncilContactDetails(reps, contacts);
+      if (!override && contacts) reps = await addCouncilContactDetails(reps, contacts, slug);
+      reps = reps.map(normalizeBcMunicipalRep);
       if (!censusId) return reps;
       const boundary = `census-subdivisions/${censusId}`;
       return reps.map((rep) => ({

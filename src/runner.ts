@@ -2,7 +2,7 @@ import { DEFAULTS } from "./constants";
 import { getDiff, type RepDiff } from "./diff";
 import { http } from "./http";
 import type { Rep, SyncTarget } from "./interfaces";
-import { refreshMunicipalAggregateDiff } from "./municipal/diff";
+import { invalidateMunicipalAggregateDiff, refreshMunicipalAggregateDiff } from "./municipal/diff";
 import { registry } from "./registry";
 import { writeRunError, writeRunSuccess } from "./storage/runStore";
 import { normalizeRepBoundary } from "./util/boundary";
@@ -52,6 +52,10 @@ export async function runOne(target: SyncTarget): Promise<void> {
         `[${govLevel}/${slug}] scrape failed and error record could not be written`,
         persistErr,
       );
+    }
+  } finally {
+    if (govLevel === "municipal" && target.province === "British Columbia") {
+      await invalidateMunicipalAggregateDiff();
     }
   }
 }

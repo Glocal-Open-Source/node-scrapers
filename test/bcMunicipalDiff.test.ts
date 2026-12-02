@@ -71,15 +71,17 @@ test("Sun Peaks legacy IDs survive name and role changes; unrelated staff stay o
   const result = await computeMunicipalAggregateDiff();
   const council = result.councils.find((c) => c.slug === slug)!.diff!;
   for (const diff of [council, result.combined]) {
-    assert.deepEqual(diff.counts, { added: 1, deleted: 1, changed: 1 });
+    assert.deepEqual(diff.counts, { added: 1, deleted: 0, changed: 1 });
     assert.equal(diff.added[0].name, "New Councillor");
-    assert.deepEqual(diff.deleted.map((r) => r.id), [12]);
     assert.equal(diff.changed[0].id, 11);
     assert.deepEqual(diff.changed[0].updated.map((field) => field.field).sort(), ["elected_office", "name", "organization"]);
   }
+  assert.deepEqual(result.mayors.diff.changed.map((r) => r.id), [11]);
+  assert.deepEqual(result.councillors.diff.deleted, []);
+  assert.deepEqual(result.mayors.diff.added, []);
 });
 
-test("each departed seat ID is deleted, and an incumbent keeps the current office ID", async (t) => {
+test("unconfirmed former seats are retained, and an incumbent keeps the current office ID", async (t) => {
   const tofino = "tofino-district-council", mission = "mission-city-council";
   function seat(town: string, name: string, extra: Partial<Rep> = {}) {
     const boundary = town === "Tofino" ? "census-subdivisions/5923025" : "census-subdivisions/5909056";
@@ -99,11 +101,13 @@ test("each departed seat ID is deleted, and an incumbent keeps the current offic
   }
   const result = await computeMunicipalAggregateDiff();
   const removed = (reps: Rep[]) => reps.map((r) => r.id).sort();
-  assert.deepEqual(removed(result.councils.find((c) => c.slug === tofino)!.diff!.deleted), [71062, 97808]);
+  const tofinoCouncil = result.councils.find((c) => c.slug === tofino)!;
+  assert.deepEqual(removed(tofinoCouncil.diff!.deleted), []);
+  assert.match(tofinoCouncil.diffError!, /71062,97808/);
   const local = result.councils.find((c) => c.slug === mission)!.diff!;
-  assert.deepEqual(removed(local.deleted), [71221]);
+  assert.deepEqual(removed(local.deleted), []);
   assert.deepEqual(local.changed.map((r) => r.id), [98117]);
-  assert.deepEqual(removed(result.combined.deleted), [71062, 71221, 97808]);
+  assert.deepEqual(removed(result.combined.deleted), []);
   assert.deepEqual(result.combined.changed.map((r) => r.id), [98117]);
 });
 
@@ -113,8 +117,8 @@ test("indistinguishable seat IDs require review without a destructive diff", asy
   await writeRunSuccess("municipal", slug, new Date(), new Date(), [official("Alex Lee")], { currentSource: "", diff: null, diffError: null });
   const result = await computeMunicipalAggregateDiff();
   const council = result.councils.find((c) => c.slug === slug)!;
-  assert.equal(council.status, "error");
-  assert.match(council.diffError!, /41, 42/);
-  assert.equal(council.diff, null);
+  assert.equal(council.status, "success");
+  assert.match(council.diffError!, /"retainedIds":\[41,42\],"withheldAdditions":\["Alex Lee"\]/);
+  assert.deepEqual(council.diff?.counts, { added: 0, deleted: 0, changed: 0 });
   assert.deepEqual(result.combined.counts, { added: 0, deleted: 0, changed: 0 });
 });
