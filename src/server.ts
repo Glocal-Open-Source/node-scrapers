@@ -12,6 +12,7 @@ import {
   refreshMunicipalAggregateDiff,
 } from "./municipal/diff";
 import { normalizeSlug } from "./slug";
+import { reviewBcCouncilSources } from "./municipal/bcSourceReview";
 import { ackYtPartyAlerts, getYtPartyMonitor, refreshYtPartyMonitor } from "./provincial/ytPartyState";
 import {
   getScrapeJobStatus,
@@ -177,6 +178,21 @@ app.get("/provincial/:slug", async (req, res) => {
   } catch (err) {
     console.error("[scrapers] GET /provincial/:slug", err);
     res.status(500).json({ success: false, message: "Failed to load run" });
+  }
+});
+
+/** A read-only, independent source review; not an executable YouCount diff. */
+app.get("/municipal/:slug/source-review", async (req, res) => {
+  try {
+    const result = await reviewBcCouncilSources(req.params.slug);
+    if (!result) {
+      res.status(404).json({ success: false, message: "Unknown BC municipal council" });
+      return;
+    }
+    res.json(result);
+  } catch (err) {
+    console.error("[scrapers] GET /municipal/:slug/source-review", err);
+    res.status(500).json({ success: false, message: "Failed to review sources" });
   }
 });
 

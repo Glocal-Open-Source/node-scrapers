@@ -5,6 +5,7 @@ import { getBoundaryConfig, isMayorOffice, type WardRep } from "../boundaries/mu
 import { normalizeElectedOffice } from "../boundaries";
 
 import { bcCouncils } from "./bcCouncils";
+import { bcSourceReviewExamples } from "./bcSourceReviewExamples";
 import { normalizeBcMunicipalRep } from "./bcRep";
 import { scrapeAbbotsfordContacts, scrapeNewWestminsterContacts } from "./bcCouncilContacts";
 import { BC_ELECTION_RESULTS_URL, scrapeBcElectionCouncil } from "./bcElection";
@@ -348,6 +349,15 @@ const bcOverrides: Record<string, CouncilSource> = {
   "vancouver-city-council": { url: BC_ELECTION_RESULTS_URL, scrape: scrapeVancouver },
   "lumby-village-council": { url: lumbyCouncilUrl, scrape: scrapeLumby },
 };
+
+/** Municipal page parsers for source review; the page may itself be outdated.
+ * Election-backed overrides must not be compared against themselves. */
+export const bcSourceReviewSources: Record<string, { electionName: string; municipal?: CouncilSource }> =
+  Object.fromEntries(bcCouncils.map(({ slug, electionName }) => {
+    const candidate = liveBcSources[slug] ?? bcSourceReviewExamples[slug] ?? bcOverrides[slug];
+    const municipal = candidate?.url !== BC_ELECTION_RESULTS_URL ? candidate : undefined;
+    return [slug, { electionName, ...(municipal ? { municipal } : {}) }];
+  }));
 
 const bcSources = bcCouncils.map(({ slug, electionName, censusId }) => {
   const live = liveBcSources[slug];

@@ -64,6 +64,7 @@ docker compose up --build
 - `GET /provincial/:slug` — same for provincial scrapers
 - `GET /municipal/:slug` — stored scrape run JSON as `{ run }` (`404` if unknown slug or no file yet)
 - `GET /municipal/:slug/diff` — per-council diff vs YouCount (`added` / `deleted` / `changed` with matching `counts`; not the national `combined` aggregate)
+- `GET /municipal/:slug/source-review` — BC-only, on-demand review of an independently readable municipal council page against CivicInfo's latest general-election results, when both sources are available; this is not a YouCount diff.
 
 Example:
 
@@ -166,6 +167,27 @@ from them. A page can return a partial or outdated roster without a detectable
 error, so always verify alerts against authoritative records.
 
 ## British Columbia municipal councils
+
+For an individual BC council, `GET /municipal/:slug/source-review` checks its
+municipal page and CivicInfo's election results as separate sources. It reports
+names seen only on one side, possible role changes and ambiguous matches for
+human review. Each source's URL, check time and failure are returned. An
+unavailable or incomplete source never produces a comparison. CivicInfo's
+election results describe the election, not necessarily the present council:
+vacancies, by-elections, later changes and stale webpages require separate
+verification. This route does not update YouCount or the existing council
+diff. It runs on demand and does not send alerts or automatically compare every
+council. Councils without a separate page parser are explicitly unavailable.
+As of December 3, 2026, this review has a municipal-page parser for 144 of 161
+registered councils, including review-only parsers for Port Edward and Logan
+Lake; actual reachability may vary. The other 17 are explicitly unavailable.
+For review it reads the CivicInfo index and the individual municipality's
+unofficial election results page, rather than its separate officials directory.
+The review shares simultaneous requests for the same council and limits
+in-flight source requests to six per process; a busy source returns an error
+to retry rather than queuing unbounded work. A 30-second response timeout does
+not cancel an underlying municipal request, so its slot remains occupied until
+that request completes or fails.
 
 Run `pnpm scrape:bc-municipal` (or `node dist/runBcMunicipal.js` after building) to refresh all registered BC councils and their YouCount diffs. Each council uses the existing `data/municipal/<slug>.json` format. The `bc` command is for provincial MLAs.
 
