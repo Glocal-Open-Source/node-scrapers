@@ -1,0 +1,485 @@
+[
+  {
+    "name": "Doris Anderson",
+    "first_name": "Doris",
+    "last_name": "Anderson",
+    "province": "Yukon",
+    "district_name": "Porter Creek North",
+    "party_name": "Yukon Party",
+    "email": "",
+    "elected_office": "MLA",
+    "gov_level": "provincial",
+    "offices": [
+      {
+        "type": "legislature",
+        "tel": "867-335-2417"
+      }
+    ],
+    "quick_links": [
+      {
+        "title": "Official Website",
+        "url": "https://yukonassembly.ca/member/doris-anderson"
+      }
+    ]
+  },
+  {
+    "name": "Cory Bellmore",
+    "first_name": "Cory",
+    "last_name": "Bellmore",
+    "province": "Yukon",
+    "district_name": "Mayo-Tatchun",
+    "party_name": "Yukon Party",
+    "email": "",
+    "elected_office": "MLA",
+    "gov_level": "provincial",
+    "offices": [
+      {
+        "type": "legislature",
+        "tel": "867-393-7482"
+      }
+    ],
+    "quick_links": [
+      {
+        "title": "Official Website",
+        "url": "https://yukonassembly.ca/member/cory-bellmore"
+      }
+    ]
+  },
+  {
+    "name": "Linda Benoit",
+    "first_name": "Linda",
+    "last_name": "Benoit",
+    "province": "Yukon",
+    "district_name": "Whistle Bend South",
+    "party_name": "Yukon Party",
+    "email": "",
+    "elected_office": "MLA",
+    "gov_level": "provincial",
+    "offices": [
+      {
+        "type": "legislature",
+        "tel": "867-667-9008"
+      }
+    ],
+    "quick_links": [
+      {
+        "title": "Official Website",
+        "url": "https://yukonassembly.ca/member/linda-benoit"
+      }
+    ]
+  },
+  {
+    "name": "Brad Cathers",
+    "first_name": "Brad",
+    "last_name": "Cathers",
+    "province": "Yukon",
+    "district_name": "Lake Laberge",
+    "party_name": "Yukon Party",
+    "email": "",
+    "elected_office": "MLA",
+    "gov_level": "provincial",
+    "offices": [
+      {
+        "type": "legislature",
+        "tel": "867-667-9059"
+      }
+    ],
+    "quick_links": [
+      {
+        "title": "Official Website",
+        "url": "https://yukonassembly.ca/member/brad-cathers"
+      }
+    ]
+  },
+  {
+    "name": "Yvonne Clarke",
+    "first_name": "Yvonne",
+    "last_name": "Clarke",
+    "province": "Yukon",
+    "district_name": "Whistle Bend North",
+    "party_name": "Yukon Party",
+    "email": "",
+    "elected_office": "MLA",
+    "gov_level": "provincial",
+    "offices": [
+      {
+        "type": "legislature",
+        "tel": "867-332-0152"
+      }
+    ],
+    "quick_links": [
+      {
+        "title": "Official Website",
+        "url": "https://yukonassembly.ca/member/yvonne-clarke"
+      }
+    ]
+  },
+  {
+    "name": "Currie Dixon",
+    "first_name": "Currie",
+    "last_name": "Dixon",
+    "province": "Yukon",
+    "district_name": "Copperbelt North",
+    "party_name": "Yukon Party",
+    "email": "",
+    "elected_office": "MLA",
+    "gov_level": "provincial",
+    "offices": [
+      {
+        "type": "legislature",
+        "tel": "867-393-7467"
+      }
+    ],
+    "quick_links": [
+      {
+        "title": "Official Website",
+        "url": "https://yukonassembly.ca/member/currie-dixon"
+      }
+    ]
+  },
+  {
+    "name": "Jen Gehmair",
+    "first_name": "Jen",
+    "last_name": "Gehmair",
+    "province": "Yukon",
+    "district_name": "Marsh Lake-Mount Lorne-Golden Horn",
+    "party_name": "Yukon Party",
+    "email": "",
+    "elected_office": "MLA",
+    "gov_level": "provincial",
+    "offices": [
+      {
+        "type": "legislature",
+        "tel": "867-393-7142"
+      }
+    ],
+    "quick_links": [
+      {
+        "title": "Official Website",
+        "url": "https://yukonassembly.ca/member/jen-gehmair"
+      }
+    ]
+  },
+  {
+    "name": "Adam Gerle",
+    "first_name": "Adam",
+    "last_name": "Gerle",
+    "province": "Yukon",
+    "district_name": "Porter Creek South",
+    "party_name": "Yukon Party",
+    "email": "",
+    "elected_office": "MLA",
+    "gov_level": "provincial",
+    "offices": [
+      {
+        "type": "legislature",
+        "tel": "867-335-2084"
+      }
+    ],
+    "quick_links": [
+      {
+        "title": "Official Website",
+        "url": "https://yukonassembly.ca/member/adam-gerle"
+      }
+    ]
+  },
+  {
+    "name": "Carmen Gustafson",
+    "first_name": "Carmen",
+    "last_name": "Gustafson",
+    "province": "Yukon",
+    "district_name": "Riverdale North",
+    "party_name": "New Democratic Party",
+    "email": "",
+    "elected_office": "MLA",
+    "gov_level": "provincial",
+    "offices": [
+      {
+        "type": "legislature",
+        "tel": "867-393-7050"
+      }
+    ],
+    "quick_links": [
+      {
+        "title": "Official Website",
+        "url": "https://yukonassembly.ca/member/carmen-gustafson"
+      }
+    ]
+  },
+  {
+    "name": "Wade Istchenko",
+    "first_name": "Wade",
+    "last_name": "Istchenko",
+    "province": "Yukon",
+    "district_name": "Kluane",
+    "party_name": "Yukon Party",
+    "email": "",
+    "elected_office": "MLA",
+    "gov_level": "provincial",
+    "offices": [
+      {
+        "type": "legislature",
+        "tel": "867-393-7104"
+      }
+    ],
+    "quick_links": [
+      {
+        "title": "Official Website",
+        "url": "https://yukonassembly.ca/member/wade-istchenko"
+      }
+    ]
+  },
+  {
+    "name": "Scott Kent",
+    "first_name": "Scott",
+    "last_name": "Kent",
+    "province": "Yukon",
+    "district_name": "Copperbelt South",
+    "party_name": "Yukon Party",
+    "email": "",
+    "elected_office": "MLA",
+    "gov_level": "provincial",
+    "offices": [
+      {
+        "type": "legislature",
+        "tel": "867-393-7104"
+      }
+    ],
+    "quick_links": [
+      {
+        "title": "Official Website",
+        "url": "https://yukonassembly.ca/member/scott-kent"
+      }
+    ]
+  },
+  {
+    "name": "Ted Laking",
+    "first_name": "Ted",
+    "last_name": "Laking",
+    "province": "Yukon",
+    "district_name": "Porter Creek Centre",
+    "party_name": "Yukon Party",
+    "email": "",
+    "elected_office": "MLA",
+    "gov_level": "provincial",
+    "offices": [
+      {
+        "type": "legislature",
+        "tel": "867-393-7486"
+      }
+    ],
+    "quick_links": [
+      {
+        "title": "Official Website",
+        "url": "https://yukonassembly.ca/member/ted-laking"
+      }
+    ]
+  },
+  {
+    "name": "Laura Lang",
+    "first_name": "Laura",
+    "last_name": "Lang",
+    "province": "Yukon",
+    "district_name": "Whitehorse West",
+    "party_name": "Yukon Party",
+    "email": "",
+    "elected_office": "MLA",
+    "gov_level": "provincial",
+    "offices": [
+      {
+        "type": "legislature",
+        "tel": "867-393-7492"
+      }
+    ],
+    "quick_links": [
+      {
+        "title": "Official Website",
+        "url": "https://yukonassembly.ca/member/laura-lang"
+      }
+    ]
+  },
+  {
+    "name": "Brent McDonald",
+    "first_name": "Brent",
+    "last_name": "McDonald",
+    "province": "Yukon",
+    "district_name": "Klondike",
+    "party_name": "New Democratic Party",
+    "email": "",
+    "elected_office": "MLA",
+    "gov_level": "provincial",
+    "offices": [
+      {
+        "type": "legislature",
+        "tel": "867-393-7050"
+      }
+    ],
+    "quick_links": [
+      {
+        "title": "Official Website",
+        "url": "https://yukonassembly.ca/member/brent-mcdonald"
+      }
+    ]
+  },
+  {
+    "name": "Patti McLeod",
+    "first_name": "Patti",
+    "last_name": "McLeod",
+    "province": "Yukon",
+    "district_name": "Watson Lake-Ross River-Faro",
+    "party_name": "Yukon Party",
+    "email": "",
+    "elected_office": "MLA",
+    "gov_level": "provincial",
+    "offices": [
+      {
+        "type": "legislature",
+        "tel": "867-335-2242"
+      }
+    ],
+    "quick_links": [
+      {
+        "title": "Official Website",
+        "url": "https://yukonassembly.ca/member/patti-mcleod"
+      }
+    ]
+  },
+  {
+    "name": "Linda Moen",
+    "first_name": "Linda",
+    "last_name": "Moen",
+    "province": "Yukon",
+    "district_name": "Mountainview",
+    "party_name": "New Democratic Party",
+    "email": "",
+    "elected_office": "MLA",
+    "gov_level": "provincial",
+    "offices": [
+      {
+        "type": "legislature",
+        "tel": "867-393-7050"
+      }
+    ],
+    "quick_links": [
+      {
+        "title": "Official Website",
+        "url": "https://yukonassembly.ca/member/linda-moen"
+      }
+    ]
+  },
+  {
+    "name": "Tyler Porter",
+    "first_name": "Tyler",
+    "last_name": "Porter",
+    "province": "Yukon",
+    "district_name": "Southern Lakes",
+    "party_name": "Yukon Party",
+    "email": "",
+    "elected_office": "MLA",
+    "gov_level": "provincial",
+    "offices": [
+      {
+        "type": "legislature",
+        "tel": "867-335-2087"
+      }
+    ],
+    "quick_links": [
+      {
+        "title": "Official Website",
+        "url": "https://yukonassembly.ca/member/tyler-porter"
+      }
+    ]
+  },
+  {
+    "name": "Debra-Leigh Reti",
+    "first_name": "Debra-Leigh",
+    "last_name": "Reti",
+    "province": "Yukon",
+    "district_name": "Vuntut Gwitchin",
+    "party_name": "Yukon Liberal Party",
+    "email": "",
+    "elected_office": "MLA",
+    "gov_level": "provincial",
+    "offices": [
+      {
+        "type": "legislature",
+        "tel": "867-393-7051"
+      }
+    ],
+    "quick_links": [
+      {
+        "title": "Official Website",
+        "url": "https://yukonassembly.ca/member/debra-leigh-reti"
+      }
+    ]
+  },
+  {
+    "name": "Lane Tredger",
+    "first_name": "Lane",
+    "last_name": "Tredger",
+    "province": "Yukon",
+    "district_name": "Whitehorse Centre",
+    "party_name": "New Democratic Party",
+    "email": "",
+    "elected_office": "MLA",
+    "gov_level": "provincial",
+    "offices": [
+      {
+        "type": "legislature",
+        "tel": "867-393-7050"
+      }
+    ],
+    "quick_links": [
+      {
+        "title": "Official Website",
+        "url": "https://yukonassembly.ca/member/lane-tredger"
+      }
+    ]
+  },
+  {
+    "name": "Kate White",
+    "first_name": "Kate",
+    "last_name": "White",
+    "province": "Yukon",
+    "district_name": "Takhini",
+    "party_name": "New Democratic Party",
+    "email": "",
+    "elected_office": "MLA",
+    "gov_level": "provincial",
+    "offices": [
+      {
+        "type": "legislature",
+        "tel": "867-393-7001"
+      }
+    ],
+    "quick_links": [
+      {
+        "title": "Official Website",
+        "url": "https://yukonassembly.ca/member/kate-white"
+      }
+    ]
+  },
+  {
+    "name": "Justin Ziegler",
+    "first_name": "Justin",
+    "last_name": "Ziegler",
+    "province": "Yukon",
+    "district_name": "Riverdale South",
+    "party_name": "New Democratic Party",
+    "email": "",
+    "elected_office": "MLA",
+    "gov_level": "provincial",
+    "offices": [
+      {
+        "type": "legislature",
+        "tel": "867-393-7050"
+      }
+    ],
+    "quick_links": [
+      {
+        "title": "Official Website",
+        "url": "https://yukonassembly.ca/member/justin-ziegler"
+      }
+    ]
+  }
+]

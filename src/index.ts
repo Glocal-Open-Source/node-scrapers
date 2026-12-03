@@ -4,8 +4,10 @@ import { startBcMunicipalScheduler } from "./bcMunicipalScheduler";
 import { triggerScrapeAll } from "./scrapeJobs";
 import { getServer, startServer } from "./server";
 import { countStoredRunFiles, getDataDir } from "./storage/runStore";
+import { startYtPartyScheduler } from "./ytPartyScheduler";
 
 let stopBcMunicipalScheduler: (() => void) | undefined;
+let stopYtPartyScheduler: (() => void) | undefined;
 
 async function bootstrap(): Promise<void> {
   startServer();
@@ -30,6 +32,7 @@ async function bootstrap(): Promise<void> {
     triggerScrapeAll();
   }
   stopBcMunicipalScheduler = startBcMunicipalScheduler(env.BC_REFRESH_MS);
+  stopYtPartyScheduler = startYtPartyScheduler(env.YT_PARTY_MONITOR_MS);
 }
 
 void bootstrap();
@@ -37,6 +40,7 @@ void bootstrap();
 async function shutdown(signal: string): Promise<void> {
   console.log(`[scrapers] ${signal} received — shutting down`);
   stopBcMunicipalScheduler?.();
+  stopYtPartyScheduler?.();
   const s = getServer();
   if (s) {
     await new Promise<void>((resolve, reject) => {

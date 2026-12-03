@@ -18,6 +18,8 @@ export interface ScraperRun {
   error: string | null;
   /** YouCount URL used when computing `diff` (success runs). */
   currentSource?: string | null;
+  /** Provenance of the scraped roster, when it is a manually maintained snapshot. */
+  dataSource?: { type: "static"; reviewedAt: string; urls: string[] };
   /** Populated after a successful scrape when diff vs YouCount succeeded. */
   diff?: RepDiff | null;
   /** Set when YouCount fetch or diff computation failed (scrape may still succeed). */

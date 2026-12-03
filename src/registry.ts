@@ -15,7 +15,7 @@ import { scrapeOnMpp } from "./provincial/on";
 import { scrapePeiMla } from "./provincial/pei";
 import { scrapeQcMna } from "./provincial/qc";
 import { scrapeSkMla } from "./provincial/sk";
-import { scrapeYtMla } from "./provincial/yt";
+import { loadYtStaticRoster } from "./provincial/ytStatic";
 
 /** Keys match `SyncTarget.slug` / `DEFAULTS` record keys. */
 export const registry: Record<string, () => Promise<Rep[]>> = {
@@ -33,6 +33,11 @@ export const registry: Record<string, () => Promise<Rep[]>> = {
   pei: withBoundary(scrapePeiMla, "pei-2017-electoral-districts"),
   qc: withBoundary(scrapeQcMna, "quebec-electoral-districts-2017"),
   sk: withBoundary(scrapeSkMla, "sk-2024-districts"),
-  yt: withBoundary(scrapeYtMla, "yukon-electoral-districts"),
+  // YouCount's Yukon boundary set is the pre-2025, 19-district map. The current
+  // 21-district map also changed some boundaries whose names stayed the same.
+  // Do not attach obsolete geometries to current representatives. Re-enable
+  // boundary enrichment only after YouCount imports the 2025 district set.
+  // Until the Assembly allows automated access, use the dated manual snapshot.
+  yt: loadYtStaticRoster,
   ...municipalRegistry,
 };

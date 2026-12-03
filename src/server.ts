@@ -12,6 +12,7 @@ import {
   refreshMunicipalAggregateDiff,
 } from "./municipal/diff";
 import { normalizeSlug } from "./slug";
+import { ackYtPartyAlerts, getYtPartyMonitor, refreshYtPartyMonitor } from "./provincial/ytPartyState";
 import {
   getScrapeJobStatus,
   triggerScrapeAll,
@@ -136,6 +137,40 @@ app.get("/federal/:slug", async (req, res) => {
   }
 });
 
+/** Independent review-only monitor: it does not alter Yukon scrape data or diff. */
+app.get("/provincial/yt/party-monitor", async (_req, res) => {
+  try {
+    res.json({ monitor: await getYtPartyMonitor() });
+  } catch (err) {
+    console.error("[scrapers] Yukon party monitor read failed", err);
+    res.status(500).json({ success: false, message: "Failed to load Yukon party monitor" });
+  }
+});
+
+app.post("/provincial/yt/party-monitor/check", async (_req, res) => {
+  try {
+    res.json({ monitor: await refreshYtPartyMonitor() });
+  } catch (err) {
+    console.error("[scrapers] Yukon party monitor refresh failed", err);
+    res.status(500).json({ success: false, message: "Failed to refresh Yukon party monitor" });
+  }
+});
+
+app.post("/provincial/yt/party-monitor/ack", async (req, res) => {
+  const ids: unknown = req.body?.ids;
+  if (!Array.isArray(ids) || !ids.length || ids.length > 1000 ||
+      ids.some(id => typeof id !== "string" || !id.trim())) {
+    res.status(400).json({ success: false, message: "ids must be a non-empty array of alert IDs" });
+    return;
+  }
+  try {
+    res.json({ monitor: await ackYtPartyAlerts(ids) });
+  } catch (err) {
+    console.error("[scrapers] Yukon party monitor acknowledgement failed", err);
+    res.status(500).json({ success: false, message: "Failed to acknowledge Yukon party alerts" });
+  }
+});
+
 app.get("/provincial/:slug", async (req, res) => {
   try {
     await loadRun(res, "provincial", req.params.slug);
@@ -178,6 +213,15 @@ app.get("/diff", async (_req, res) => {
         .filter((t) => t.gov_level !== "municipal")
         .map(async (t) => {
           const currentSource = t.currentUrl.trim() || t.opennorthUrl;
+          let partyMonitor: Record<string, unknown> = {};
+          if (t.gov_level === "provincial" && t.slug === "yt") {
+            try {
+              partyMonitor = { partyMonitor: await getYtPartyMonitor() };
+            } catch (error) {
+              console.error("[scrapers] Yukon party monitor read failed", error);
+              partyMonitor = { partyMonitor: { error: "Failed to load Yukon party monitor" } };
+            }
+          }
           const run = await getStoredRun(t.gov_level, t.slug);
           if (!run) {
             return {
@@ -188,6 +232,7 @@ app.get("/diff", async (_req, res) => {
               currentSource,
               diff: null,
               diffError: null,
+              ...partyMonitor,
             };
           }
           if (run.status === "error") {
@@ -199,6 +244,8 @@ app.get("/diff", async (_req, res) => {
               currentSource: run.currentSource ?? currentSource,
               diff: null,
               diffError: run.diffError ?? null,
+              ...(run.dataSource ? { dataSource: run.dataSource } : {}),
+              ...partyMonitor,
             };
           }
           return {
@@ -209,6 +256,8 @@ app.get("/diff", async (_req, res) => {
             currentSource: run.currentSource ?? currentSource,
             diff: run.diff ?? null,
             diffError: run.diffError ?? null,
+            ...(run.dataSource ? { dataSource: run.dataSource } : {}),
+            ...partyMonitor,
           };
         }),
     );
