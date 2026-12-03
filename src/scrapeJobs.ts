@@ -1,9 +1,10 @@
 import { DEFAULTS } from "./constants";
 import { refreshMunicipalAggregateDiff } from "./municipal/diff";
 import { runAll, runOne } from "./runner";
+import { scrapeBc } from "./scrapeBcMunicipal";
 import { normalizeSlug } from "./slug";
 
-export type ScrapeJobKind = "all" | "one";
+export type ScrapeJobKind = "all" | "one" | "bc-municipal";
 
 export type ScrapeJobStatus = {
   running: boolean;
@@ -62,6 +63,23 @@ export function triggerScrapeAll(): TriggerResult {
     });
 
   return { accepted: true, message: "scrape:all started in background" };
+}
+
+/** Scheduled and interactive jobs share the same in-process lock. */
+export function triggerScrapeBcMunicipal(
+  scrape: () => Promise<void> = scrapeBc,
+): TriggerResult {
+  if (job.running) {
+    return { accepted: false, message: "A scrape job is already running" };
+  }
+  startJob("bc-municipal", null);
+  void scrape()
+    .then(() => finishJob(null))
+    .catch((err) => {
+      console.error("[scrapers] Scheduled BC refresh failed", err);
+      finishJob(err);
+    });
+  return { accepted: true, message: "BC provincial and municipal refresh started in background" };
 }
 
 export function triggerScrapeOne(rawSlug: string): TriggerResult | { notFound: true } {

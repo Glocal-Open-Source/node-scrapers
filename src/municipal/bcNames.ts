@@ -15,9 +15,36 @@ function middleNames(rep: Rep): string[] | undefined {
   return full.slice(first.length + 1, -last.length - 1).split(" ").map((token) => token.replace(/\.$/, ""));
 }
 
+// Exact, council-specific variants corroborated by the current council pages
+// and the 2026 election records. These are not general nickname rules.
+const VERIFIED_COUNCIL_NAMES: Record<string, string[][]> = {
+  // https://ucluelet.ca/public-notice/2026-ucluelet-local-election-official-election-results/
+  // https://ucluelet.ca/government/mayor-and-council/
+  "ucluelet-district-council": [["Alisha Fox", "Alishia Fox", "Alishia Elizabeth Nichole Fox"]],
+  // https://houston.ca/contact/ and the CivicInfo 2026 elected-candidate report
+  "houston-district-council": [["Tom Stringfellow", "Thomas Edward Stringfellow"]],
+  // https://globalnews.ca/news/9086114/bc-municipal-election-2022-stewart-results/
+  "stewart-district-council": [["Keenan Kennedy", "John Keenan Kennedy"]],
+  // https://www.bclaws.gov.bc.ca/civix/document/id/bcgaz1/bcgaz1/868082237
+  // https://www.montrose.ca/people/
+  "montrose-village-council": [
+    ["Russ Cooper", "Russell Cooper"],
+    ["William Thatcher", "William R Thatcher", "William Robert Thatcher", "Bill Thatcher"],
+  ],
+  // https://www.chilliwack.com/main/page.cfm?id=13
+  // https://www.chilliwack.com/MAIN/page.cfm?id=3209
+  "chilliwack-city-council": [
+    ["Nicole Read", "Nicole Huitema-Read"],
+    ["Sue Knott", "Sue Attrill-Knott"],
+  ],
+};
+
 export function compatibleBcCouncilNames(a: Rep, b: Rep, council?: string): boolean {
   const full = normalize(a.name);
   if (full && full === normalize(b.name)) return true;
+  const variants = council ? VERIFIED_COUNCIL_NAMES[council] : undefined;
+  if (variants?.some((group) => group.map(normalize).includes(full) &&
+    group.map(normalize).includes(normalize(b.name)))) return true;
   // The District labels the same mayor Pat in the photo and Patricia in the biography:
   // https://porthardy.ca/municipal-hall/our-council/current-council-members-bios/
   if (council === "port-hardy-district-council" &&

@@ -1,5 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
+import { randomUUID } from "node:crypto";
 
 import type { RepDiff } from "../diff";
 import type { GovLevel, Rep } from "../interfaces";
@@ -44,6 +45,16 @@ async function readRunFromDisk(
   }
 }
 
+async function writeRunFile(file: string, record: ScraperRun): Promise<void> {
+  const temporary = `${file}.${randomUUID()}.tmp`;
+  try {
+    await fs.writeFile(temporary, JSON.stringify(record, null, 2), "utf8");
+    await fs.rename(temporary, file);
+  } finally {
+    await fs.rm(temporary, { force: true });
+  }
+}
+
 export async function writeRunSuccess(
   govLevel: GovLevel,
   slug: string,
@@ -76,8 +87,7 @@ export async function writeRunSuccess(
     diffError: diffMeta.diffError,
   };
 
-  const body = JSON.stringify(record, null, 2);
-  await fs.writeFile(scraperDataPath(govLevel, s), body, "utf8");
+  await writeRunFile(scraperDataPath(govLevel, s), record);
   return record;
 }
 
@@ -87,11 +97,20 @@ export async function writeRunError(
   startedAt: Date,
   finishedAt: Date,
   err: unknown,
+  preservePreviousData = false,
 ): Promise<ScraperRun> {
   const s = normalizeSlug(slug);
   const dir = path.join(getDataDir(), govLevel);
   await fs.mkdir(dir, { recursive: true });
 
+  const previous = preservePreviousData ? await readRunFromDisk(govLevel, s) : null;
+  // A repeated failure must retain the date of the successful data, not the
+  // time at which the preceding failure was recorded.
+  const lastSuccess = previous?.status === "success"
+    ? previous.finishedAt
+    : previous?.error?.match(/\nLast successful data completed at (.+)$/)?.[1];
+  const preserved = lastSuccess && previous?.data ? previous : null;
+  const message = err instanceof Error ? `${err.message}\n${err.stack}` : String(err);
   const record: ScraperRun = {
     id: `${govLevel}/${s}`,
     gov_level: govLevel,
@@ -100,19 +119,15 @@ export async function writeRunError(
     startedAt: startedAt.toISOString(),
     finishedAt: finishedAt.toISOString(),
     durationMs: finishedAt.getTime() - startedAt.getTime(),
-    count: null,
-    data: null,
-    error: err instanceof Error ? `${err.message}\n${err.stack}` : String(err),
-    currentSource: null,
+    count: preserved?.count ?? null,
+    data: preserved?.data ?? null,
+    error: preserved ? `${message}\nLast successful data completed at ${lastSuccess}` : message,
+    currentSource: preserved?.currentSource ?? null,
     diff: null,
     diffError: null,
   };
 
-  await fs.writeFile(
-    scraperDataPath(govLevel, s),
-    JSON.stringify(record, null, 2),
-    "utf8",
-  );
+  await writeRunFile(scraperDataPath(govLevel, s), record);
   return record;
 }
 

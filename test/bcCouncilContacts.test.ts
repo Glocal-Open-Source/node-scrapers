@@ -3,6 +3,23 @@ import { test } from "node:test";
 import { http } from "../src/http";
 import { scrapeAbbotsfordContacts, scrapeNewWestminsterContacts } from "../src/municipal/bcCouncilContacts";
 import { addCouncilContactDetails } from "../src/municipal/bcRoster";
+import type { Rep } from "../src/interfaces";
+
+test("a matched older contact feed does not replace the current directory's phone or photo", async () => {
+  const current: Rep = {
+    name: "Pat Example", first_name: "Pat", last_name: "Example", elected_office: "Councillor",
+    district_name: "Example", province: "British Columbia", gov_level: "municipal", party_name: "",
+    email: "new@example.ca", offices: [{ type: "constituency", tel: "new-phone" }],
+    photo_url: "https://example.ca/new.jpg", bio: "Current bio", quick_links: [],
+  };
+  const old = { ...current, email: "old@example.ca", offices: [{ type: "constituency", tel: "old-phone" }], photo_url: "https://example.ca/old.jpg", bio: "Old bio" };
+  const [merged] = await addCouncilContactDetails([current], async () => [old]);
+  assert.equal(merged.email, current.email);
+  assert.deepEqual(merged.offices, current.offices);
+  assert.equal(merged.photo_url, current.photo_url);
+  assert.equal(merged.bio, current.bio);
+  await assert.rejects(addCouncilContactDetails([current], async () => { throw new Error("offline"); }, "example", true), /Contact directory unavailable/);
+});
 
 test("Abbotsford reads each councillor's own contact row, including rows without an email", async (t) => {
   function row(name: string, email?: string, label = name) {

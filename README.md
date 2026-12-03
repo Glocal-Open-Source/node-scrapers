@@ -26,6 +26,7 @@ The `data/` directory is **gitignored** (see repo `.gitignore`).
 - `DATA_DIR` — JSON storage root. Defaults to `./data` under cwd locally; **Docker image defaults to `/data`** (must match your volume mount).
 - `PORT` — HTTP port (default `3101`).
 - `SCRAPE_ON_STARTUP` — when `true`, runs `scrape:all` in the background after HTTP starts (repopulates a fresh volume).
+- `BC_REFRESH_MS` — interval for the built-in BC MLA and municipal refresh in milliseconds (default `21600000`, six hours); `0` disables it.
 - `API_TUNNEL_SECRET` — optional; when set, protects `/all`, `/diff`, `/federal/*`, `/provincial/*`, and `/municipal/*` (not `/health`) like `@yc/mq`.
 
 ## Docker / Dokploy (persistent data)
@@ -50,7 +51,7 @@ docker compose up --build
 ```
 
 - **scrapers**: HTTP on **`3101`**, JSON on named volume **`scrapers_data` → `/data`** (`DATA_DIR=/data`). Use bind mount `./data:/data` instead if you prefer a local folder.
-- **Scheduled full refresh:** run **`node dist/runAll.js`** (same image, same `DATA_DIR`) from Dokploy or `docker compose run --rm scrapers node dist/runAll.js` so enabled scrapers run **one after another**; the long-running service only serves HTTP.
+- **Scheduled full refresh:** run **`node dist/runAll.js`** (same image, same `DATA_DIR`) from Dokploy or `docker compose run --rm scrapers node dist/runAll.js`. If external jobs or multiple service replicas share the volume, set `BC_REFRESH_MS=0` and arrange BC and full refreshes so they never overlap: the built-in lock coordinates jobs only within one service process.
 
 ### HTTP API
 
@@ -102,7 +103,11 @@ ls -la apps/scrapers/data/provincial/
 
 Run `pnpm scrape:bc-municipal` (or `node dist/runBcMunicipal.js` after building) to refresh all registered BC councils and their YouCount diffs. Each council uses the existing `data/municipal/<slug>.json` format. The `bc` command is for provincial MLAs.
 
-The council register covers the 161 mayor-and-council contests in the [CivicInfo BC municipal directory](https://localelections.ca/results/index_m.html). The scraper checks elected candidates against each municipality's reported winners and seat counts. Election returns describe the general election. Mid-term vacancies and by-elections require a current municipal source. Directory and contest sources are registered in `src/municipal/index.ts`. For example, Sun Peaks uses its [current council directory](https://www.sunpeaksmunicipality.ca/municipal-hall/council), which lists officeholders separately from former members in the page history. The municipal diff also checks YouCount's older province-wide organization by census subdivision.
+The HTTP service also refreshes BC MLAs and municipal councils at startup and every six hours by default. This is polling: results can only change after the official source publishes an update and a subsequent successful refresh. The interval can be configured or disabled with `BC_REFRESH_MS`. Run only one scheduler for a data volume. A failed or incomplete BC refresh keeps the last successful roster in the existing run JSON with `status: error`, records its successful timestamp in the error, and emits no diff from the failed run. Verify `status` and `diffError` when consuming results.
+
+The council register covers the 161 mayor-and-council contests in the [CivicInfo BC municipal directory](https://localelections.ca/results/index_m.html). Where verified municipal directories are available, the scraper reads the current council page on each refresh and checks the roster for missing or duplicate seats. Other councils still use election returns, which do not reflect later by-elections or vacancies; their source URL is recorded on each run. A complete directory can itself be outdated, so a name missing from it is not by itself proof of departure. Directory and contest sources are registered in `src/municipal/index.ts`. The municipal diff also checks YouCount's older province-wide organization by census subdivision.
+
+As of December 3, 2026, 69 councils use municipal directories and 92 use election results. The latter are refreshed on the same schedule, but cannot reflect subsequent council changes until a reliable current source is added. Refreshing scraper JSON and diffs does not itself apply changes to YouCount.
 
 A BC seat enters `deleted` only when the scraper can confirm the departure and validate the local roster. An election result alone leaves the old YouCount ID pending. A successful council comparison can have a review note in its existing `diffError` field. The note lists the IDs retained and any possible duplicate additions withheld for review. A failed or incomplete scrape contributes no deletions. A councillor who becomes mayor keeps the matched ID, and the role change appears in the mayor diff.
 

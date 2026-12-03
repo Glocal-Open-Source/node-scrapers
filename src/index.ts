@@ -1,8 +1,11 @@
 import "dotenv/config";
 import { env } from "./env";
-import { runAll } from "./runner";
+import { startBcMunicipalScheduler } from "./bcMunicipalScheduler";
+import { triggerScrapeAll } from "./scrapeJobs";
 import { getServer, startServer } from "./server";
 import { countStoredRunFiles, getDataDir } from "./storage/runStore";
+
+let stopBcMunicipalScheduler: (() => void) | undefined;
 
 async function bootstrap(): Promise<void> {
   startServer();
@@ -24,16 +27,16 @@ async function bootstrap(): Promise<void> {
 
   if (env.SCRAPE_ON_STARTUP) {
     console.log("[scrapers] SCRAPE_ON_STARTUP — running scrape:all in background");
-    void runAll()
-      .then(() => console.log("[scrapers] background scrape:all finished"))
-      .catch((err) => console.error("[scrapers] background scrape:all failed", err));
+    triggerScrapeAll();
   }
+  stopBcMunicipalScheduler = startBcMunicipalScheduler(env.BC_REFRESH_MS);
 }
 
 void bootstrap();
 
 async function shutdown(signal: string): Promise<void> {
   console.log(`[scrapers] ${signal} received — shutting down`);
+  stopBcMunicipalScheduler?.();
   const s = getServer();
   if (s) {
     await new Promise<void>((resolve, reject) => {

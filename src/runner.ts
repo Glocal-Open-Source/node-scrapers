@@ -9,7 +9,10 @@ import { writeRunError, writeRunSuccess } from "./storage/runStore";
 import { normalizeRepBoundary } from "./util/boundary";
 import { normalizeRepHonorifics } from "./util/repName";
 
-export async function runOne(target: SyncTarget): Promise<void> {
+export async function runOne(
+  target: SyncTarget,
+  options: { preservePreviousDataOnFailure?: boolean } = {},
+): Promise<void> {
   const { gov_level: govLevel, slug } = target;
   const startedAt = new Date();
   try {
@@ -48,12 +51,16 @@ export async function runOne(target: SyncTarget): Promise<void> {
   } catch (err) {
     const finishedAt = new Date();
     try {
-      await writeRunError(govLevel, slug, startedAt, finishedAt, err);
+      const preservePrevious = options.preservePreviousDataOnFailure ??
+        ((govLevel === "municipal" && target.province === "British Columbia") ||
+          (govLevel === "provincial" && slug === "bc"));
+      await writeRunError(govLevel, slug, startedAt, finishedAt, err, preservePrevious);
     } catch (persistErr) {
       console.error(
         `[${govLevel}/${slug}] scrape failed and error record could not be written`,
         persistErr,
       );
+      throw persistErr;
     }
   } finally {
     if (govLevel === "municipal" && target.province === "British Columbia") {

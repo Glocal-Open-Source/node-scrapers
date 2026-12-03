@@ -13,6 +13,28 @@ import { addCouncilContactDetails } from "./bcRoster";
 import { lakeCountry, scrapeDirectory, sunPeaks } from "./bcCouncilDirectories";
 import { lumbyCouncilUrl, scrapeLumby } from "./lumby";
 import { scrapeVancouver } from "./vancouver";
+import { bcLiveDirectories, scrapeBcLiveDirectory } from "./bcLiveDirectory";
+import { bcLiveExtraDirectories, scrapeBcLiveExtraDirectory } from "./bcLiveDirectoryExtra";
+import { bcLiveVerifiedDirectories, scrapeBcLiveVerifiedDirectory } from "./bcLiveVerifiedDirectory";
+import { bcLiveCardDirectories, scrapeBcLiveCardDirectory } from "./bcLiveDirectoryCards";
+import { bcLiveTableDirectories, scrapeBcLiveTableDirectory } from "./bcLiveDirectoryTables";
+import { additionalBcDirectories, scrapeAdditionalBcDirectory } from "./bcLiveAdditional";
+import {
+  burnabyCouncilUrl, chilliwackCouncilUrl, richmondCouncilUrl, surreyCouncilUrl,
+  scrapeBurnabyCouncil, scrapeChilliwackCouncil, scrapeRichmondCouncil, scrapeSurreyCouncil,
+} from "./bcLiveLarge";
+import {
+  abbotsfordCouncilUrl, kamloopsCouncilUrl, nanaimoCouncilUrl, princeGeorgeCouncilUrl, victoriaCouncilUrl,
+  scrapeAbbotsfordCouncil, scrapeKamloopsCouncil, scrapeNanaimoCouncil, scrapePrinceGeorgeCouncil, scrapeVictoriaCouncil,
+} from "./bcLiveLargeExtra";
+import {
+  mapleRidgeCouncilUrl, newWestminsterCouncilUrl, portCoquitlamCouncilUrl,
+  scrapeMapleRidgeCouncil, scrapeNewWestminsterCouncil, scrapePortCoquitlamCouncil,
+} from "./bcLiveLargeMore";
+import {
+  deltaCouncilUrl, northVancouverCityCouncilUrl, langleyCityCouncilUrl, langleyTownshipCouncilUrl,
+  scrapeDeltaCouncil, scrapeNorthVancouverCityCouncil, scrapeLangleyCityCouncil, scrapeLangleyTownshipCouncil,
+} from "./bcLiveMetro";
 
 const BASE = "https://python-scrapers.youcount.ca/represent/";
 
@@ -263,6 +285,38 @@ contactSources.set("abbotsford-city-council", scrapeAbbotsfordContacts);
 contactSources.set("new-westminster-city-council", scrapeNewWestminsterContacts);
 
 type CouncilSource = { url: string; scrape: () => Promise<Rep[]> };
+// These sources are live municipal directories. Unlike an election report, they
+// can reflect changes between elections. Contact enrichment remains name-safe.
+const liveBcSources: Record<string, CouncilSource> = {
+  ...Object.fromEntries(Object.entries(bcLiveDirectories).map(([slug, directory]) =>
+    [slug, { url: directory.url, scrape: () => scrapeBcLiveDirectory(slug) }])),
+  ...Object.fromEntries(Object.entries(bcLiveExtraDirectories).map(([slug, directory]) =>
+    [slug, { url: directory.url, scrape: () => scrapeBcLiveExtraDirectory(slug) }])),
+  ...Object.fromEntries(Object.entries(bcLiveVerifiedDirectories).map(([slug, directory]) =>
+    [slug, { url: directory.url, scrape: () => scrapeBcLiveVerifiedDirectory(slug) }])),
+  ...Object.fromEntries(Object.entries(bcLiveCardDirectories).map(([slug, directory]) =>
+    [slug, { url: directory.url, scrape: () => scrapeBcLiveCardDirectory(slug) }])),
+  ...Object.fromEntries(Object.entries(bcLiveTableDirectories).map(([slug, directory]) =>
+    [slug, { url: directory.url, scrape: () => scrapeBcLiveTableDirectory(slug) }])),
+  ...Object.fromEntries(additionalBcDirectories.map(directory =>
+    [directory.slug, { url: directory.url, scrape: () => scrapeAdditionalBcDirectory(directory) }])),
+  "burnaby-city-council": { url: burnabyCouncilUrl, scrape: scrapeBurnabyCouncil },
+  "chilliwack-city-council": { url: chilliwackCouncilUrl, scrape: scrapeChilliwackCouncil },
+  "richmond-city-council": { url: richmondCouncilUrl, scrape: scrapeRichmondCouncil },
+  "surrey-city-council": { url: surreyCouncilUrl, scrape: scrapeSurreyCouncil },
+  "abbotsford-city-council": { url: abbotsfordCouncilUrl, scrape: scrapeAbbotsfordCouncil },
+  "kamloops-city-council": { url: kamloopsCouncilUrl, scrape: scrapeKamloopsCouncil },
+  "nanaimo-city-council": { url: nanaimoCouncilUrl, scrape: scrapeNanaimoCouncil },
+  "prince-george-city-council": { url: princeGeorgeCouncilUrl, scrape: scrapePrinceGeorgeCouncil },
+  "victoria-city-council": { url: victoriaCouncilUrl, scrape: scrapeVictoriaCouncil },
+  "maple-ridge-city-council": { url: mapleRidgeCouncilUrl, scrape: scrapeMapleRidgeCouncil },
+  "new-westminster-city-council": { url: newWestminsterCouncilUrl, scrape: scrapeNewWestminsterCouncil },
+  "port-coquitlam-city-council": { url: portCoquitlamCouncilUrl, scrape: scrapePortCoquitlamCouncil },
+  "delta-city-council": { url: deltaCouncilUrl, scrape: scrapeDeltaCouncil },
+  "north-vancouver-city-council": { url: northVancouverCityCouncilUrl, scrape: scrapeNorthVancouverCityCouncil },
+  "langley-city-council": { url: langleyCityCouncilUrl, scrape: scrapeLangleyCityCouncil },
+  "langley-township-council": { url: langleyTownshipCouncilUrl, scrape: scrapeLangleyTownshipCouncil },
+};
 const bcOverrides: Record<string, CouncilSource> = {
   "grand-forks-city-council": { url: BC_ELECTION_RESULTS_URL, scrape: scrapeGrandForks },
   "sun-peaks-mountain-resort-municipality-council": { url: sunPeaks.url, scrape: () => scrapeDirectory(sunPeaks) },
@@ -272,7 +326,8 @@ const bcOverrides: Record<string, CouncilSource> = {
 };
 
 const bcSources = bcCouncils.map(({ slug, electionName, censusId }) => {
-  const override = bcOverrides[slug];
+  const live = liveBcSources[slug];
+  const override = live ?? bcOverrides[slug];
   const contacts = contactSources.get(slug);
   return {
     slug,
@@ -280,7 +335,7 @@ const bcSources = bcCouncils.map(({ slug, electionName, censusId }) => {
     url: override?.url ?? BC_ELECTION_RESULTS_URL,
     async scrape(): Promise<Rep[]> {
       let reps = override ? await override.scrape() : await scrapeBcElectionCouncil(electionName);
-      if (!override && contacts) reps = await addCouncilContactDetails(reps, contacts, slug);
+      if ((!override || live) && contacts) reps = await addCouncilContactDetails(reps, contacts, slug, Boolean(live));
       reps = reps.map(normalizeBcMunicipalRep);
       if (!censusId) return reps;
       const boundary = `census-subdivisions/${censusId}`;
