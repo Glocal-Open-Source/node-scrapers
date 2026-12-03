@@ -27,6 +27,7 @@ The `data/` directory is **gitignored** (see repo `.gitignore`).
 - `PORT` — HTTP port (default `3101`).
 - `SCRAPE_ON_STARTUP` — when `true`, runs `scrape:all` in the background after HTTP starts (repopulates a fresh volume).
 - `BC_REFRESH_MS` — interval for the built-in BC MLA and municipal refresh in milliseconds (default `21600000`, six hours); `0` disables it.
+- `YT_PARTY_MONITOR_MS` — interval for the independent Yukon party-page monitor in milliseconds (default `21600000`, six hours); `0` disables it.
 - `API_TUNNEL_SECRET` — optional; when set, protects `/all`, `/diff`, `/federal/*`, `/provincial/*`, and `/municipal/*` (not `/health`) like `@yc/mq`.
 
 ## Docker / Dokploy (persistent data)
@@ -98,6 +99,71 @@ After `build`, production one-off / scheduled runs: **`node dist/runAll.js`** (a
 ls -la apps/scrapers/data/federal/
 ls -la apps/scrapers/data/provincial/
 ```
+
+## Yukon MLAs
+
+Run `pnpm scrape yt` (or `node dist/runOnce.js yt` after building). Until
+automated access to the Assembly is available, Yukon uses the manually
+reviewed [static roster](src/provincial/ytSnapshot.json). Names, districts,
+parties and profile links were reviewed against the Assembly's current member
+page on December 3, 2026; phone numbers were checked against its indexed
+contact table, whose latest publication time could not be established. Emails
+and photos could not be verified and are omitted or blank. The run record and
+`/diff` expose `dataSource` with the snapshot review date and source URLs; a
+new run time does not mean the roster was checked again.
+
+The comparison includes a manual-review notice: verify all proposed additions,
+deletions, and changes against current official records before applying them.
+Review and update the snapshot and its `reviewedAt` date when membership
+changes. The one-off command exits nonzero if the YouCount comparison fails.
+The original live Assembly scraper remains in `src/provincial/yt.ts` for a
+future restoration after its official endpoints can be reached and verified.
+
+Do not use the Python `ca_yt` endpoint as proof of a fresh Assembly roster. As
+checked on December 3, 2026, the application's default [Python scraper source](https://github.com/dbiel-77/scrapers-ca/blob/master/ca_yt/people.py)
+contains a fixed member list, though the deployed source version has not been
+verified. The [API view](https://github.com/Glocal-Open-Source/scrapers_ca_app/blob/main/reports/views.py)
+reads stored database records. A recent job report only shows that the job ran;
+it does not establish that the Assembly website was consulted or that departures
+were detected. An approved, tested route to the official site or a current
+official data feed is still needed for an unattended Yukon comparison.
+
+YouCount currently has only the old Yukon electoral boundaries. Yukon diffs
+preserve IDs when a uniquely named MLA changes districts and include a review
+notice; do not apply them without addressing the boundary mismatch. See
+[Yukon electoral boundaries](docs/yukon-boundaries.md).
+
+### Yukon party-page review monitor
+
+The HTTP service separately checks the Yukon Party, Yukon NDP and Yukon Liberal
+Party caucus pages on startup and every six hours by default. This works
+independently of the Assembly scraper and its Cloudflare errors. The first
+successful check of each page establishes an observation baseline; a later
+name appearing or no longer being listed, or a change in a member's listed
+district, creates a persistent review alert.
+A failed page check records an error and retains that party's last successful
+names and existing alerts. Party pages can be stale, incomplete or omit
+independents: these are page changes, not confirmed appointments or departures.
+The monitor does not scrape contact details, update YouCount or modify the
+Yukon scraper's executable diff.
+
+- `GET /provincial/yt/party-monitor` returns each source's latest status,
+  observed names, last successful time, and unacknowledged alerts. The Yukon
+  entry in `GET /diff` also includes `partyMonitor`, even if its official
+  scrape failed. A log message is emitted for each detected change; this does
+  not send email or push notifications.
+- `POST /provincial/yt/party-monitor/check` requests an immediate check.
+- `POST /provincial/yt/party-monitor/ack` with JSON `{"ids":["<alert id>"]}`
+  acknowledges only the selected reviewed alerts. Alerts otherwise remain
+  visible across polls and restarts.
+
+These routes use the existing API authentication. State is stored in
+`DATA_DIR/monitor/yukon-party.json`, so mount the same persistent volume used
+by the service. The scheduler and manual checks serialize within one process;
+run only one service scheduler against a given volume, or set
+`YT_PARTY_MONITOR_MS=0` on other instances and avoid concurrent manual checks
+from them. A page can return a partial or outdated roster without a detectable
+error, so always verify alerts against authoritative records.
 
 ## British Columbia municipal councils
 

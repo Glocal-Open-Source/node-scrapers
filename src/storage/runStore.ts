@@ -65,6 +65,7 @@ export async function writeRunSuccess(
     currentSource: string;
     diff: RepDiff | null;
     diffError: string | null;
+    dataSource?: ScraperRun["dataSource"];
   },
 ): Promise<ScraperRun> {
   const s = normalizeSlug(slug);
@@ -85,6 +86,7 @@ export async function writeRunSuccess(
     currentSource: diffMeta.currentSource,
     diff: diffMeta.diff,
     diffError: diffMeta.diffError,
+    ...(diffMeta.dataSource ? { dataSource: diffMeta.dataSource } : {}),
   };
 
   await writeRunFile(scraperDataPath(govLevel, s), record);
@@ -123,6 +125,7 @@ export async function writeRunError(
     data: preserved?.data ?? null,
     error: preserved ? `${message}\nLast successful data completed at ${lastSuccess}` : message,
     currentSource: preserved?.currentSource ?? null,
+    ...(preserved?.dataSource ? { dataSource: preserved.dataSource } : {}),
     diff: null,
     diffError: null,
   };
