@@ -10,6 +10,8 @@ import { computeMunicipalAggregateDiff } from "../src/municipal/diff";
 import { writeRunSuccess } from "../src/storage/runStore";
 
 const cases = [
+  { slug: "kimberley-city-council", district: "Kimberley", old: "Powder Matt Weldon Mosteller", live: "Matt Mosteller", id: 100014, office: "Mayor" },
+  { slug: "port-clements-village-council", district: "Port Clements", old: "Ian Gould", live: "Norman Ian Gould", id: 100015 },
   { slug: "enderby-city-council", district: "Enderby", old: "David Lancaster", live: "Dave Lancaster", id: 100004 },
   { slug: "fernie-city-council", district: "Fernie", old: "Harshan Ramadass", live: "Harsh Ramadass", id: 100006, office: "Mayor" },
   { slug: "gibsons-town-council", district: "Gibsons", old: "Sarah El Rayess", live: "Sara El Rayess", id: 100005 },

@@ -22,6 +22,9 @@ import { southBcDirectories, scrapeSouthBcDirectory } from "./bcLiveSouth";
 import { bcLiveAHDirectories, scrapeBcLiveAHDirectory } from "./bcLiveAH";
 import { bcLiveCentralDirectories, scrapeBcLiveCentralDirectory } from "./bcLiveCentral";
 import { bcLiveMeetingSources, scrapeBcLiveMeetingSource } from "./bcLiveMeetingSources";
+import { spallumcheenCouncilUrl, scrapeSpallumcheenCouncil } from "./bcLiveSpallumcheen";
+import { bcLiveRemainingADirectories, scrapeBcLiveRemainingADirectory } from "./bcLiveRemainingA";
+import { bcLiveRemainingB, scrapeBcLiveRemainingB } from "./bcLiveRemainingB";
 import { additionalBcDirectories, scrapeAdditionalBcDirectory } from "./bcLiveAdditional";
 import {
   burnabyCouncilUrl, chilliwackCouncilUrl, richmondCouncilUrl, surreyCouncilUrl,
@@ -310,6 +313,10 @@ const liveBcSources: Record<string, CouncilSource> = {
     [slug, { url: directory.url, scrape: () => scrapeBcLiveCentralDirectory(slug) }])),
   ...Object.fromEntries(Object.entries(bcLiveMeetingSources).map(([slug, directory]) =>
     [slug, { url: directory.url, scrape: () => scrapeBcLiveMeetingSource(slug) }])),
+  ...Object.fromEntries(Object.entries(bcLiveRemainingADirectories).map(([slug, directory]) =>
+    [slug, { url: directory.url, scrape: () => scrapeBcLiveRemainingADirectory(slug) }])),
+  ...Object.fromEntries(Object.entries(bcLiveRemainingB).map(([slug, directory]) =>
+    [slug, { url: directory.url, scrape: () => scrapeBcLiveRemainingB(slug) }])),
   ...Object.fromEntries(additionalBcDirectories.map(directory =>
     [directory.slug, { url: directory.url, scrape: () => scrapeAdditionalBcDirectory(directory) }])),
   "burnaby-city-council": { url: burnabyCouncilUrl, scrape: scrapeBurnabyCouncil },
@@ -328,6 +335,7 @@ const liveBcSources: Record<string, CouncilSource> = {
   "north-vancouver-city-council": { url: northVancouverCityCouncilUrl, scrape: scrapeNorthVancouverCityCouncil },
   "langley-city-council": { url: langleyCityCouncilUrl, scrape: scrapeLangleyCityCouncil },
   "langley-township-council": { url: langleyTownshipCouncilUrl, scrape: scrapeLangleyTownshipCouncil },
+  "spallumcheen-township-council": { url: spallumcheenCouncilUrl, scrape: scrapeSpallumcheenCouncil },
 };
 const bcOverrides: Record<string, CouncilSource> = {
   "grand-forks-city-council": { url: BC_ELECTION_RESULTS_URL, scrape: scrapeGrandForks },

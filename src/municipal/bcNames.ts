@@ -18,6 +18,14 @@ function middleNames(rep: Rep): string[] | undefined {
 // Exact, council-specific variants corroborated by the current council pages
 // and the 2026 election records. These are not general nickname rules.
 const VERIFIED_COUNCIL_NAMES: Record<string, string[][]> = {
+  // The mayor's own city-hosted candidate profile uses Matt and Powder Matt.
+  // https://www.kimberley.ca/Election2026/2026-candidate-profiles
+  // https://localelections.ca/election_results/55_2026_results.html
+  "kimberley-city-council": [["Matt Mosteller", "Powder Matt Mosteller", "Powder Matt W Mosteller", "Powder Matt Weldon Mosteller"]],
+  // The same inaugural minutes list Councillor Ian Gould and identify the
+  // council's new signing officer as Norman Ian Gould.
+  // https://portclements.ca/wp-content/uploads/2026/11/24-November-16-2026-Regular-Council-Meeting-Agenda-Package.pdf
+  "port-clements-village-council": [["Ian Gould", "Norman Gould", "Norman Ian Gould"]],
   // The 2026 candidate and the city's recreation guide use the same contact
   // number for David and Dave respectively:
   // https://localelections.ca/election_candidates/29_2026_candidates.html
