@@ -10,6 +10,8 @@ import { computeMunicipalAggregateDiff } from "../src/municipal/diff";
 import { writeRunSuccess } from "../src/storage/runStore";
 
 const cases = [
+  { slug: "vanderhoof-district-council", district: "Vanderhoof", old: "David Vandolah", live: "David Van Dolah", id: 71727 },
+  { slug: "vanderhoof-district-council", district: "Vanderhoof", old: "Kenneth Young", live: "Ken Young", id: 71728 },
   { slug: "kimberley-city-council", district: "Kimberley", old: "Powder Matt Weldon Mosteller", live: "Matt Mosteller", id: 100014, office: "Mayor" },
   { slug: "port-clements-village-council", district: "Port Clements", old: "Ian Gould", live: "Norman Ian Gould", id: 100015 },
   { slug: "enderby-city-council", district: "Enderby", old: "David Lancaster", live: "Dave Lancaster", id: 100004 },
@@ -40,6 +42,12 @@ function person(name: string, district: string, organization: string, id?: numbe
     related: { boundary_url: "/boundaries/census-subdivisions/123/" },
   };
 }
+
+test("Vanderhoof short name matches the election spelling with a middle initial", () => {
+  const old = person("David L Van Dolah", "Vanderhoof", "vanderhoof-district-council", 71727);
+  const live = person("David Van Dolah", "Vanderhoof", "vanderhoof-district-council");
+  assert.equal(matchBcCouncilNames([live], [old], undefined, "vanderhoof-district-council").get(live)?.id, 71727);
+});
 
 test("verified live name variants preserve IDs without broad matching", async (t) => {
   const dir = await fs.mkdtemp(path.join(os.tmpdir(), "bc-live-alias-"));

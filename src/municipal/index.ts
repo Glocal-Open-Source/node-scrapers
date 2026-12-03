@@ -25,6 +25,8 @@ import { bcLiveMeetingSources, scrapeBcLiveMeetingSource } from "./bcLiveMeeting
 import { spallumcheenCouncilUrl, scrapeSpallumcheenCouncil } from "./bcLiveSpallumcheen";
 import { bcLiveRemainingADirectories, scrapeBcLiveRemainingADirectory } from "./bcLiveRemainingA";
 import { bcLiveRemainingB, scrapeBcLiveRemainingB } from "./bcLiveRemainingB";
+import { vanderhoofLiveUrl, scrapeVanderhoofCouncil } from "./bcLiveVanderhoof";
+import { williamsLakeLiveUrl, scrapeWilliamsLakeCouncil } from "./bcLiveWilliamsLake";
 import { additionalBcDirectories, scrapeAdditionalBcDirectory } from "./bcLiveAdditional";
 import {
   burnabyCouncilUrl, chilliwackCouncilUrl, richmondCouncilUrl, surreyCouncilUrl,
@@ -336,6 +338,8 @@ const liveBcSources: Record<string, CouncilSource> = {
   "langley-city-council": { url: langleyCityCouncilUrl, scrape: scrapeLangleyCityCouncil },
   "langley-township-council": { url: langleyTownshipCouncilUrl, scrape: scrapeLangleyTownshipCouncil },
   "spallumcheen-township-council": { url: spallumcheenCouncilUrl, scrape: scrapeSpallumcheenCouncil },
+  "vanderhoof-district-council": { url: vanderhoofLiveUrl, scrape: scrapeVanderhoofCouncil },
+  "williams-lake-city-council": { url: williamsLakeLiveUrl, scrape: scrapeWilliamsLakeCouncil },
 };
 const bcOverrides: Record<string, CouncilSource> = {
   "grand-forks-city-council": { url: BC_ELECTION_RESULTS_URL, scrape: scrapeGrandForks },

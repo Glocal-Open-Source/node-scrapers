@@ -18,6 +18,17 @@ function middleNames(rep: Rep): string[] | undefined {
 // Exact, council-specific variants corroborated by the current council pages
 // and the 2026 election records. These are not general nickname rules.
 const VERIFIED_COUNCIL_NAMES: Record<string, string[][]> = {
+  // The election result includes a middle initial and a multi-word surname;
+  // the municipal directory uses his short name for the same council seat.
+  // https://localelections.ca/election_results/140_2026_results.html
+  // https://vanderhoof.ca/municipal-hall/mayor-council/
+  // The 2022 election and existing YouCount review also link these exact
+  // variants to the same two Vanderhoof council seats.
+  // https://globalnews.ca/news/9127248/bc-municipal-election-2022-vanderhoof-results/
+  "vanderhoof-district-council": [
+    ["David Vandolah", "David Van Dolah", "David L Van Dolah", "David Leroy Van Dolah"],
+    ["Kenneth Young", "Kenneth David Young", "Ken D Young", "Ken Young"],
+  ],
   // The mayor's own city-hosted candidate profile uses Matt and Powder Matt.
   // https://www.kimberley.ca/Election2026/2026-candidate-profiles
   // https://localelections.ca/election_results/55_2026_results.html
