@@ -18,6 +18,10 @@ import { bcLiveExtraDirectories, scrapeBcLiveExtraDirectory } from "./bcLiveDire
 import { bcLiveVerifiedDirectories, scrapeBcLiveVerifiedDirectory } from "./bcLiveVerifiedDirectory";
 import { bcLiveCardDirectories, scrapeBcLiveCardDirectory } from "./bcLiveDirectoryCards";
 import { bcLiveTableDirectories, scrapeBcLiveTableDirectory } from "./bcLiveDirectoryTables";
+import { southBcDirectories, scrapeSouthBcDirectory } from "./bcLiveSouth";
+import { bcLiveAHDirectories, scrapeBcLiveAHDirectory } from "./bcLiveAH";
+import { bcLiveCentralDirectories, scrapeBcLiveCentralDirectory } from "./bcLiveCentral";
+import { bcLiveMeetingSources, scrapeBcLiveMeetingSource } from "./bcLiveMeetingSources";
 import { additionalBcDirectories, scrapeAdditionalBcDirectory } from "./bcLiveAdditional";
 import {
   burnabyCouncilUrl, chilliwackCouncilUrl, richmondCouncilUrl, surreyCouncilUrl,
@@ -298,6 +302,14 @@ const liveBcSources: Record<string, CouncilSource> = {
     [slug, { url: directory.url, scrape: () => scrapeBcLiveCardDirectory(slug) }])),
   ...Object.fromEntries(Object.entries(bcLiveTableDirectories).map(([slug, directory]) =>
     [slug, { url: directory.url, scrape: () => scrapeBcLiveTableDirectory(slug) }])),
+  ...Object.fromEntries(Object.entries(southBcDirectories).map(([slug, directory]) =>
+    [slug, { url: directory.url, scrape: () => scrapeSouthBcDirectory(slug) }])),
+  ...Object.fromEntries(Object.entries(bcLiveAHDirectories).map(([slug, directory]) =>
+    [slug, { url: directory.url, scrape: () => scrapeBcLiveAHDirectory(slug) }])),
+  ...Object.fromEntries(Object.entries(bcLiveCentralDirectories).map(([slug, directory]) =>
+    [slug, { url: directory.url, scrape: () => scrapeBcLiveCentralDirectory(slug) }])),
+  ...Object.fromEntries(Object.entries(bcLiveMeetingSources).map(([slug, directory]) =>
+    [slug, { url: directory.url, scrape: () => scrapeBcLiveMeetingSource(slug) }])),
   ...Object.fromEntries(additionalBcDirectories.map(directory =>
     [directory.slug, { url: directory.url, scrape: () => scrapeAdditionalBcDirectory(directory) }])),
   "burnaby-city-council": { url: burnabyCouncilUrl, scrape: scrapeBurnabyCouncil },

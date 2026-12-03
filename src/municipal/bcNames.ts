@@ -18,6 +18,35 @@ function middleNames(rep: Rep): string[] | undefined {
 // Exact, council-specific variants corroborated by the current council pages
 // and the 2026 election records. These are not general nickname rules.
 const VERIFIED_COUNCIL_NAMES: Record<string, string[][]> = {
+  // The 2026 candidate and the city's recreation guide use the same contact
+  // number for David and Dave respectively:
+  // https://localelections.ca/election_candidates/29_2026_candidates.html
+  // https://www.cityofenderby.com/wp-content/uploads/2015/08/Fall-Winter-2015-2016-Rec-Guide-Final-High-Res.pdf
+  "enderby-city-council": [["David Lancaster", "Dave Lancaster"]],
+  // Fernie's published biography identifies the same person as Harshan "Harsh".
+  // https://www.fernie.ca/EN/main/city/mayor-council/meet-your-council.html
+  "fernie-city-council": [["Harshan Ramadass", "Harsh Ramadass"]],
+  // The town's election declaration and inaugural announcement use both spellings:
+  // https://gibsons.ca/official-2026-election-results/
+  // https://gibsons.ca/town-of-gibsons-welcomes-new-council-at-inauguration-ceremony/
+  "gibsons-town-council": [["Sara El Rayess", "Sarah El Rayess"]],
+  // https://www.kitimat.ca/en/resources/2021-to-2024-Collective-Agreement--DOK-and-Unifor-2300.pdf
+  "kitimat-district-council": [["Philip Germuth", "Phil Germuth"]],
+  // https://northvanvotes.ca/promises-and-votes/dnv-council-anderson-daniel/
+  "north-vancouver-district-council": [["Daniel Anderson", "Dan Anderson"]],
+  // The official profile heading and image/contact use the two spellings.
+  // https://poucecoupe.ca/government/administration/mayor-council-2/
+  "pouce-coupe-village-council": [["Tracey Winland", "Tracey Windland"]],
+  // The village's own minutes use both names for the same councillor.
+  // https://www.silverton.ca/Documents/Documents/Agendas/Regular%20Open%20Council%20Meeting%20Agenda%202024-10-09.pdf
+  "silverton-village-council": [["Don Broughton", "Donald Broughton"]],
+  // https://localelections.ca/election_candidates/125_2026_candidates.html
+  // https://sparwood.civicweb.net/document/183119/
+  "sparwood-district-council": [
+    ["Hadden Jay Kelloway", "Hadden J Kelloway", "Hadden J. Kelloway"],
+    ["Joshua Frere", "Joshua Frère"],
+    ["Steven Kallies", "Steve Kallies"],
+  ],
   // https://ucluelet.ca/public-notice/2026-ucluelet-local-election-official-election-results/
   // https://ucluelet.ca/government/mayor-and-council/
   "ucluelet-district-council": [["Alisha Fox", "Alishia Fox", "Alishia Elizabeth Nichole Fox"]],
