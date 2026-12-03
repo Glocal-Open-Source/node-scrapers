@@ -38,3 +38,10 @@ For these cases the existing data and uncertain IDs remain protected. If a
 municipality updates its page or grants ordinary access, verify the complete
 roster, its current-term context, contacts and identity matching before
 switching the registered source and rerun the full BC comparison.
+
+To check the four blocked municipal sites from the actual service environment,
+run `node dist/checkBcDirectoryAccess.js` after building the service. This is a
+read-only connectivity check; a successful response does not verify the current
+roster, enable a source, or change any stored JSON. Even HTTP 200 may be a login
+page or stale content. Each request has a 20-second timeout and reports only
+that attempt; local results do not establish access from the deployed service.
