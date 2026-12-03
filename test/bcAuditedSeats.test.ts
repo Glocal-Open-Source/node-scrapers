@@ -91,7 +91,8 @@ test("100 Mile House keeps Dave Mingo's original ID and never reassigns a claime
   }
 });
 
-test("Maureen Pinkney's reviewed departure is scoped to her original seat and the audited roster", () => {
+test("Maureen Pinkney's reviewed departure is scoped to her original seat and the audited roster", (t) => {
+  t.mock.timers.enable({ apis: ["Date"], now: new Date(reviewedAt) });
   const pinkney = hundredMileSeat("Maureen Pinkney", "Mayor", 71557);
   const confirmed = reviewedDepartures(hundredMile, [...hundredMileRoster].reverse(), reviewedAt);
   assert.equal(confirmed(pinkney), true);
@@ -111,7 +112,8 @@ test("Maureen Pinkney's reviewed departure is scoped to her original seat and th
   }
 });
 
-test("a subsequent direct Sun Peaks directory confirms a reviewed departure only with the same complete roster", () => {
+test("a subsequent direct Sun Peaks directory confirms a reviewed departure only with the same complete roster", (t) => {
+  t.mock.timers.enable({ apis: ["Date"], now: new Date("2026-12-03T20:00:00Z") });
   const slug = "sun-peaks-mountain-resort-municipality-council";
   const local = seat.bind(null, "Sun Peaks", "5933045");
   const roster = [
@@ -125,7 +127,8 @@ test("a subsequent direct Sun Peaks directory confirms a reviewed departure only
   assert.equal(reviewedDepartures(slug, roster, later, municipalTargets[hundredMile].opennorthUrl)(old), false);
 });
 
-test("Squamish's six named outgoing members are eligible while returning councillor Eric Andersen keeps his seat", () => {
+test("Squamish's six named outgoing members are eligible while returning councillor Eric Andersen keeps his seat", (t) => {
+  t.mock.timers.enable({ apis: ["Date"], now: new Date(reviewedAt) });
   const squamishSeat = seat.bind(null, "Squamish", "5931006");
   const roster = [
     squamishSeat("Sean Easton", "Mayor"), squamishSeat("Sarah Ellis"), squamishSeat("Laura Prosko"),
@@ -142,7 +145,8 @@ test("Squamish's six named outgoing members are eligible while returning council
   assert.deepEqual(previous.filter(confirmed).map(row => row.id), [71032, 71034, 71035, 71036, 71037, 71038]);
 });
 
-test("Port Edward's mayoral handover leaves the disputed councillor ID pending", () => {
+test("Port Edward's mayoral handover leaves the disputed councillor ID pending", (t) => {
+  t.mock.timers.enable({ apis: ["Date"], now: new Date(reviewedAt) });
   const local = seat.bind(null, "Port Edward", "5947007");
   const roster = [
     local("Dan Franzen", "Mayor"), local("Colleen McDonald"), local("James Lines"),
@@ -154,7 +158,8 @@ test("Port Edward's mayoral handover leaves the disputed councillor ID pending",
   assert.equal(confirmed(local("Dan Franzen", "Councillor", 71474)), false);
 });
 
-test("Tofino distinguishes former officeholders from duplicate IDs belonging to four sitting councillors", () => {
+test("Tofino distinguishes former officeholders from duplicate IDs belonging to four sitting councillors", (t) => {
+  t.mock.timers.enable({ apis: ["Date"], now: new Date(reviewedAt) });
   const tofinoSeat = seat.bind(null, "Tofino", "5923025");
   const roster = [
     tofinoSeat("Tom Stere", "Mayor"), tofinoSeat("Rhys Walker-Shaw"), tofinoSeat("Sarah Sloman"),
@@ -171,6 +176,7 @@ test("Tofino distinguishes former officeholders from duplicate IDs belonging to 
 });
 
 test("Fruitvale's councillor-to-mayor change keeps Catherine Ellison's ID across council and role diffs", async t => {
+  t.mock.timers.enable({ apis: ["Date"], now: new Date(reviewedAt) });
   const directory = await fs.mkdtemp(path.join(os.tmpdir(), "bc-audited-seats-"));
   const previous = process.env.DATA_DIR;
   process.env.DATA_DIR = directory;

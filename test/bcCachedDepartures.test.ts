@@ -93,3 +93,50 @@ test("a signed Lumby cache no longer serves temporary departures after the by-el
   t.mock.timers.setTime(Date.parse("2027-02-21T12:00:00-08:00"));
   await assertNoDepartures("success");
 });
+
+test("a cached election result cannot keep serving yesterday's audited departures", async t => {
+  t.mock.timers.enable({ apis: ["Date"], now: verifiedDate });
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), "bc-stale-election-cache-"));
+  const previousDir = process.env.DATA_DIR;
+  process.env.DATA_DIR = dir;
+  t.after(async () => {
+    if (previousDir === undefined) delete process.env.DATA_DIR;
+    else process.env.DATA_DIR = previousDir;
+    await fs.rm(dir, { recursive: true, force: true });
+  });
+
+  const slug = "100-mile-house-district-council";
+  const boundary = "census-subdivisions/5941005";
+  const member = (name: string, elected_office = "Councillor", id?: number): Rep => {
+    const parts = name.split(" ");
+    return {
+      name, first_name: parts[0], last_name: parts.slice(1).join(" "), elected_office, id,
+      district_name: "100 Mile House", province: "British Columbia", gov_level: "municipal",
+      organization: "British Columbia Municipalities", boundary,
+      related: { boundary_url: `/boundaries/${boundary}/` }, email: "", party_name: "",
+    };
+  };
+  const old = member("Maureen Pinkney", "Mayor", 71557);
+  const roster = [
+    member("David Jurek", "Mayor"), member("Dave Mingo"), member("Donna Barnett"),
+    member("Erin Filtness"), member("Ralf Holzapfel"),
+  ];
+  t.mock.method(http, "get", async () => ({ data: {
+    objects: [old], meta: { offset: 0, next: null, total_count: 1 },
+  } }));
+  const { municipalTargets } = await import("../src/municipal");
+  await writeRunSuccess("municipal", slug, verifiedDate, verifiedDate, roster, {
+    currentSource: municipalTargets[slug].opennorthUrl, diff: null, diffError: null,
+  });
+  await refreshMunicipalAggregateDiff();
+  assert.deepEqual((await getJson(`/municipal/${slug}/diff`)).diff.deleted.map((r: Rep) => r.id), [71557]);
+
+  // Neither the scrape file nor the signed cache is rewritten at midnight.
+  t.mock.timers.setTime(Date.parse("2026-12-03T20:00:00Z"));
+  assert.equal(await readMunicipalAggregateDiff(), null);
+  const local = await getJson(`/municipal/${slug}/diff`);
+  assert.deepEqual(local.diff.deleted, []);
+  assert.deepEqual(JSON.parse(local.diffError.slice("BC manual review: ".length)).retainedIds, [71557]);
+  const { municipal } = await getJson("/diff");
+  assert.deepEqual(municipal.combined.deleted, []);
+});

@@ -52,7 +52,10 @@ export function reviewedDepartures(
   const time = Date.parse(finishedAt ?? "");
   if (!council || !Number.isFinite(time)) return () => false;
   const runDate = pacificDate.format(time);
-  if (runDate < review.reviewedOn || rosterDigest(roster) !== council.rosterDigest) return () => false;
+  // A stored run can outlive the evidence used to produce it. Rechecking the
+  // run timestamp alone would let an old signed cache serve stale departures.
+  if (runDate < review.reviewedOn || runDate !== pacificDate.format(new Date()) ||
+      rosterDigest(roster) !== council.rosterDigest) return () => false;
   if (runDate > review.reviewedOn) {
     const directory = refreshedDirectories.get(slug);
     if (!directory || directory.url !== source || !hasFullDirectoryRoster(directory, roster)) return () => false;
